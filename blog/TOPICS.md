@@ -23,7 +23,7 @@
 [done 2026-11-26 automate-employee-onboarding-paperwork] How to automate employee onboarding paperwork in a small company
 [done 2026-11-27 sort-route-shared-inbox-email-automatically] Shared inbox overload: how to sort and route incoming email automatically
 [done 2026-11-28 stop-double-entry-webshop-accounting] How to stop double entry between your webshop and your accounting software
-Should you buy off-the-shelf software or build a custom tool
+[done 2026-11-29 buy-off-the-shelf-or-build-custom] Should you buy off-the-shelf software or build a custom tool
 How to automate appointment scheduling and reminders without losing the personal touch
 What data does an AI agent need access to, and how to limit it
 How to automate supplier invoice approval in a small finance team
