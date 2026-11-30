@@ -137,16 +137,10 @@ body:has(.app, .flow) .hero .hl .nt-w > span, body:has(.app, .flow) .hero .hl:no
   background: linear-gradient(100deg, #c5f07a 0%, #f2ffd6 45%, #c5f07a 60%, #a0d64a 100%); background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: ntSheen 6s ease-in-out 2; }
 @keyframes ntSheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+body:has(.app, .flow) .hero .eyebrow { display: none; }          /* 2026-11-30: the owner removed the label above the headline */
 body:has(.app, .flow) .hero p { margin: 0; max-width: 34em; font-size: 18px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-body:has(.app, .flow) .eyebrow { justify-content: flex-start; margin: 0; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: .08em; color: #a3a59f; }
-body:has(.app, .flow) .eyebrow span { position: relative; height: 40px; gap: 12px; padding: 0 16px 0 12px; border-radius: 999px; line-height: 1; white-space: nowrap;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035)), rgba(10, 13, 15, .86);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 60px -28px rgba(0, 0, 0, .95); }
-body:has(.app, .flow) .eyebrow span::before { width: 8px; height: 8px; box-shadow: none; animation: ntPulse 1.8s infinite; }
-body:has(.app, .flow) .eyebrow span::after { content: ""; position: absolute; left: 1px; right: 1px; top: 1px; height: 46%; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0)); }
 @media (min-width: 1000px) {
   body:has(.app, .flow) .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 64px; align-items: end; }
-  body:has(.app, .flow) .hero .eyebrow { grid-column: 1 / -1; }
   body:has(.app, .flow) .hero h1 { grid-column: 1; }
   body:has(.app, .flow) .hero p { grid-column: 2; padding: 4px 0 8px 28px; border-left: 1px solid rgba(255, 255, 255, .09); }
 }
@@ -169,8 +163,6 @@ body:has(.app, .flow) .cta-actions { justify-content: flex-start; }
 }
 @media (max-width: 700px) {
   body:has(.app, .flow) .hero { padding: 48px 0 32px; }
-  body:has(.app, .flow) .eyebrow { font-size: 10.5px; letter-spacing: .06em; }
-  body:has(.app, .flow) .eyebrow span { height: auto; min-height: 34px; gap: 9px; padding: 8px 14px 8px 10px; border-radius: 17px; white-space: normal; line-height: 1.45; }
   body:has(.app, .flow) .hero h1 { font-size: clamp(38px, 11vw, 52px); line-height: .98; }
   body:has(.app, .flow) .hero p { font-size: 16.5px; }
   .eyebrow { font-size: 9.5px; letter-spacing: .1em; }
