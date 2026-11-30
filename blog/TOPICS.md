@@ -24,7 +24,7 @@
 [done 2026-11-27 sort-route-shared-inbox-email-automatically] Shared inbox overload: how to sort and route incoming email automatically
 [done 2026-11-28 stop-double-entry-webshop-accounting] How to stop double entry between your webshop and your accounting software
 [done 2026-11-29 buy-off-the-shelf-or-build-custom] Should you buy off-the-shelf software or build a custom tool
-How to automate appointment scheduling and reminders without losing the personal touch
+[done 2026-11-30 automate-appointment-scheduling-reminders] How to automate appointment scheduling and reminders without losing the personal touch
 What data does an AI agent need access to, and how to limit it
 How to automate supplier invoice approval in a small finance team
 How to keep stock levels in sync between a spreadsheet and an online shop
