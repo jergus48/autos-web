@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haulage and logistics agent demo | Swiftrix</title>
+  <meta name="description" content="Try two AI agents for a haulage company: one turns quote requests into priced quotes from your own rate card and vehicle plan, the other turns driver messages into proofs of delivery, ETA updates, re-deliveries and damage reports.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Haulage and logistics agent demo | Swiftrix">
+  <meta property="og:description" content="From quote request to priced quote, and from driver message to customer update. Watch two agents at work.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" hreflang="en" href="https://www.swiftrix.eu/demo/logistics">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/demo/demo.css">
+  <link rel="stylesheet" href="/demo/vertical.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/night-theme.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a data-site="#process" href="/#process">How It Works</a>
+      <a data-site="#testimonial" href="/#testimonial">Case Studies</a>
+      <a data-page="/demo" href="/demo">Agent demos</a>
+      <a data-page="/assistant" href="/assistant">AI assistant</a>
+      <a data-site="#faq" href="/#faq">FAQ</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><span>HAULAGE AND LOGISTICS AGENT DEMOS · TRY THEM YOURSELF</span></p>
+      <h1>Two agents for a <span class="hl">haulage company</span></h1>
+      <p>One answers quote requests: it reads the postcodes, pallets and extras, prices them from your rate card and checks space on the vehicles. The other reads your drivers’ messages: it records proof of delivery, tells customers about delays and failed drops, and alerts the planner when something needs a person. You approve before anything is sent.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" role="tab" type="button" data-agent-tab="quotes" aria-selected="true"><b>Quote requests</b><span>Prices requests from your rate card and plan</span></button>
+      <button class="tab" role="tab" type="button" data-agent-tab="drivers" aria-selected="false"><b>Driver updates</b><span>PODs, delays, failed drops, damage</span></button>
+    </div>
+
+    <div data-agent="quotes">
+      <div class="app">
+        <section class="panel" aria-label="Quote requests">
+          <div class="panel-head"><span class="step-no">1</span>Quote requests</div>
+          <ul class="mail-list" id="mail-list" role="tablist"></ul>
+          <div class="panel-body">
+            <div id="reader" data-placeholder="Paste a quote request…" data-privacy="Runs in your browser. Nothing you paste is sent anywhere."></div>
+            <div class="run-row"><button class="btn btn-primary" id="run" type="button">Run the agent</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-label="Agent">
+          <div class="panel-head"><span class="step-no">2</span>Agent<span class="pill" id="agent-pill"><i></i><span></span></span></div>
+          <div class="panel-body">
+            <div class="systems"><span class="sys" data-sys="mail"></span><span class="sys" data-sys="read"></span><span class="sys" data-sys="rates"></span><span class="sys" data-sys="capacity"></span><span class="sys" data-sys="sheet"></span></div>
+            <ul class="steps" id="steps" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="panel panel-result" aria-label="Result">
+          <div class="panel-head"><span class="step-no">3</span>Result<span class="pill" id="result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+    <div class="two">
+      <section class="panel sheet" style="margin-top:0" aria-label="Your rate card">
+        <div class="panel-head"><span class="xls">X</span>Your rate card</div>
+        <div class="sheet-scroll"><table style="min-width:420px"><thead><tr id="rate-head"></tr></thead><tbody id="rate-body"></tbody></table></div>
+      </section>
+      <section class="panel price" style="margin-top:0" aria-label="Your rate card">
+        <div class="panel-head"><span class="step-no">&#10003;</span>Your rules</div>
+        <div class="panel-body"><div class="ctl" style="margin-top:0">
+          <label>Fuel surcharge (%) <input type="number" id="r-fuel" min="0" step="1"></label>
+          <label>Discount from 4 pallets (%) <input type="number" id="r-disc" min="0" step="1"></label>
+        </div><ul class="rules" style="margin-top:14px"><li><span><b>Zone:</b> the further end of the route from the depot sets the price.</span></li><li><span><b>Pallet size:</b> half pallets at 70%, quarter pallets at 50% of the full rate.</span></li><li><span><b>Extras:</b> tail-lift £15, timed delivery £20, residential address £12.</span></li><li><span><b>Needs a person:</b> dangerous goods, over 1,000 kg a pallet, 12 pallets or more, and Ireland.</span></li></ul></div>
+      </section>
+    </div>
+    <section class="panel sheet" aria-label="Vehicle plan, this week" style="margin-top:16px">
+      <div class="panel-head"><span class="step-no">&#9638;</span>Vehicle plan, this week</div>
+      <div class="pboard" id="capacity" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+    </section>
+    <section class="panel sheet" aria-label="Quotes.xlsx">
+      <div class="panel-head"><span class="xls">X</span>Quotes.xlsx</div>
+      <div class="kpi" id="kpi"></div>
+      <div class="sheet-scroll"><table><thead><tr id="sheet-head"></tr></thead><tbody id="sheet-body"></tbody></table></div>
+    </section>
+    </div>
+    <div data-agent="drivers" hidden>
+      <div class="app">
+        <section class="panel" aria-label="Driver messages">
+          <div class="panel-head"><span class="step-no">1</span>Driver messages</div>
+          <ul class="mail-list" id="d-list" role="tablist"></ul>
+          <div class="panel-body">
+            <div id="d-reader" data-placeholder="Paste a message from a driver…" data-privacy="Runs in your browser. Nothing you paste is sent anywhere."></div>
+            <div class="run-row"><button class="btn btn-primary" id="d-run" type="button">Run the agent</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-label="Agent">
+          <div class="panel-head"><span class="step-no">2</span>Agent<span class="pill" id="d-agent-pill"><i></i><span></span></span></div>
+          <div class="panel-body">
+            <div class="systems"><span class="sys" data-dsys="chat"></span><span class="sys" data-dsys="jobs"></span><span class="sys" data-dsys="rules"></span><span class="sys" data-dsys="mail"></span><span class="sys" data-dsys="planner"></span><span class="sys" data-dsys="invoice"></span></div>
+            <ul class="steps" id="d-steps" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="panel panel-result" aria-label="Result">
+          <div class="panel-head"><span class="step-no">3</span>Result<span class="pill" id="d-result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="d-result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+    <section class="panel price" aria-label="Your rules">
+      <div class="panel-head"><span class="step-no">&#10003;</span>Your rules</div>
+      <div class="panel-body"><div class="ctl" style="margin-top:0">
+        <label>Alert the planner from <input type="number" id="d-rule-late" min="0" step="5"> min late</label>
+        <label>Re-delivery fee (£) <input type="number" id="d-rule-fee" min="0" step="5"></label>
+      </div></div>
+    </section>
+    <section class="panel sheet" aria-label="Today’s jobs" style="margin-top:16px">
+      <div class="panel-head"><span class="xls">X</span>Today’s jobs</div>
+      <div class="kpi" id="d-kpi"></div>
+      <div class="sheet-scroll"><table><thead><tr id="d-sheet-head"></tr></thead><tbody id="d-sheet-body"></tbody></table></div>
+    </section>
+    </div>
+
+    <p class="note demo-note">These demos run in your browser on example requests, an example rate card and example driver messages. Nothing you type is sent anywhere. The real agents work on your own mailbox, rates, transport software and driver app.</p>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Why an agent</span>
+      <h2>What changes for a haulage company</h2>
+      <p class="lead">Quote requests and driver messages come in all day, and most of them need the same few steps. The agents do those steps and your planners keep the decisions.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Quotes in minutes, not hours</h3><p>A customer who asks for a price at 07:30 has it before your office is busy, priced from your own rates and checked against the plan.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Customers hear first from you</h3><p>Delays, failed drops and damage reach the customer with a clear next step before they have to chase you.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>People decide the hard ones</h3><p>Dangerous goods, heavy pallets, full loads and Ireland go to your planner with the details already read.</p></div></div>
+    </section>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>In your company</span>
+      <h2>What the real agents connect to</h2>
+      <p class="lead">In the demos everything is simulated. In your company the agents work with the tools you already use.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Your mailbox</h3><p>Reads quote requests and bookings from Outlook or Gmail, also with attachments.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Your rates and plan</h3><p>Uses your rate card and vehicle plan from your transport software or a spreadsheet.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Your driver app</h3><p>Reads drivers’ messages from your app, WhatsApp or text, including photos.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Your invoicing</h3><p>Marks delivered jobs ready to invoice with the proof of delivery attached.</p></div></div>
+    </section>
+
+    <section class="cta">
+      <span class="sec-badge"><i></i>Let’s talk</span>
+      <h2>Want this for your haulage company?</h2>
+      <p>In a 15-minute call we will show how the agents would work with your own rates, mailbox and drivers.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-ghost" data-page="/assistant" href="/assistant">Describe your problem</a>
+      </div>
+      <div class="more-demos" aria-label="More demos"><a class="btn btn-ghost" data-page="/demo" href="/demo">Order agent demo</a><a class="btn btn-ghost" data-page="/demo/construction" href="/demo/construction">Construction demos</a><a class="btn btn-ghost" data-page="/demo/accounting" href="/demo/accounting">Accounting demos</a><a class="btn btn-ghost" data-page="/demo/property" href="/demo/property">Letting agent demos</a></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/js/pages.js" defer></script>
+  <script src="/demo/tabs.js" defer></script>
+  <script src="/demo/logistics/quotes.js" defer></script>
+  <script src="/demo/logistics/drivers.js" defer></script>
+  <script src="/js/night-theme.js" defer></script>
+</body>
+</html>
