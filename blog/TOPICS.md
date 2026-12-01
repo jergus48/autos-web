@@ -25,7 +25,7 @@
 [done 2026-11-28 stop-double-entry-webshop-accounting] How to stop double entry between your webshop and your accounting software
 [done 2026-11-29 buy-off-the-shelf-or-build-custom] Should you buy off-the-shelf software or build a custom tool
 [done 2026-11-30 automate-appointment-scheduling-reminders] How to automate appointment scheduling and reminders without losing the personal touch
-What data does an AI agent need access to, and how to limit it
+[done 2026-12-01 what-data-ai-agent-needs-access] What data does an AI agent need access to, and how to limit it
 How to automate supplier invoice approval in a small finance team
 How to keep stock levels in sync between a spreadsheet and an online shop
 How long does an automation project take from first call to going live
@@ -35,3 +35,18 @@ How to prepare your team for an automation so they actually use it
 Can an AI agent answer the phone, and when is email the better place to start
 How to automate timesheets and job tracking for a field service team
 How to maintain an automation after it is built: who fixes it when something changes
+How to automate purchase orders to suppliers from a stock spreadsheet
+How to pull data out of PDF documents automatically, and when it fails
+How to automate delivery notes and proof of delivery for a small haulier
+How to turn website contact form enquiries into tasks automatically
+How to automate expense receipts and mileage claims for staff
+How to get a weekly sales summary in your inbox without building a dashboard
+How to automate contract renewals and deadline reminders
+How to clean up a messy customer list before automating anything
+What an AI agent should never do without asking a person first
+How to automate tenant and maintenance requests for a small property manager
+How to automate job sheets and quotes for tradespeople
+How to test an automation before it touches real customers
+How to automate translation of routine customer emails for an EU business
+How to back up and export your data before connecting new tools
+How to automate certificate and compliance document tracking for staff
