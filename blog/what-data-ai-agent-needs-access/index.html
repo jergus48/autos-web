@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What data does an AI agent need, and how to limit it | Swiftrix</title>
+  <meta name="description" content="An AI agent needs only the data for its one job. How to decide what to give it, what to keep out, and how to limit access so a mistake stays small.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/what-data-ai-agent-needs-access">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/what-data-ai-agent-needs-access">
+  <meta property="og:title" content="What data does an AI agent need, and how to limit it | Swiftrix">
+  <meta property="og:description" content="An AI agent needs only the data for its one job. How to decide what to give it, what to keep out, and how to limit access so a mistake stays small.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What data does an AI agent need, and how to limit it","description":"An AI agent needs only the data for its one job. How to decide what to give it, what to keep out, and how to limit access so a mistake stays small.","datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://www.swiftrix.eu/blog/what-data-ai-agent-needs-access","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>What data does an AI agent need, and how to limit it</h1>
+        <p class="meta"><time datetime="2026-12-01">1 December 2026</time> · 5 min read · ai agents, data protection, gdpr, security</p>
+      </header>
+      <div class="prose">
+<p>An AI agent needs access to the data for the one job you give it, and nothing more: an agent that enters orders from email needs the order inbox and your product list, not your payroll folder. The safest way to set one up is to start from the task, list the exact data each step touches, and give the agent only that, with read access wherever writing is not needed.</p>
+<p>This sounds obvious, but in practice it is easy to hand an agent a full mailbox login or an admin account &quot;to save time&quot;.</p>
+<h2 id="start-with-the-task-not-the-data">Start with the task, not the data</h2>
+<p>The common mistake is to ask &quot;what data do we have?&quot; and connect all of it. Turn the question round. Write down the job in plain steps, then note what each step reads and what it changes.</p>
+<p>Take an agent that handles incoming supplier invoices:</p>
+<ol><li>Read new emails in the invoices inbox. <strong>Reads:</strong> one mailbox, not every mailbox in the company.</li><li>Open the PDF attachment and pull out supplier, amount, date and invoice number. <strong>Reads:</strong> the attachment.</li><li>Check the supplier against your supplier list. <strong>Reads:</strong> the supplier list.</li><li>Create a draft bill in the accounting software. <strong>Writes:</strong> draft bills only.</li><li>Flag anything unclear for a person. <strong>Writes:</strong> a note or a message to one colleague.</li></ol>
+<p>That list is the agent's access plan. It does not need customer records, bank access, the sales pipeline or the HR drive. If you cannot explain why a step needs a piece of data, the agent should not have it.</p>
+<h2 id="which-kinds-of-data-should-an-agent-usually-not-see">Which kinds of data should an agent usually not see?</h2>
+<p>Some data is rarely needed for routine office work and causes real harm if it leaks or is misused. Keep these out unless the task truly depends on them:</p>
+<ul><li><strong>Bank logins and payment approval.</strong> An agent can prepare a payment run for a person to approve. It should not be able to send money on its own.</li><li><strong>Health, payroll and HR records.</strong> Health data is a special category under GDPR, payroll and HR files are personal and confidential, and most automation tasks have no reason to touch any of them.</li><li><strong>Passwords and admin accounts.</strong> Give the agent its own account with limited rights, never a manager's login.</li><li><strong>Whole shared drives and old archives.</strong> If the agent needs three folders, connect three folders.</li></ul>
+<p>If a task genuinely needs sensitive data (for example, a clinic booking assistant that sees appointment types), that is a decision to make deliberately, with your data protection checks done first. Our earlier post on <a href="/blog/gdpr-checks-before-connecting-tools">GDPR checks before connecting tools</a> covers what to look at.</p>
+<h2 id="how-do-you-actually-limit-what-an-agent-can-reach">How do you actually limit what an agent can reach?</h2>
+<p>Limiting access is mostly done with tools you already have. The useful levers are:</p>
+<ul><li><strong>A separate account for the agent.</strong> Its own email address, its own user in the accounting tool, its own key for each connection. You can see what it did, and you can switch it off without touching anyone else.</li><li><strong>Read-only where possible.</strong> Many steps only need to look. An agent that answers questions about order status needs to read orders, not edit them.</li><li><strong>Drafts instead of final actions.</strong> Let the agent create draft bills, draft replies or draft orders, and have a person confirm. This is often the single most effective limit.</li><li><strong>Narrow scopes on connections.</strong> Most modern software lets you choose what a connected app can do: read calendar but not delete it, access one mailbox but not all of them. Choose the smallest option that works.</li><li><strong>Limits on volume and value.</strong> For example, anything over a set amount, or more than a set number of changes in an hour, goes to a person.</li></ul>
+<p>None of this requires exotic security software. It requires someone to sit down and make the choices instead of clicking &quot;allow all&quot;.</p>
+<h2 id="what-about-the-ai-model-itself">What about the AI model itself?</h2>
+<p>When an agent uses a language model, parts of your data are sent to that model to be read and processed. A few questions are worth asking:</p>
+<ul><li><strong>Where is the data processed and stored?</strong> For EU businesses this matters for GDPR. Check the provider's terms and data processing agreement.</li><li><strong>Is your data used to train the provider's models?</strong> Business plans from the main providers generally offer terms that exclude this, but check the plan you are actually on.</li><li><strong>How much of each document is sent?</strong> Often the agent only needs a few fields. Masking personal details the step does not need is a sensible habit.</li></ul>
+<p>You need answers to these in writing before the agent goes live.</p>
+<h2 id="keep-a-record-of-what-the-agent-did">Keep a record of what the agent did</h2>
+<p>Limiting access is half the job. The other half is being able to see what happened. A good setup keeps a simple log: which email it read, what it created, and which cases it passed to a person. When a customer asks why their order was entered twice, you can answer. A log also helps you tighten access later: if the agent has never used a connection after a month, remove it.</p>
+<h2 id="when-is-limiting-access-not-worth-the-effort">When is limiting access not worth the effort?</h2>
+<p>Honesty matters here. For a small internal tool that only reads a public price list and writes a summary to one person, a long access review is overkill. Spend the effort where the risk is: anything touching money, personal data, customers or systems that are hard to undo. A quick rule: the more an agent can change, and the harder those changes are to reverse, the tighter its access should be.</p>
+<p>Some tasks are not suitable for an agent at all if doing them safely needs broad access to sensitive records. A simple rule-based automation, or a person, may be the better choice.</p>
+<h2 id="a-short-checklist">A short checklist</h2>
+<p>Before an agent goes live, you should be able to answer yes to each of these:</p>
+<ul><li>The task is written down step by step, with the data each step reads and writes.</li><li>The agent has its own account, not a borrowed login.</li><li>Each connection uses the narrowest permission that works.</li><li>Money, deletions and messages to customers go through a person, at least at first.</li><li>Personal data the task does not need is filtered or masked.</li><li>There is a log, and someone knows how to switch the agent off.</li></ul>
+<p>If you want to see how an agent behaves when it is limited to one job, try the <a href="/demo">live agent demo</a>. And if you are planning one for your own office, we are happy to go through the access plan with you on a call at https://cal.com/swiftrix.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/automate-appointment-scheduling-reminders"><span class="pdate">30 November 2026</span><h3>How to automate appointment booking and reminders</h3><p>Automate booking, confirmations and reminders, and keep people for rescheduling, awkward cases and the first hello. How to do it without sounding robotic.</p></a><a class="pcard" href="/blog/buy-off-the-shelf-or-build-custom"><span class="pdate">29 November 2026</span><h3>Off-the-shelf software or a custom tool: how to decide</h3><p>Buy ready-made software when your process is standard; build a custom tool when it is not. How to tell which, what each really costs, and a middle route.</p></a><a class="pcard" href="/blog/stop-double-entry-webshop-accounting"><span class="pdate">28 November 2026</span><h3>How to stop double entry between your webshop and accounting</h3><p>Stop re-typing webshop orders into your accounting software. The ways to connect the two, what to decide first, and when manual entry is still the right call.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>
