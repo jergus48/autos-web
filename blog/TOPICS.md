@@ -26,7 +26,7 @@
 [done 2026-11-29 buy-off-the-shelf-or-build-custom] Should you buy off-the-shelf software or build a custom tool
 [done 2026-11-30 automate-appointment-scheduling-reminders] How to automate appointment scheduling and reminders without losing the personal touch
 [done 2026-12-01 what-data-ai-agent-needs-access] What data does an AI agent need access to, and how to limit it
-How to automate supplier invoice approval in a small finance team
+[done 2026-12-02 automate-supplier-invoice-approval] How to automate supplier invoice approval in a small finance team
 How to keep stock levels in sync between a spreadsheet and an online shop
 How long does an automation project take from first call to going live
 How to automate payment reminders for overdue invoices politely

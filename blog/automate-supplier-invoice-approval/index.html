@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to automate supplier invoice approval in a small team | Swiftrix</title>
+  <meta name="description" content="Supplier invoice approval can run itself: route each bill to the right approver, chase them, and record the decision. How to set it up and where it fails.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/automate-supplier-invoice-approval">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/automate-supplier-invoice-approval">
+  <meta property="og:title" content="How to automate supplier invoice approval in a small team | Swiftrix">
+  <meta property="og:description" content="Supplier invoice approval can run itself: route each bill to the right approver, chase them, and record the decision. How to set it up and where it fails.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to automate supplier invoice approval in a small team","description":"Supplier invoice approval can run itself: route each bill to the right approver, chase them, and record the decision. How to set it up and where it fails.","datePublished":"2026-12-02","dateModified":"2026-12-02","mainEntityOfPage":"https://www.swiftrix.eu/blog/automate-supplier-invoice-approval","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>How to automate supplier invoice approval in a small team</h1>
+        <p class="meta"><time datetime="2026-12-02">2 December 2026</time> · 5 min read · automation, invoices, finance, approvals</p>
+      </header>
+      <div class="prose">
+<p>You can automate supplier invoice approval by having each incoming bill matched to a rule that decides who must approve it, sent to that person with one-click approve or reject, chased if nobody answers, and recorded in your accounting software once approved. The finance team stops forwarding PDFs and asking &quot;did you look at this yet?&quot;, and only the unusual invoices still need a conversation.</p>
+<p>This post is about the approval step: the part between &quot;the invoice has arrived&quot; and &quot;it is ready to pay&quot;. If you have not yet automated getting invoices into your system in the first place, start with our post on <a href="/blog/automate-invoice-handling-without-new-software">automating invoice handling without replacing your accounting software</a>.</p>
+<h2 id="why-does-invoice-approval-get-stuck-in-small-companies">Why does invoice approval get stuck in small companies?</h2>
+<p>In a small finance team the approval process usually lives in email and in someone's head. A bill for printer toner arrives, the bookkeeper forwards it to the office manager, the office manager is on holiday, and three weeks later the supplier calls about a late payment.</p>
+<p>The usual problems:</p>
+<ul><li>Nobody is sure who should approve which invoices, so they go to whoever seems likely.</li><li>Approvals happen in email threads, so there is no single place to see what is waiting.</li><li>Reminders depend on the bookkeeper remembering to chase.</li><li>When an auditor or the owner asks &quot;who approved this?&quot;, someone has to dig through inboxes.</li></ul>
+<p>None of these need clever software. They need clear rules and a system that applies them every time.</p>
+<h2 id="step-one-write-down-the-approval-rules">Step one: write down the approval rules</h2>
+<p>Before anything is automated, put the rules on one page. Most small companies only need a handful, for example:</p>
+<ul><li>Invoices from regular suppliers that match an existing purchase order: approved by the person who raised the order.</li><li>Invoices under a set amount for routine costs (stationery, cleaning, software subscriptions): approved by the office manager.</li><li>Anything over that amount, or from a new supplier: approved by the owner or finance lead.</li><li>Invoices linked to a specific project or job: approved by the project lead.</li></ul>
+<p>You choose the amounts and names. The point is that every invoice should fall under exactly one rule. If your team cannot agree on the rules on paper, an automation will not fix that; it will just make the disagreement faster.</p>
+<h2 id="how-does-the-automated-flow-work">How does the automated flow work?</h2>
+<p>Once the rules are clear, a typical setup looks like this:</p>
+<ol><li><strong>The invoice arrives</strong> in a dedicated inbox or is uploaded to the accounting software. The key details (supplier, amount, date, invoice number, any order reference) are read automatically.</li><li><strong>A rule is applied.</strong> The system checks the supplier, amount and reference, and picks the approver.</li><li><strong>The approver gets a short message</strong> by email or in the chat tool you already use, with the PDF, the key details and two buttons: approve or reject (with a reason).</li><li><strong>Reminders run on their own.</strong> If there is no answer after a set number of days, a polite reminder goes out. After a second reminder, the invoice goes to a backup approver.</li><li><strong>The decision is recorded.</strong> Approved invoices are marked as ready to pay in the accounting software, with who approved them and when. Rejected ones go back to the bookkeeper with the reason.</li></ol>
+<p>Many accounting tools used by small businesses can receive this kind of update through their standard connections, so you rarely need to change the accounting software itself.</p>
+<h2 id="where-can-an-ai-agent-help-and-where-should-it-not">Where can an AI agent help, and where should it not?</h2>
+<p>A plain rule-based automation handles the routing above well. An <a href="/demo">AI agent</a> becomes useful when invoices are messy: different layouts from every supplier, order numbers written in the notes field, or a line that says &quot;as agreed with Tomas&quot; instead of a reference.</p>
+<p>An agent can read the invoice, compare it with the purchase order, and point out differences before the approver sees it: &quot;Quantity matches, but the unit price is higher than on the order.&quot;</p>
+<p>What it should not do is approve invoices on its own, at least not anything that involves real money or a new supplier. The agent prepares and checks; a person decides.</p>
+<h2 id="what-usually-goes-wrong">What usually goes wrong</h2>
+<p>These are the usual weak points:</p>
+<ul><li><strong>Missing references.</strong> If suppliers do not put your order number on invoices, matching becomes guesswork. Asking your main suppliers to include it fixes more than any software.</li><li><strong>Out-of-date approver lists.</strong> People leave, change roles or go on long leave. Someone must own the list of approvers and update it.</li><li><strong>Too many rules.</strong> Twenty special cases make the system hard to trust. Keep it to the few rules that cover most invoices, and send the rest to one person.</li><li><strong>Approvers ignoring messages.</strong> If approval requests land in an overflowing inbox, they get missed. Send them through the tool people actually watch.</li><li><strong>Fraud and fake invoices.</strong> Automation does not remove the risk of an invoice with changed bank details. A rule that flags any change to a supplier's bank account for a phone check is worth adding.</li></ul>
+<h2 id="when-is-it-not-worth-automating-approval">When is it not worth automating approval?</h2>
+<p>If you receive a few supplier invoices a month and one person approves all of them, a shared folder and a short checklist may be enough. The effort of setting up rules and connections will not pay back.</p>
+<p>It starts to make sense when several people approve invoices, when volumes are high enough that things get lost, or when late payments are hurting supplier relationships. It also helps when you need a clean record for audits without anyone searching through email.</p>
+<h2 id="how-long-and-how-much">How long and how much?</h2>
+<p>A focused approval flow for a small team, connected to the accounting software you already use, is usually a modest project. Swiftrix projects usually cost between 1,500 and 4,000 euros, with the price depending on how many systems are involved and how messy the invoices are. Most of the time goes into agreeing the rules and testing with real invoices, not into the code.</p>
+<h2 id="a-short-checklist-before-you-start">A short checklist before you start</h2>
+<ul><li>The approval rules fit on one page, and every invoice type falls under one rule.</li><li>Each rule has a named approver and a named backup.</li><li>You know where invoices arrive and which details you need from them.</li><li>Your accounting software can accept updates from another tool.</li><li>Payments and bank detail changes stay with a person.</li></ul>
+<p>If you want to talk through your own approval process, you can book a call at https://cal.com/swiftrix.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/what-data-ai-agent-needs-access"><span class="pdate">1 December 2026</span><h3>What data does an AI agent need, and how to limit it</h3><p>An AI agent needs only the data for its one job. How to decide what to give it, what to keep out, and how to limit access so a mistake stays small.</p></a><a class="pcard" href="/blog/automate-appointment-scheduling-reminders"><span class="pdate">30 November 2026</span><h3>How to automate appointment booking and reminders</h3><p>Automate booking, confirmations and reminders, and keep people for rescheduling, awkward cases and the first hello. How to do it without sounding robotic.</p></a><a class="pcard" href="/blog/buy-off-the-shelf-or-build-custom"><span class="pdate">29 November 2026</span><h3>Off-the-shelf software or a custom tool: how to decide</h3><p>Buy ready-made software when your process is standard; build a custom tool when it is not. How to tell which, what each really costs, and a middle route.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>
