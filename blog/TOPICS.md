@@ -28,7 +28,7 @@
 [done 2026-12-01 what-data-ai-agent-needs-access] What data does an AI agent need access to, and how to limit it
 [done 2026-12-02 automate-supplier-invoice-approval] How to automate supplier invoice approval in a small finance team
 [done 2026-12-03 sync-stock-spreadsheet-online-shop] How to keep stock levels in sync between a spreadsheet and an online shop
-How long does an automation project take from first call to going live
+[done 2026-12-04 how-long-automation-project-takes] How long does an automation project take from first call to going live
 How to automate payment reminders for overdue invoices politely
 What to do when the person who built your spreadsheet leaves
 How to prepare your team for an automation so they actually use it
