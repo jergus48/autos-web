@@ -512,7 +512,7 @@
   "495": "Wann: {v}",
   "496": "Ort: {v}",
   "497": "{m} x {mi} Min. x {sh} % x {d} Tage / 60 = {h} Std. Vollzeit = 160 Std. im Monat.",
-  "498": "Ein Agent.",
-  "499": "Ihr ganzes Backoffice."
+  "500": "KI-Agenten,",
+  "501": "die Ihr Backoffice erledigen."
  }
 }

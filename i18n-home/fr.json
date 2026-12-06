@@ -512,7 +512,7 @@
   "495": "quand : {v}",
   "496": "lieu : {v}",
   "497": "{m} x {mi} min x {sh} % x {d} jours / 60 = {h} h. Temps plein = 160 h par mois.",
-  "498": "Un agent.",
-  "499": "Tout votre back-office."
+  "500": "Des agents IA",
+  "501": "qui gèrent votre back-office."
  }
 }

@@ -512,7 +512,7 @@
   "495": "milloin: {v}",
   "496": "paikka: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} päivää / 60 = {h} h. Kokoaikainen = 160 h kuukaudessa.",
-  "498": "Yksi agentti.",
-  "499": "Koko toimistotyönne."
+  "500": "Tekoälyagentit,",
+  "501": "jotka hoitavat toimistotyönne."
  }
 }

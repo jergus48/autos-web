@@ -496,6 +496,6 @@
  "495": "when: {v}",
  "496": "place: {v}",
  "497": "{m} x {mi} min x {sh}% x {d} days / 60 = {h} h. Full-time = 160 h a month.",
- "498": "One agent.",
- "499": "Your whole back office."
+ "500": "AI agents",
+ "501": "that run your back office."
 }
