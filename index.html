@@ -1,796 +1,420 @@
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <noscript>
-    <style>
-      [data-swiftrix-name="Container"]:has([data-swiftrix-name="Why Us Card 2"]) {
-        visibility: visible !important
-      }
-    </style>
-  </noscript>
-  <style>
-    html,
-    body {
-      background: #0a0a0b;
-      margin: 0
-    }
-  </style>
-  <title>Swiftrix | Software Automation Studio</title>
-  <meta name="description"
-    content="swiftrix is a software automation studio building reliable, custom workflows and AI integrations that eliminate manual work and save teams hours every week.">
-  <meta name="swiftrix-search-index"
-    content="https://framerusercontent.com/sites/5r5yNgQL3sGfJQIIxdRcGz/searchIndex-yx25zg1ncKMg.json">
-  <meta name="swiftrix-search-index-fallback"
-    content="https://framerusercontent.com/sites/5r5yNgQL3sGfJQIIxdRcGz/searchIndex-KnGDl19XhKx9.json">
-  <meta name="swiftrix-html-plugin" content="disable">
-  <link href="assets/images/swiftrixLogo.png" rel="icon" media="(prefers-color-scheme: light)">
-  <link href="assets/images/swiftrixLogo.png" rel="icon" media="(prefers-color-scheme: dark)">
-  <link rel="apple-touch-icon" href="assets/images/i5pxst1mjdbctqbzgefiaajz9nc.png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Swiftrix | Software Automation Studio">
-  <meta property="og:description"
-    content="swiftrix is a software automation studio building reliable, custom workflows and AI integrations that eliminate manual work and save teams hours every week.">
-  <meta property="og:image" content="assets/images/swiftrixLogo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Swiftrix | Software Automation Studio">
-  <meta name="twitter:description"
-    content="swiftrix is a software automation studio building reliable, custom workflows and AI integrations that eliminate manual work and save teams hours every week.">
-  <meta name="twitter:image" content="assets/images/swiftrixLogo.png">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="">
-  <meta name="robots" content="max-image-preview:large">
-  <link rel="stylesheet" href="/css/home-base.css">
-  <style id="vex-fix">
-    .vex-nav {
-      position: relative;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      width: calc(100% - 48px);
-      max-width: 890px;
-      margin: 24px auto 0;
-      padding: 10px 14px 10px 24px;
-      background: rgba(18, 18, 21, .72);
-      border-radius: 100px;
-      box-shadow: rgba(0, 0, 0, .5) 0 12px 34px 0;
-      -webkit-backdrop-filter: saturate(1.4) blur(16px);
-      backdrop-filter: saturate(1.4) blur(16px);
-      border: 1px solid rgba(176, 229, 98, .14);
-      box-sizing: border-box;
-    }
-
-    .vex-logo {
-      display: flex;
-      align-items: center;
-      flex: 0 0 auto;
-    }
-
-    .vex-logo img {
-      height: 49px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-
-    .vex-links {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-    }
-
-    .vex-links a {
-      text-decoration: none;
-      color: #f4f2ef;
-      font-size: 17px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: color .2s;
-      font-family: "Roboto", "Roboto Placeholder", sans-serif;
-    }
-
-    .vex-links a:hover {
-      color: #b0e562;
-    }
-
-    .vex-cta {
-      flex: 0 0 auto;
-      text-decoration: none;
-      color: #0a0a0c;
-      font-weight: 600;
-      font-size: 16px;
-      padding: 13px 26px;
-      border-radius: 100px;
-      white-space: nowrap;
-      background: linear-gradient(135deg, #c5f07a 0%, #a0d64a 100%);
-      box-shadow: 0 12px 26px -10px rgba(160, 214, 74, .6);
-      transition: filter .2s;
-    }
-
-    .vex-cta:hover {
-      filter: brightness(1.06);
-    }
-
-    @media(max-width:860px) {
-      .vex-links {
-        display: none;
-      }
-    }
-
-    /* Room for the 5th nav link (AI assistant) before the burger menu takes over. */
-    @media(min-width:861px) and (max-width:1260px) {
-      .vex-links { gap: 18px; }
-      .vex-links a { font-size: 15px; }
-    }
-    @media(min-width:861px) and (max-width:960px) {
-      .vex-links { gap: 13px; }
-      .vex-links a { font-size: 14px; }
-    }
-    @media(min-width:1261px) {
-      .vex-links { gap: 22px; }
-    }
-
-    /* ===== FAQ answer panels (injected by js/vex-fix.js) ===== */
-    .vex-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .32s ease;
-      width: 100%;
-    }
-
-    .vex-answer p {
-      margin: 0;
-      padding: 4px 24px 22px;
-      font-size: 16px;
-      line-height: 1.6;
-      color: #a7a7a2;
-      font-family: inherit;
-    }
-
-    [data-swiftrix-name="Plus Icon"] {
-      transition: transform .25s ease;
-    }
-
-    /* ===== mobile nav ===== */
-    .vex-mlink {
-      display: none;
-    }
-
-    .vex-burger {
-      display: none;
-    }
-
-    @media(max-width:860px) {
-      .vex-nav {
-        position: relative;
-        gap: 12px;
-      }
-
-      .vex-links {
-        display: none;
-        position: absolute;
-        top: calc(100% + 12px);
-        right: 8px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 2px;
-        min-width: 230px;
-        background: #141417;
-        border-radius: 18px;
-        padding: 10px;
-        box-shadow: 0 18px 44px -12px rgba(10, 10, 12, .18);
-        z-index: 80;
-      }
-
-      .vex-links.open {
-        display: flex;
-      }
-
-      .vex-links a {
-        display: block;
-        width: 100%;
-        padding: 13px 16px;
-        border-radius: 12px;
-        font-size: 16px;
-        font-style: normal;
-      }
-
-      .vex-links a:hover {
-        background: #1e1e23;
-      }
-
-      .vex-mlink {
-        display: block;
-        margin-top: 6px;
-        text-align: center;
-        color: #0a0a0c !important;
-        background: linear-gradient(135deg, #c5f07a 0%, #a0d64a 100%);
-        font-weight: 600;
-      }
-
-      .vex-mlink:hover {
-        filter: brightness(1.05);
-        background: linear-gradient(135deg, #c5f07a 0%, #a0d64a 100%) !important;
-      }
-
-      .vex-cta {
-        display: none;
-      }
-
-      .vex-burger {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        width: 48px;
-        height: 44px;
-        flex: 0 0 auto;
-        cursor: pointer;
-        background: #17171a;
-        border: 1px solid #2a2a31;
-        border-radius: 50%;
-      }
-
-      .vex-burger span {
-        display: block;
-        width: 18px;
-        height: 2px;
-        background: #f4f2ef;
-        border-radius: 2px;
-        transition: .25s;
-      }
-
-      .vex-burger.open span:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
-      }
-
-      .vex-burger.open span:nth-child(2) {
-        opacity: 0;
-      }
-
-      .vex-burger.open span:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
-      }
-    }
-
-    /* ===== Our previous projects (moving line) ===== */
-    .vex-projects {
-      position: relative;
-      z-index: 1;
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 80px 0;
-      font-family: inherit;
-    }
-
-    .vex-projects-head {
-      text-align: center;
-      margin-bottom: 48px;
-      padding: 0 24px;
-    }
-
-    .vex-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #141417;
-      border: 1px solid #26262c;
-      border-radius: 60px;
-      padding: 10px 20px;
-      font-size: 14px;
-      color: #a7a7a2;
-      font-style: italic;
-      box-shadow: 0 8px 30px -12px rgba(10, 10, 12, .12);
-      margin-bottom: 22px;
-    }
-
-    .vex-pill span {
-      color: #b0e562;
-      font-style: normal;
-    }
-
-    .vex-projects-head h2 {
-      font-size: clamp(30px, 5vw, 46px);
-      font-weight: 700;
-      letter-spacing: -1px;
-      color: #f4f2ef;
-      margin: 0;
-    }
-
-    .vex-projects-more{text-align:center;margin-top:30px}.vex-projects-more a{display:inline-block;padding:11px 22px;border-radius:999px;border:1px solid rgba(176,229,98,.45);color:#b0e562;font-weight:500;text-decoration:none;transition:background .15s}.vex-projects-more a:hover{background:rgba(176,229,98,.12)}
-    .vex-marquee {
-      overflow: hidden;
-      width: 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    }
-
-    .vex-track {
-      display: flex;
-      align-items: stretch;
-      gap: 22px;
-      width: max-content;
-      padding: 0 11px;
-      animation: vex-scroll 55s linear infinite;
-    }
-
-    @keyframes vex-scroll {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(calc(-50% - 11px));
-      }
-    }
-
-    .vex-card {
-      flex: 0 0 360px;
-      width: 360px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      background: #141417;
-      border: 1px solid #26262c;
-      border-radius: 18px;
-      padding: 26px;
-    }
-
-    .vex-card-tag {
-      align-self: flex-start;
-      background: #0f0f12;
-      border: 1px solid #2a2a31;
-      border-radius: 40px;
-      padding: 7px 14px;
-      font-size: 12.5px;
-      color: #b0e562;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .vex-card-text {
-      font-size: 15px;
-      line-height: 1.55;
-      color: #c9c9c4;
-      margin: 0 0 18px;
-      flex: 1;
-    }
-
-    .vex-card-line {
-      height: 1px;
-      background: #26262c;
-      margin-bottom: 16px;
-    }
-
-    .vex-card-company {
-      font-weight: 700;
-      color: #f4f2ef;
-      font-size: 16px;
-    }
-
-    .vex-card-role {
-      font-size: 14px;
-      color: #8a8780;
-      font-style: italic;
-      margin-top: 2px;
-    }
-
-    /* ===== mobile stat boxes: equal height for symmetry ===== */
-    @media(max-width:860px) {
-      .swiftrix-5xn0V {
-        min-height: 120px !important;
-        height: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-      }
-    }
-  </style>
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@300,400,500,600,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/deck-theme.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600&display=swap">
-  <link rel="stylesheet" href="/css/hero-night.css">
-  <link rel="stylesheet" href="/css/night-page.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiftrix | AI agents that do the back office work</title>
+<meta name="description" content="Swiftrix builds AI agents that read your emails, enter orders and invoices, answer customers and prepare reports inside the systems you already use.">
+<link rel="icon" href="assets/swiftrixLogo.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home-v2.css">
 </head>
-
 <body>
-  <div id="main" data-swiftrix-no-content="" data-swiftrix-generated-page="">
-    <div data-swiftrix-root=""
-      class="swiftrix-A8AZy swiftrix-U6lRU swiftrix-uj9R4 swiftrix-Lj8dJ swiftrix-nJjkg swiftrix-ygDM9 swiftrix-72rtr7"
-      style="min-height: 100vh; width: auto;">
-      <div class="swiftrix-1h5ax3o-container">
-        <nav class="vex-nav"> <a class="vex-logo" href="./"><img src="assets/images/swiftrixLogo.png"
-              alt="swiftrix"></a>
-          <div class="vex-links" id="vexLinks"> <a href="./#process">How It Works</a> <a href="./#testimonial">Case Studies</a> <a href="/assistant">AI assistant</a> <a href="./#faq">FAQ</a> <a class="vex-mlink"
-              href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a> </div> <a class="vex-cta"
-            href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a> <button class="vex-burger" id="vexBurger" aria-label="Menu"
-            aria-expanded="false"><span></span><span></span><span></span></button>
-        </nav>
-      </div>
-      <section class="hn" data-swiftrix-name="Hero" aria-label="Swiftrix: AI agents that work through the night">
-        <div class="hn-sky hn-sky-base"></div><div class="hn-sky hn-sky-dusk"></div><div class="hn-sky hn-sky-dawn"></div>
-        <canvas class="hn-stars" aria-hidden="true"></canvas>
-        <div class="hn-floor" aria-hidden="true"></div>
-        <div class="hn-wrap">
-          <div class="hn-copy">
-            <div class="hn-clock hn-glass hn-in" style="--d:0"><span class="hn-dot"></span>AGENT ON SHIFT<span class="hn-sep"></span><span class="hn-time">18:00</span><span class="hn-sep"></span>VILNIUS</div>
-            <h1 class="hn-h">While you sleep, <span class="hn-lime">the work gets done.</span></h1>
-            <p class="hn-sub hn-in" style="--d:700">Swiftrix builds AI agents that <b>read your emails, enter orders and invoices, answer customers and prepare reports</b> inside the systems you already use. Anything unclear waits for a person in the morning.</p>
-            <div class="hn-ctas hn-in" style="--d:850">
-              <a class="hn-btn hn-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call about an AI agent <svg class="hn-arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-              <button class="hn-btn hn-glass hn-replay" type="button">Replay tonight's shift</button>
-            </div>
-            <div class="hn-tally hn-in" style="--d:1000" aria-label="Tonight so far">
-              <div class="hn-glass"><b data-k="orders">0</b><span>orders entered</span></div>
-              <div class="hn-glass"><b data-k="replies">0</b><span>customers answered</span></div>
-              <div class="hn-glass"><b data-k="invoices">0</b><span>invoices booked</span></div>
-              <div class="hn-glass hn-hand"><b data-k="handed">0</b><span>left for a person</span></div>
-            </div>
-          </div>
-          <div class="hn-stage" aria-hidden="true">
-            <div class="hn-cam">
-              <div class="hn-panel hn-glass hn-p-inbox" data-pos="-175,-150,-160"><div class="hn-ph">Inbox <i>orders@yourcompany</i></div><div class="hn-list hn-inbox"></div></div>
-              <div class="hn-panel hn-glass hn-p-agent" data-pos="0,-5,0"><div class="hn-beam"></div><div class="hn-ph">Swiftrix agent <span class="hn-status">READING</span></div><div class="hn-subj"></div><div class="hn-fields"></div><div class="hn-conf"><i></i></div></div>
-              <div class="hn-panel hn-glass hn-p-erp" data-pos="165,175,170"><div class="hn-ph">Your systems <i>ERP · CRM · Accounting</i></div><div class="hn-rows"></div><div class="hn-toast"><svg width="14" height="14" viewBox="0 0 24 24" style="color:#c5f07a;flex:none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Waiting for the next email</span></div></div>
-              <div class="hn-packet"></div>
-            </div>
-            <div class="hn-morning hn-glass" role="status">
-              <span class="hn-eyebrow">08:00 · Morning report</span>
-              <h3>Good morning. Here is what happened overnight.</h3>
-              <ul><li><b data-m="orders">0</b>orders entered</li><li><b data-m="replies">0</b>customers answered</li><li><b data-m="invoices">0</b>invoices booked</li><li><b data-m="handed">0</b>waiting for you</li></ul>
-              <button class="hn-btn hn-btn-lime hn-replay" type="button">Replay the night</button>
-            </div>
+<div class="bg" aria-hidden="true"><div class="bg-glow"></div><div class="bg-grain"></div></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="./"><img src="assets/swiftrix-mark.png" alt="">Swiftrix</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#agents">Agents</a>
+    <a href="#calc">Savings</a>
+    <a href="#work">Our work</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-lime btn-sm" href="https://cal.com/swiftrix/30-minute-call">Book a call</a>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <a class="pill reveal" href="#agents"><span class="dot"></span>AI agents<span class="pill-sep"></span><span class="mono">on shift 24/7</span></a>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1 class="hero-h kin">
+    <span class="line"><span class="w">Watch</span> <span class="w sheen">one</span> <span class="w sheen">agent</span></span>
+    <span class="line"><span class="w sheen">run</span> <span class="w sheen">your</span> <span class="w sheen">back</span> <span class="w sheen">office.</span></span>
+  </h1>
+  <p class="hero-p reveal">We build AI agents that read your emails, enter orders and invoices, answer customers and prepare reports, inside the systems you already use. Scroll, and watch one work a shift.</p>
+  <div class="hero-cta reveal">
+    <a class="btn btn-lime" href="https://cal.com/swiftrix/30-minute-call">Book a call <span class="arr">&rsaquo;</span></a>
+    <a class="btn btn-ghost" href="#agents">Explore the agents</a>
+  </div>
+  <div class="hero-stage" aria-hidden="true">
+    <div class="tilt" id="heroTilt">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="mono">swiftrix agent &middot; orders@yourcompany</span></div>
+        <div class="win-body hero-win">
+          <aside class="win-side">
+            <div class="side-h mono">Inbox</div>
+            <div class="mail on"><b>Baltic Timber</b><span>Order PO-2291: 40 pallets</span></div>
+            <div class="mail"><b>R. Kowalski</b><span>Where is my order #8812?</span></div>
+            <div class="mail"><b>Accounts, Nordline</b><span>Invoice INV-5530</span></div>
+            <div class="mail"><b>Jonas, Kaunas</b><span>Quote for 120 m2 flooring</span></div>
+          </aside>
+          <div class="win-main">
+            <div class="status"><span class="spin"></span><div><b id="hStat">Running</b><span class="mono" id="hSub">Reading PO-2291</span></div></div>
+            <div class="h-feed" id="hFeed"></div>
           </div>
         </div>
-        <div class="hn-clients hn-in" style="--d:1200"><span>Running in production at</span><img src="assets/images/upshiftt.png" alt="Upshift"><img src="assets/images/geosoul.png" alt="Geosoul"><img src="assets/images/hakom.png" alt="Hakom"><img src="assets/images/aluprint.png" alt="Aluprint"><img src="assets/images/gaya.png" alt="Gaya"></div>
-        <svg class="hn-dial" aria-hidden="true"></svg>
-      </section>
-      <div class="nx" id="nx">
-        <div class="nx-sky" aria-hidden="true"><canvas class="nx-stars"></canvas><div class="nx-aurora"></div><div class="nx-dawn"></div><div class="nx-grain"></div></div>
-
-        <!-- AI agents -->
-        <section class="nx-sec nx-agents" id="di-agentai" aria-labelledby="nx-agents-h">
-          <div class="nx-in">
-            <header class="nx-head" data-rv>
-              <span class="nx-eye"><i></i>AI agents</span>
-              <h2 class="nx-h2" id="nx-agents-h" data-split>AI agents that <em>work</em> for you</h2>
-              <p class="nx-lead">We build AI agents that read emails, enter orders and invoices, answer customers and prepare reports on their own. Connected to your systems, they work around the clock.</p>
-              <div class="nx-ctas">
-                <a class="nx-btn nx-btn-lime" href="/demo">Try the demo <span class="nx-arr" aria-hidden="true">→</span></a>
-                <a class="nx-btn nx-glass" href="/assistant">Describe your problem</a>
-              </div>
-            </header>
-            <div class="nx-agent-grid">
-              <article class="nx-card nx-glass nx-agent" data-rv data-tilt>
-                <div class="nx-top"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h3>Email &amp; orders</h3></div>
-                <p>Enters orders and invoices from your inbox</p>
-                <div class="nx-mini" aria-hidden="true">
-                  <div class="mi-mail"><b>Baltic Timber</b><span>Order PO-2291: 40 pallets</span></div>
-                  <div class="mi-arrow">↓</div>
-                  <div class="mi-row"><span class="mi-tag">ORDER</span><span>PO-2291 entered in ERP</span></div>
-                </div>
-              </article>
-              <article class="nx-card nx-glass nx-agent" data-rv data-tilt style="--d:120">
-                <div class="nx-top"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><h3>Customer service</h3></div>
-                <p>Answers customers around the clock</p>
-                <div class="nx-mini" aria-hidden="true">
-                  <div class="mi-chat"><div class="mi-b">Where is my order #8812?</div><div class="mi-typing"><i></i><i></i><i></i></div><div class="mi-b r">Shipped today. Here is your tracking link.</div></div>
-                </div>
-              </article>
-              <article class="nx-card nx-glass nx-agent" data-rv data-tilt style="--d:240">
-                <div class="nx-top"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3>Documents &amp; reports</h3></div>
-                <p>Prepares quotes and reports</p>
-                <div class="nx-mini" aria-hidden="true">
-                  <div class="mi-doc"><div class="mi-page"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mi-meta"><b>Quote Q-118.pdf</b><div class="mi-bar"><i></i></div><span class="mi-ready">Ready for your review</span></div></div>
-                </div>
-              </article>
-              <article class="nx-card nx-glass nx-agent" data-rv data-tilt style="--d:360">
-                <div class="nx-top"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span><h3>Sales &amp; CRM</h3></div>
-                <p>Follows up on enquiries and leads</p>
-                <div class="nx-mini" aria-hidden="true">
-                  <div class="mi-crm"><div class="mi-col">New</div><div class="mi-col">Followed up</div><div class="mi-col">Meeting</div></div>
-                  <div class="mi-lead">Jonas, Kaunas</div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Time leak -->
-        <section class="nx-sec nx-leak" aria-labelledby="nx-leak-h">
-          <div class="nx-in">
-            <div data-rv>
-              <span class="nx-eye"><i></i>Where time goes</span>
-              <h2 class="nx-h2" id="nx-leak-h" style="margin-top:20px">Most teams are <em>bleeding time</em></h2>
-              <div class="nx-stat-line"><b><span data-count="73">0</span>%</b><span>of teams waste hours every week on manual work.</span></div>
-              <p class="nx-lead">Discover where your time actually leaks and how to turn repetitive manual work into systems that run themselves.</p>
-              <div class="nx-ctas"><a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Claim your automation audit <span class="nx-arr" aria-hidden="true">→</span></a></div>
-            </div>
-            <div class="nx-week nx-glass" data-rv style="--d:150" aria-label="Example week: manual hours turned into automated hours">
-              <div class="nx-week-head"><div class="nx-seg" role="group" aria-label="Show the week"><button type="button" data-st="0" class="on">Today</button><button type="button" data-st="1">With an agent</button></div><span class="nx-back">Hours back <b><span class="nx-saved">0</span> h</b></span></div>
-              <div class="nx-day"><span>MON</span><div class="nx-hours" data-m="1,2,5,6"></div></div>
-              <div class="nx-day"><span>TUE</span><div class="nx-hours" data-m="0,3,4"></div></div>
-              <div class="nx-day"><span>WED</span><div class="nx-hours" data-m="1,2,6,7"></div></div>
-              <div class="nx-day"><span>THU</span><div class="nx-hours" data-m="0,4,5"></div></div>
-              <div class="nx-day"><span>FRI</span><div class="nx-hours" data-m="2,3,6,7"></div></div>
-              <div class="nx-legend"><span><i class="lg-m"></i>Manual, repetitive work</span><span><i class="lg-a"></i>Taken over by an agent</span><span><i class="lg-r"></i>Your team's real work</span></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Why us -->
-        <section class="nx-sec nx-why" id="why-us" aria-labelledby="nx-why-h">
-          <div class="nx-in">
-            <header class="nx-head" data-rv>
-              <span class="nx-eye"><i></i>Why us</span>
-              <h2 class="nx-h2" id="nx-why-h" data-split>Results you can <em>feel</em></h2>
-            </header>
-              <div class="nx-stats" data-rv>
-                <div class="nx-stat"><b><span data-count="5">0</span>+</b><span>Years of experience</span></div>
-                <div class="nx-stat"><b><span data-count="6">0</span>+</b><span>Industries served</span></div>
-                <div class="nx-stat"><b><span data-count="99">0</span>%</b><span>Customer retention</span></div>
-                <div class="nx-stat"><b>1–2 wk</b><span>To first results</span></div>
-              </div>
-            <div class="nx-bento">
-              <article class="nx-card nx-glass" data-rv data-tilt>
-                <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4 3.4 7.2 8 8 4.6-.8 8-4 8-8V7Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                <h3>Predictable Automations</h3>
-                <p>We don’t gamble with guesswork. Every automation we build is planned, tested, and made to run reliably, day in, day out.</p>
-              </article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:120">
-                <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-                <h3>Process Diagnosis™</h3>
-                <p>Every decision comes from hard numbers, not guesswork, so you know exactly where time leaks are fixed.</p>
-              </article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:240">
-                <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/></svg></span>
-                <h3>Custom Integrations</h3>
-                <p>Custom, high-performing integrations built to fit your stack and run fast. No generic templates.</p>
-              </article>
-              <article class="nx-card nx-glass" data-rv data-tilt>
-                <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></span>
-                <h3>Optimization Lab™</h3>
-                <p>Your workflows are tested, tweaked, and optimized weekly to squeeze maximum efficiency from every process.</p>
-              </article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:120">
-                <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></svg></span>
-                <h3>Uptime Guarantee</h3>
-                <p>If we don’t hit the promised KPI, we work free until we do. That’s how confident we are in results.</p>
-              </article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:240">
-                <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span>
-                <h3>Proven Results</h3>
-                <p>Real, working solutions: we’ve built custom automations across logistics, recycling, engineering, retail and more. Systems running in production, not slideware.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Statement -->
-        <section class="nx-sec nx-state" id="cta" aria-label="We are not an agency">
-          <div class="nx-orb" aria-hidden="true"></div>
-          <div class="nx-in">
-            <span class="nx-eye" data-rv><i></i>Who we are</span>
-            <p class="nx-scrub" data-scrub data-hl="agency.,lean,independent,good">We are not an agency. We’re a lean, independent team doing good work for good people. Without the overhead, handoffs, or hierarchy.</p>
-            <div class="nx-ctas" data-rv><a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Claim your automation audit <span class="nx-arr" aria-hidden="true">→</span></a></div>
-          </div>
-        </section>
-
-        <!-- Benefits -->
-        <section class="nx-sec nx-benefits" aria-labelledby="nx-ben-h">
-          <div class="nx-in">
-            <header class="nx-head" data-rv>
-              <span class="nx-eye"><i></i>Benefits</span>
-              <h2 class="nx-h2" id="nx-ben-h" data-split>Software automation made <em>simple</em> and reliable</h2>
-            </header>
-            <div class="nx-ben">
-              <article class="nx-card nx-glass" data-rv data-tilt><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><div><h3>Time Savings</h3><p>Reclaim hours every single week.</p></div></article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:100"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5Z"/><circle cx="15" cy="9" r="1.5"/></svg></span><div><h3>Rapid Deployment</h3><p>Get your automations live fast.</p></div></article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:200"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><h3>Reliable Integrations</h3><p>Built to turn manual steps into flows.</p></div></article>
-              <article class="nx-card nx-glass" data-rv data-tilt><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="5" height="7" rx="1"/><rect x="10" y="9" width="5" height="12" rx="1"/><rect x="17" y="4" width="5" height="17" rx="1"/></svg></span><div><h3>Scalable Systems</h3><p>Automation that scales with your team.</p></div></article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:100"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/><polyline points="8 12 10 10 12 12 14 9"/></svg></span><div><h3>Process Insights</h3><p>See what drives speed and savings.</p></div></article>
-              <article class="nx-card nx-glass" data-rv data-tilt style="--d:200"><span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span><div><h3>Automation Expertise</h3><p>Systems built for software businesses.</p></div></article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Process -->
-        <section class="nx-sec nx-proc" id="process" aria-labelledby="nx-proc-h">
-          <div class="nx-in">
-            <header class="nx-head" data-rv>
-              <span class="nx-eye"><i></i>Process</span>
-              <h2 class="nx-h2" id="nx-proc-h" data-split>How it <em>works</em></h2>
-              <p class="nx-lead">Six steps from the first call to systems that run on their own.</p>
-              <div class="nx-ctas"><a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Claim your automation audit <span class="nx-arr" aria-hidden="true">→</span></a></div>
-            </header>
-            <div class="nx-steps" role="list">
-              <div class="nx-steps-line" aria-hidden="true"><i></i><b></b></div>
-              <article class="nx-card nx-glass nx-step" role="listitem"><span class="nx-step-n">01</span><small>Step 01</small><h3>Discovery Call</h3><p>We learn about your team, goals, and current workflows.</p></article>
-              <article class="nx-card nx-glass nx-step" role="listitem"><span class="nx-step-n">02</span><small>Step 02</small><h3>Workflow Audit</h3><p>In-depth analysis to uncover leaks and opportunities.</p></article>
-              <article class="nx-card nx-glass nx-step" role="listitem"><span class="nx-step-n">03</span><small>Step 03</small><h3>Custom Strategy</h3><p>Tailored automation plan designed for your operation.</p></article>
-              <article class="nx-card nx-glass nx-step" role="listitem"><span class="nx-step-n">04</span><small>Step 04</small><h3>Build &amp; Deploy</h3><p>We build and deploy automations across your key tools.</p></article>
-              <article class="nx-card nx-glass nx-step" role="listitem"><span class="nx-step-n">05</span><small>Step 05</small><h3>Optimization Loop</h3><p>Weekly testing, monitoring, and improvements for max efficiency.</p></article>
-              <article class="nx-card nx-glass nx-step" role="listitem"><span class="nx-step-n">06</span><small>Step 06</small><h3>Scale &amp; Grow</h3><p>Double down on what works to unlock predictable time savings.</p></article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Services -->
-        <section class="nx-sec nx-services" id="services" aria-labelledby="nx-svc-h">
-          <div class="nx-in">
-            <header class="nx-head is-center" data-rv>
-              <span class="nx-eye"><i></i>Services</span>
-              <h2 class="nx-h2" id="nx-svc-h" data-split>Comprehensive services <em>we offer</em></h2>
-            </header>
-            <div class="nx-svc">
-              <article class="nx-svc-card" data-rv>
-                <div class="nx-svc-body">
-                  <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg></span>
-                  <h3>Workflow Automation</h3>
-                  <p>Automations designed to eliminate manual work and accelerate output.</p>
-                  <h4>What’s included</h4>
-                  <ul class="nx-checks">
-                    <li style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Process mapping &amp; discovery</li>
-                    <li style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Custom integration builds</li>
-                    <li style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Multi-tool workflow setup</li>
-                    <li style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Weekly performance monitoring</li>
-                    <li style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Continuous optimization for efficiency</li>
-                  </ul>
-                  <a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Contact us <span class="nx-arr" aria-hidden="true">→</span></a>
-                </div>
-              </article>
-              <article class="nx-svc-card" data-rv style="--d:150">
-                <div class="nx-svc-body">
-                  <span class="nx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span>
-                  <h3>Process Optimization</h3>
-                  <p>Maximize every workflow with data-driven improvements.</p>
-                  <h4>What’s included</h4>
-                  <ul class="nx-checks">
-                    <li style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Full workflow audit &amp; analysis</li>
-                    <li style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>System &amp; integration optimization</li>
-                    <li style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Performance tracking setup</li>
-                    <li style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Testing &amp; validation for every flow</li>
-                    <li style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Weekly recommendations for efficiency</li>
-                  </ul>
-                  <a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Contact us <span class="nx-arr" aria-hidden="true">→</span></a>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- Comparison -->
-        <section class="nx-sec nx-compare" id="comparison" aria-labelledby="nx-vs-h">
-          <div class="nx-in">
-            <header class="nx-head is-center" data-rv>
-              <span class="nx-eye"><i></i>Comparison</span>
-              <h2 class="nx-h2" id="nx-vs-h" data-split>Choosing swiftrix <em>over others</em></h2>
-            </header>
-            <div class="nx-vs" data-rv>
-              <div class="nx-vs-col them">
-                <h3>Other agencies</h3>
-                <ul>
-                  <li style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Run generic scripts</span></li>
-                  <li style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Brittle setups</span></li>
-                  <li style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>One-size-fits-all</span></li>
-                  <li style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Slow results</span></li>
-                  <li style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>No accountability</span></li>
-                  <li style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Limited optimization</span></li>
-                  <li style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Surface-level fixes</span></li>
-                </ul>
-              </div>
-              <div class="nx-vs-mid" aria-hidden="true"><div class="nx-vs-orb nx-glass">V/S</div></div>
-              <div class="nx-vs-col us nx-glass">
-                <h3 class="nx-wm"><img src="assets/images/swiftrix-mark.png" alt="">Swiftrix</h3>
-                <ul>
-                  <li style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tailored automations</li>
-                  <li style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Reliable time savings</li>
-                  <li style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tailored automation systems</li>
-                  <li style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Fast results</li>
-                  <li style="--k:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Uptime-or-free guarantee</li>
-                  <li style="--k:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Continuous workflow improvements</li>
-                  <li style="--k:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Data-driven efficiency gains</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Case studies -->
-        <section class="nx-sec nx-cases" id="testimonial" aria-labelledby="nx-cases-h">
-          <div class="nx-cases-pin">
-            <div class="nx-cases-head">
-              <header class="nx-head" data-rv>
-                <span class="nx-eye"><i></i>Case studies</span>
-                <h2 class="nx-h2" id="nx-cases-h" data-split>Our previous <em>projects</em></h2>
-              </header>
-              <a class="nx-btn nx-glass" href="/projects" data-rv>See each project in detail <span class="nx-arr" aria-hidden="true">→</span></a>
-            </div>
-            <div class="nx-cases-track">
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>01 / 08</span><b>hakom.sk</b></div><h3>Document &amp; Protocol Signing</h3><p>We digitised the entire protocol sign-off process on the factory floor. Workers log in with their factory ID card, see every new document they must review, and sign off digitally, replacing hundreds of paper forms with a fully auditable record.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>02 / 08</span><b>aluprint.sk</b></div><h3>Document &amp; Protocol Signing</h3><p>We rolled out the same card-based signing system across Aluprint's production line, so management can prove at a glance that every worker has read and accepted the latest protocols, with no paperwork to chase.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>03 / 08</span><b>gaya.sk</b></div><h3>Invoice Archive Cleanup</h3><p>We built a program wired into their scanner that checks each scanned paper invoice against the database and tells staff exactly which ones can be discarded, freeing up a large amount of storage space.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>04 / 08</span><b>geosoul.sk</b></div><h3>Structural Calculation Engine</h3><p>A custom app that performs the statics calculations for their geotechnical projects and auto-generates a tailored Word report per project, integrated with their products and handling different anchor types and soil conditions.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>05 / 08</span><b>unisport-kovac.sk</b></div><h3>Database Migration</h3><p>We automated the full migration of their very large legacy database from the old website to the new one, cleaning and re-sorting the data on the way so every record landed in the right place.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>06 / 08</span><b>urbarlamac.sk</b></div><h3>Monthly Ownership Calculations</h3><p>An automation that generates the association's monthly Excel payout calculations for its members based on the latest land-ownership certificates, a tedious manual task that now runs automatically.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>07 / 08</span><b>joinupshift.com</b></div><h3>Clipper Recruitment &amp; Management Portal</h3><p>A complete portal for managing clippers end to end: recruit and onboard them, manage their accounts, automate their payouts, and track the sales, views and revenue each clipper generates from one dashboard.</p><div class="nx-case-foot">Automation project</div></article>
-              <article class="nx-case nx-card nx-glass" data-tilt><div class="nx-case-top"><span>08 / 08</span><b>lithuanianshorts.com</b></div><h3>Film Programming &amp; Reporting Tool</h3><p>An internal tool built around the Lithuanian Shorts film archive. It syncs the catalogue from their website automatically, builds film programmes that fit a chosen film count and running time, and produces screening and revenue reports as Word or PDF in Lithuanian or English.</p><div class="nx-case-foot">Automation project</div></article>
-              <a class="nx-case nx-card nx-glass is-more" href="/projects"><span class="nx-eye"><i></i>All projects</span><h3>See each project in detail</h3><p>Figures, scope and what changed for each client.</p><span class="nx-btn nx-btn-lime" style="margin-top:8px">Open projects <span class="nx-arr" aria-hidden="true">→</span></span></a>
-            </div>
-            <div class="nx-cases-bar" aria-hidden="true"><i></i></div>
-          </div>
-        </section>
-
-        <!-- FAQ -->
-        <section class="nx-sec nx-faq" id="faq" aria-labelledby="nx-faq-h">
-          <div class="nx-in">
-            <header class="nx-head" data-rv>
-              <span class="nx-eye"><i></i>FAQ</span>
-              <h2 class="nx-h2" id="nx-faq-h" data-split>Frequently asked <em>questions</em></h2>
-              <p class="nx-lead">Still not sure? A short call answers the rest.</p>
-              <div class="nx-ctas"><a class="nx-btn nx-glass" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call <span class="nx-arr" aria-hidden="true">→</span></a></div>
-            </header>
-            <div class="nx-qs">
-              <div class="nx-q nx-glass" data-rv><button type="button" aria-expanded="false">Do I have to pay upfront for your services?<i></i></button><div class="nx-a"><p>We ask for a 30–50% upfront payment to start the work, with the balance due on delivery. Live automations are then kept running under a monthly upkeep fee that covers monitoring, maintenance, and support.</p></div></div>
-              <div class="nx-q nx-glass" data-rv style="--d:60"><button type="button" aria-expanded="false">Will swiftrix work for small teams and startups?<i></i></button><div class="nx-a"><p>Absolutely. Small teams often see the biggest gains, because manual work eats a larger share of their day. Every build is tailored to your size, budget, and tools.</p></div></div>
-              <div class="nx-q nx-glass" data-rv style="--d:120"><button type="button" aria-expanded="false">Which tools and platforms do you integrate with?<i></i></button><div class="nx-a"><p>Virtually anything with an API: CRMs, spreadsheets, email, Slack, databases, payment systems, and custom internal tools. If it has an interface, we can usually automate it.</p></div></div>
-              <div class="nx-q nx-glass" data-rv style="--d:180"><button type="button" aria-expanded="false">Do you handle process optimization or just builds?<i></i></button><div class="nx-a"><p>Both. We start by mapping and diagnosing your workflows to remove waste, then build the automations. Ongoing optimization is part of every engagement.</p></div></div>
-              <div class="nx-q nx-glass" data-rv style="--d:240"><button type="button" aria-expanded="false">Can I cancel anytime if I’m not satisfied?<i></i></button><div class="nx-a"><p>Yes. There are no long lock-in contracts. If we're not delivering value you're free to stop, though most teams choose to stay.</p></div></div>
-              <div class="nx-q nx-glass" data-rv style="--d:300"><button type="button" aria-expanded="false">What makes swiftrix different from other providers?<i></i></button><div class="nx-a"><p>We're engineers, not a generic agency. Every automation is custom-built for your stack, monitored continuously, and backed by our uptime guarantee.</p></div></div>
-              <div class="nx-q nx-glass" data-rv style="--d:360"><button type="button" aria-expanded="false">Do you build the automations or just advise on strategy?<i></i></button><div class="nx-a"><p>We build. Strategy is included, but you walk away with working, production-ready automations, not just a deck of recommendations.</p></div></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Final call: dawn -->
-        <section class="nx-sec nx-final" aria-labelledby="nx-final-h">
-          <div class="nx-sun" aria-hidden="true"></div>
-          <div class="nx-horizon" aria-hidden="true"></div>
-          <div class="nx-in">
-            <header class="nx-head is-center" data-rv>
-              <span class="nx-eye"><i></i>Get started</span>
-              <h2 class="nx-h2" id="nx-final-h" data-split>Wake up to work that is <em>already done</em></h2>
-              <p class="nx-lead">Book a call and we will find the tasks an AI agent can take over in your business. First results in one to two weeks.</p>
-              <div class="nx-report" aria-hidden="true">
-                <span class="nx-glass"><b><span data-count="41">0</span></b> orders entered</span>
-                <span class="nx-glass"><b><span data-count="117">0</span></b> customers answered</span>
-                <span class="nx-glass"><b><span data-count="23">0</span></b> invoices booked</span>
-              </div>
-              <div class="nx-ctas" style="margin-top:10px">
-                <a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call about an AI agent <span class="nx-arr" aria-hidden="true">→</span></a>
-                <a class="nx-btn nx-glass" href="/demo">Try the demo</a>
-              </div>
-            </header>
-          </div>
-        </section>
-
-        <footer class="nx-foot">
-          <div class="nx-in">
-            <div><a class="nx-brand nx-wm" href="./"><img src="assets/images/swiftrix-mark.png" alt="">Swiftrix</a><p>Experts in software automation delivering reliable, time-saving workflows.</p></div>
-            <nav aria-label="Footer">
-              <a href="#process">How it works</a><a href="#testimonial">Case studies</a>
-              <a href="/assistant">AI assistant</a><a href="/projects">Projects</a>
-              <a href="#faq">FAQ</a><a href="/demo">Demo</a>
-              <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
-            </nav>
-            <a class="nx-btn nx-btn-lime" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
-            <div class="nx-copy"><span>© 2026 swiftrix. All Rights Reserved.</span><span>Vilnius, Lithuania</span></div>
-          </div>
-        </footer>
       </div>
-
     </div>
-    <div id="overlay"></div>
   </div>
-  <script src="js/inline_scripts.js"></script>
-  <script src="js/vex-fix.js"></script>
-  <script src="/js/cal-popup.js" defer></script>
-  <script src="/js/hero-night.js" defer></script>
-  <script src="/js/night-page.js" defer></script>
-</body>
+</section>
 
+<section class="logos" aria-label="Clients">
+  <span class="mono logos-h">Systems we built are running at</span>
+  <div class="marquee"><div class="track">
+    <img src="assets/hakom.png" alt="Hakom"><img src="assets/aluprint.png" alt="Aluprint"><img src="assets/gaya.png" alt="Gaya"><img src="assets/geosoul.png" alt="Geosoul"><img src="assets/upshiftt.png" alt="Upshift">
+    <img src="assets/hakom.png" alt="" aria-hidden="true"><img src="assets/aluprint.png" alt="" aria-hidden="true"><img src="assets/gaya.png" alt="" aria-hidden="true"><img src="assets/geosoul.png" alt="" aria-hidden="true"><img src="assets/upshiftt.png" alt="" aria-hidden="true">
+  </div></div>
+</section>
+
+<!-- STORY: sticky console, chapters on the left -->
+<section class="story" id="how" aria-label="How an agent works a shift">
+  <div class="story-pin">
+    <nav class="rail" aria-label="Chapters">
+      <button data-go="0"><i></i><span>Inbox</span></button>
+      <button data-go="1"><i></i><span>Work</span></button>
+      <button data-go="2"><i></i><span>Judgement</span></button>
+      <button data-go="3"><i></i><span>Morning</span></button>
+    </nav>
+    <div class="story-grid">
+      <div class="chapters">
+        <article class="chap" data-i="0">
+          <span class="kicker mono">01 &middot; Inbox</span>
+          <h2>It reads every email.</h2>
+          <p>Orders, questions, invoices and enquiries are sorted the moment they land, and each one goes to the right job.</p>
+          <div class="card log" data-log="0">
+            <div class="card-h"><span class="dot"></span>Agent log<span class="tag mono">Example shift</span></div>
+            <ul class="log-list"></ul>
+          </div>
+        </article>
+        <article class="chap" data-i="1">
+          <span class="kicker mono">02 &middot; Work</span>
+          <h2>It does the work.</h2>
+          <p>It enters the order in your ERP, checks stock, books the invoice and sends the confirmation. The same way your team would, only at 2 a.m.</p>
+          <div class="card steps" data-steps="1">
+            <div class="card-h"><span class="dot"></span>Order PO-2291<span class="tag mono">Step <b class="step-n">0</b> of 5</span></div>
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+            <ol class="step-list">
+              <li><span class="tick"></span><div><b>Read the order email</b><small>Baltic Timber &middot; 40 pallets</small></div></li>
+              <li><span class="tick"></span><div><b>Matched the customer</b><small>Account found in your CRM</small></div></li>
+              <li><span class="tick"></span><div><b>Checked stock</b><small>40 pallets available</small></div></li>
+              <li><span class="tick"></span><div><b>Entered PO-2291 in the ERP</b><small>Delivery Thursday</small></div></li>
+              <li><span class="tick"></span><div><b>Sent the confirmation</b><small>Copy saved to the thread</small></div></li>
+            </ol>
+          </div>
+        </article>
+        <article class="chap" data-i="2">
+          <span class="kicker mono">03 &middot; Judgement</span>
+          <h2>It asks when it is unsure.</h2>
+          <p>Anything unclear is not guessed. It waits for a person, with the question already written.</p>
+          <div class="card ask">
+            <div class="card-h"><span class="dot amber"></span>Needs a person<span class="tag mono">1 item</span></div>
+            <div class="ask-body">
+              <b>Order from Nordline has no delivery address.</b>
+              <p>Draft reply ready: "Should the 12 crates go to the Vilnius office or to the Kaunas warehouse?"</p>
+              <div class="ask-act"><span class="chip">Send draft</span><span class="chip ghost">Edit</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="chap" data-i="3">
+          <span class="kicker mono">04 &middot; Morning</span>
+          <h2>You wake up to a report.</h2>
+          <p>What was done overnight, what is waiting for you, and nothing else to chase.</p>
+          <div class="card report">
+            <div class="card-h"><span class="dot"></span>08:00 &middot; Morning report<span class="tag mono">Example</span></div>
+            <div class="nums">
+              <div><b data-count="37">0</b><span>orders entered</span></div>
+              <div><b data-count="52">0</b><span>customers answered</span></div>
+              <div><b data-count="19">0</b><span>invoices booked</span></div>
+              <div><b data-count="3">0</b><span>waiting for you</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="console-wrap" aria-hidden="true">
+        <div class="win console">
+          <div class="win-bar"><i></i><i></i><i></i><span class="mono screen-title">Inbox</span></div>
+          <div class="screens">
+            <div class="screen s0 on">
+              <div class="sc-row hdr mono"><span>From</span><span>Subject</span><span>Sorted as</span></div>
+              <div class="sc-rows" id="inboxRows"></div>
+            </div>
+            <div class="screen s1">
+              <div class="erp">
+                <div class="erp-h"><b>Sales order</b><span class="mono">PO-2291</span></div>
+                <div class="erp-grid">
+                  <label>Customer<span class="fill" data-v="Baltic Timber UAB"></span></label>
+                  <label>Item<span class="fill" data-v="Pine pallet 1200x800"></span></label>
+                  <label>Quantity<span class="fill" data-v="40"></span></label>
+                  <label>Delivery<span class="fill" data-v="Thursday, AM"></span></label>
+                </div>
+                <div class="erp-foot"><span class="mono saved">Saved to ERP</span></div>
+              </div>
+            </div>
+            <div class="screen s2">
+              <div class="rv">
+                <div class="rv-top"><span class="rv-badge">Held for review</span><span class="mono">Order draft &middot; not entered</span><span class="mono rv-t">09:14</span></div>
+                <div class="rv-mail">
+                  <div class="rv-from"><span class="av">NL</span><div><b>Laura Vaitkė</b><small>Nordline Logistics &middot; laura@nordline.lt</small></div></div>
+                  <p class="rv-subj">Order: 12 crates, urgent</p>
+                  <p class="rv-body">Hi, please send 12 crates of the 60&times;40 oak boards as soon as you can. Same as last time. Thanks, Laura</p>
+                </div>
+                <div class="rv-check">
+                  <div class="rv-row"><span>Customer</span><b>Nordline Logistics UAB</b><i class="ok"></i></div>
+                  <div class="rv-row"><span>Item</span><b>Oak board 60&times;40 &middot; 12 crates</b><i class="ok"></i></div>
+                  <div class="rv-row miss"><span>Deliver to</span><b>2 addresses on file, email names none</b><i></i></div>
+                </div>
+                <div class="rv-draft">
+                  <div class="rv-dh"><span>Draft reply</span><small class="mono">to laura@nordline.lt</small></div>
+                  <p>Hi Laura, thanks for the order. Should the 12 crates go to the Vilnius office or to the Kaunas warehouse?</p>
+                  <div class="rv-act"><span class="rv-btn pri">Send</span><span class="rv-btn">Edit</span><span class="mono rv-wait">Waiting for you</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="screen s3">
+              <div class="rp">
+                <div class="rp-h">
+                  <div><span class="rp-k mono">Overnight &middot; 22:00 to 07:00</span><b class="rp-total">108 <small>tasks done</small></b></div>
+                  <span class="rp-delta mono">+14% vs last night</span>
+                </div>
+                <div class="rp-legend mono"><span><i class="c1"></i>Orders 37</span><span><i class="c2"></i>Replies 52</span><span><i class="c3"></i>Invoices 19</span></div>
+                <div class="rp-chart">
+                  <div class="rp-grid mono"><span>30</span><span>20</span><span>10</span><span>0</span></div>
+                  <div class="rp-bars" id="rpBars"></div>
+                </div>
+                <div class="rp-foot"><span class="rp-warn"></span>3 items waiting for you<span class="rp-open">Open</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="progress"><i id="storyBar"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT EXPLORER -->
+<section class="sec" id="agents">
+  <div class="sec-head reveal">
+    <span class="pill sm"><span class="dot"></span>Agents</span>
+    <h2 class="h2">Look inside the agents.<br><span class="dim">Pick one and watch it work.</span></h2>
+  </div>
+  <div class="explorer reveal">
+    <div class="ex-tabs" role="tablist" aria-label="AI agents">
+      <div class="ex-group mono">General</div>
+      <button role="tab" aria-selected="true" data-a="orders">Email &amp; orders</button>
+      <button role="tab" data-a="service">Customer service</button>
+      <button role="tab" data-a="docs">Documents &amp; reports</button>
+      <button role="tab" data-a="sales">Sales &amp; CRM</button>
+      <div class="ex-group mono">By industry</div>
+      <button role="tab" data-a="construction">Construction quotes</button>
+      <button role="tab" data-a="accounting">Accounting month-end</button>
+      <button role="tab" data-a="lettings">Letting agents</button>
+      <button role="tab" data-a="haulage">Haulage quotes</button>
+      <button role="tab" data-a="dental">Dentists &amp; opticians</button>
+    </div>
+    <div class="ex-panel" role="tabpanel" aria-live="polite">
+      <div class="ex-top">
+        <div><span class="mono ex-kind">Agent</span><h3 class="ex-title">Email &amp; orders</h3><p class="ex-desc"></p></div>
+        <a class="btn btn-ghost btn-sm ex-link" href="https://swiftrix.eu/demo">Try the live demo <span class="arr">&rsaquo;</span></a>
+      </div>
+      <div class="ex-views" role="tablist" aria-label="Look inside">
+        <button class="on" data-v="run">Run</button><button data-v="rules">Rules</button><button data-v="tools">Tools</button><button data-v="try">Try your own</button>
+        <span class="ex-views-ind"></span>
+      </div>
+      <div class="ex-view on" data-view="run">
+        <div class="ex-run">
+          <div class="ex-in"><span class="mono lbl">Comes in</span><div class="bubble in"></div></div>
+          <div class="ex-steps"><span class="mono lbl">The agent</span><ol></ol></div>
+          <div class="ex-out"><span class="mono lbl">Goes out</span><div class="bubble out"></div></div>
+        </div>
+        <button class="replay mono" type="button">Replay</button>
+      </div>
+      <div class="ex-view" data-view="rules">
+        <div class="rules-grid">
+          <div class="rcol"><span class="mono lbl">Does on its own</span><ul class="r-alone"></ul></div>
+          <div class="rcol"><span class="mono lbl">Hands to a person</span><ul class="r-hand"></ul></div>
+        </div>
+        <p class="ex-note">Example rules. Yours are agreed with you and can change any time.</p>
+      </div>
+      <div class="ex-view" data-view="tools">
+        <div class="tools-map"><div class="tm-core">Agent</div><div class="tm-nodes"></div></div>
+        <p class="ex-note">Example connections. We work with the systems you already use.</p>
+      </div>
+      <div class="ex-view" data-view="try">
+        <div class="try-grid">
+          <div>
+            <span class="mono lbl">Write or paste a message</span>
+            <textarea id="tryIn" rows="6" placeholder="e.g. Hi, could you send 25 pallets to our Leeds depot by Friday? PO-4410. Thanks, Sarah"></textarea>
+            <div class="try-eg mono"><button data-eg="0">Order</button><button data-eg="1">Where is my order</button><button data-eg="2">Quote</button><button data-eg="3">Booking</button><button data-eg="4">Complaint</button></div>
+            <button class="btn btn-lime btn-sm" id="tryGo" type="button">Run the agent <span class="arr">&rsaquo;</span></button>
+            <p class="ex-note">Runs in your browser on simple example rules. Nothing is sent anywhere.</p>
+          </div>
+          <div class="try-out">
+            <span class="mono lbl">What the agent does</span>
+            <div class="try-intent"></div>
+            <ol class="try-steps"></ol>
+            <div class="bubble out try-reply"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="sec">
+  <div class="sec-head center reveal">
+    <h2 class="h2">Not a chatbot.<br><span class="dim">A colleague that does the work.</span></h2>
+    <p class="lead">An agent is connected to your inbox and systems, follows your rules, and keeps a record of every step.</p>
+  </div>
+  <div class="bento">
+    <div class="tile t-wide reveal">
+      <div class="tile-art sys" aria-hidden="true">
+        <svg class="sys-wires"></svg>
+        <div class="sys-col">
+          <span class="sys-cap mono">Reads from</span>
+          <span class="node" data-n="inbox"><b>Inbox</b><small>orders, requests</small></span>
+          <span class="node" data-n="sheets"><b>Sheets</b><small>price lists</small></span>
+        </div>
+        <div class="sys-mid"><span class="core">Agent</span><span class="core-say mono">waiting for work</span></div>
+        <div class="sys-col">
+          <span class="sys-cap mono">Writes to</span>
+          <span class="node" data-n="erp"><b>ERP</b><small>orders</small></span>
+          <span class="node" data-n="crm"><b>CRM</b><small>customers</small></span>
+          <span class="node" data-n="acc"><b>Accounting</b><small>invoices</small></span>
+        </div>
+      </div>
+      <h3>Connected to your systems</h3><p>Email, ERP, CRM, accounting, spreadsheets. If it has an API or a screen, the agent can usually work in it.</p>
+    </div>
+    <div class="tile reveal">
+      <div class="tile-art clock" aria-hidden="true"><div class="dial"><i class="hand"></i></div></div>
+      <h3>Works around the clock</h3><p>Nights, weekends, the Monday morning pile. Work is done when it arrives.</p>
+    </div>
+    <div class="tile reveal">
+      <div class="tile-art rules" aria-hidden="true">
+        <div class="r-item"><span class="r-label">Incoming</span><b class="r-what">Quote &middot; &euro;4,200 &middot; Vilnius</b></div>
+        <div class="r-list"><span class="rule">Quotes over &euro;15,000 go to a person</span><span class="rule">Only towns we serve</span><span class="rule">New clients get a call</span></div>
+        <div class="r-out"><span></span></div>
+      </div>
+      <h3>You stay in charge</h3><p>Your rules decide what it may do alone and what it hands over.</p>
+    </div>
+    <div class="tile t-wide reveal">
+      <div class="tile-art trail mono" aria-hidden="true">
+        <div class="tr-bar"><i></i>agent.log<span>live</span></div>
+        <ol class="tr-list"></ol>
+      </div>
+      <h3>Every step logged</h3><p>See exactly what was done and why. Nothing happens out of sight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec" id="calc">
+  <div class="calc reveal glow">
+    <div class="calc-l">
+      <span class="pill sm"><span class="dot"></span>Your numbers</span>
+      <h2 class="h2">How much time<br><span class="dim">would come back?</span></h2>
+      <p class="lead">Move the sliders to match your week. The maths uses only your numbers.</p>
+      <label class="sl"><span>Emails, orders and requests per day</span><b id="vMsgs">60</b><input type="range" id="cMsgs" min="5" max="400" step="5" value="60"></label>
+      <label class="sl"><span>Minutes each, on average</span><b id="vMin">4</b><input type="range" id="cMin" min="1" max="20" step="1" value="4"></label>
+      <label class="sl"><span>Share the agent handles alone</span><b id="vShare">60%</b><input type="range" id="cShare" min="10" max="90" step="5" value="60"></label>
+      <label class="sl"><span>Working days per month</span><b id="vDays">21</b><input type="range" id="cDays" min="15" max="30" step="1" value="21"></label>
+    </div>
+    <div class="calc-r">
+      <div class="big"><b id="oHours">0</b><span>hours a month back</span></div>
+      <div class="calc-row"><div><b id="oDay">0</b><span>hours a day</span></div><div><b id="oFte">0</b><span>full-time people's worth</span></div></div>
+      <div class="calc-bar"><i id="oBar"></i></div>
+      <p class="mono calc-f" id="oFormula"></p>
+      <a class="btn btn-lime" href="https://cal.com/swiftrix/30-minute-call">Find out what an agent could take <span class="arr">&rsaquo;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec">
+  <div class="sec-head center reveal">
+    <span class="pill sm"><span class="dot"></span>How it works</span>
+    <h2 class="h2">From first call to an agent on shift.</h2>
+  </div>
+  <div class="steps4">
+    <div class="st reveal"><span class="num mono">01</span><h3>Discovery call</h3><p>We learn about your team, your goals and the work that eats the week.</p></div>
+    <div class="st reveal"><span class="num mono">02</span><h3>Workflow audit</h3><p>We map the process and find the tasks an agent can take over safely.</p></div>
+    <div class="st reveal"><span class="num mono">03</span><h3>Build &amp; deploy</h3><p>We build the agent into your tools and run it alongside your team first.</p></div>
+    <div class="st reveal"><span class="num mono">04</span><h3>Improve every week</h3><p>We monitor, test and tune it, so it keeps getting better at your work.</p></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="work-head reveal">
+    <div class="sec-head">
+      <span class="pill sm"><span class="dot"></span>Our work</span>
+      <h2 class="h2">Running in production.<br><span class="dim">Not slideware.</span></h2>
+    </div>
+    <div class="work-nav">
+      <span class="work-count mono"><b>01</b> / 08</span>
+      <button class="wn prev" type="button" aria-label="Previous projects" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="wn next" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="work-wrap reveal at-start">
+  <div class="work-rail" tabindex="0" aria-label="Projects">
+    <article class="wk"><span class="mono">hakom.sk</span><h3>Document &amp; protocol signing</h3><p>Workers sign off factory protocols with their ID card, replacing hundreds of paper forms with an auditable record.</p></article>
+    <article class="wk"><span class="mono">aluprint.sk</span><h3>Protocol signing on the line</h3><p>Management can prove at a glance that every worker has read and accepted the latest protocols.</p></article>
+    <article class="wk"><span class="mono">gaya.sk</span><h3>Invoice archive cleanup</h3><p>A scanner-linked program checks each paper invoice against the database and says which ones can go.</p></article>
+    <article class="wk"><span class="mono">geosoul.sk</span><h3>Structural calculation engine</h3><p>Statics calculations for geotechnical projects, with a tailored Word report generated for each one.</p></article>
+    <article class="wk"><span class="mono">unisport-kovac.sk</span><h3>Database migration</h3><p>A very large legacy database moved to the new site, cleaned and re-sorted on the way.</p></article>
+    <article class="wk"><span class="mono">urbarlamac.sk</span><h3>Monthly ownership calculations</h3><p>Monthly payout spreadsheets built automatically from the latest land-ownership certificates.</p></article>
+    <article class="wk"><span class="mono">joinupshift.com</span><h3>Recruitment &amp; payout portal</h3><p>Recruit, onboard and pay clippers, and track the sales and views each one brings, from one dashboard.</p></article>
+    <article class="wk"><span class="mono">lithuanianshorts.com</span><h3>Film programming &amp; reporting</h3><p>Builds film programmes to a chosen count and running time, with screening and revenue reports.</p></article>
+  </div>
+  </div>
+  <div class="work-prog reveal"><i></i></div>
+  <div class="work-foot reveal"><a class="btn btn-ghost btn-sm" href="https://swiftrix.eu/projects">See every project <span class="arr">&rsaquo;</span></a></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="faq-grid">
+    <div class="sec-head reveal">
+      <span class="pill sm"><span class="dot"></span>FAQ</span>
+      <h2 class="h2">Questions,<br><span class="dim">answered.</span></h2>
+      <p class="lead">Still not sure? A short call answers the rest.</p>
+    </div>
+    <div class="faq reveal">
+      <details><summary>How is this different from ChatGPT?</summary><p>ChatGPT answers when you ask. An agent is connected to your inbox and systems, does the task end to end, follows your rules and logs every step.</p></details>
+      <details><summary>Do I have to pay upfront?</summary><p>We ask for a 30 to 50% upfront payment to start the work, with the balance due on delivery. Live agents are then kept running under a monthly upkeep fee that covers monitoring, maintenance and support.</p></details>
+      <details><summary>Will it work for a small team?</summary><p>Yes. Small teams often see the biggest gains, because manual work eats a larger share of their day. Every build is tailored to your size, budget and tools.</p></details>
+      <details><summary>Which tools can it work with?</summary><p>Virtually anything with an API: CRMs, spreadsheets, email, Slack, databases, payment systems and custom internal tools.</p></details>
+      <details><summary>Can I stop if I am not satisfied?</summary><p>Yes. There are no long lock-in contracts. If we are not delivering value you are free to stop.</p></details>
+      <details><summary>Do you build it, or only advise?</summary><p>We build. Strategy is included, but you get a working agent in production, not a deck of recommendations.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta reveal">
+  <div class="cta-in">
+    <h2 class="h2">Wake up to work<br><span class="sheen">that is already done.</span></h2>
+    <p class="lead">Book a call and we will find the tasks an AI agent can take over in your business.</p>
+    <a class="btn btn-lime" href="https://cal.com/swiftrix/30-minute-call">Book a call <span class="arr">&rsaquo;</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="./"><img src="assets/swiftrix-mark.png" alt="">Swiftrix</a>
+  <span class="mono">AI agents and automation, built to run.</span>
+  <nav><a href="https://swiftrix.eu/privacy">Privacy</a><a href="https://swiftrix.eu/terms">Terms</a><a href="mailto:info@swiftrix.eu">info@swiftrix.eu</a></nav>
+</footer>
+
+<script src="js/cal-popup-v2.js" defer></script>
+<script src="js/home-v2.js" defer></script>
+</body>
 </html>
