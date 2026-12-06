@@ -446,7 +446,8 @@ img{display:block;max-width:100%}
   .nav-links{display:none}
   .story{height:auto;margin-top:40px}
   .story-pin{position:relative;height:auto;display:block}
-  .story-grid{grid-template-columns:1fr;gap:0}
+  .story-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .chap h2{overflow-wrap:break-word;hyphens:auto}
   .chapters{height:auto}
   .chap{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;padding:70px 0 0}
   .console-wrap{display:none}
