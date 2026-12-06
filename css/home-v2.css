@@ -440,7 +440,7 @@ img{display:block;max-width:100%}
   .work-rail{grid-auto-columns:minmax(280px,calc((100% - 16px) / 2))}
   .steps4{grid-template-columns:1fr 1fr;row-gap:36px}.steps4::before{display:none}
   .faq-grid{grid-template-columns:1fr;gap:10px}
-  .win-body{grid-template-columns:1fr}.win-side{display:none}
+  .win-body{grid-template-columns:minmax(0,1fr)}.win-side{display:none}
 }
 @media (max-width:560px){
   .hero{padding-top:120px}
@@ -456,6 +456,22 @@ img{display:block;max-width:100%}
   /* hero: the two-line desktop headline breaks badly on a phone, so a shorter one is shown */
   .hero-h{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hero-hm{display:block}
+  /* hero window: status box always full width, long lines cut instead of stretching the window */
+  .win-bar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .win-body{min-height:0}
+  .win-main{padding:18px;gap:18px}
+  .status{align-self:stretch}
+  .h-feed div{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:0 12px}
+  /* explorer tools: the round map is too cramped on a phone, so the agent sits on top of a 2x2 grid */
+  .ex-panel .tools-map{height:auto;display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:24px}
+  .ex-panel .tm-core{position:relative;left:auto;top:auto;transform:none}
+  .ex-panel .tm-core::after{content:"";position:absolute;left:50%;top:100%;height:30px;border-left:1px dashed rgba(197,240,122,.45)}
+  .ex-panel .tm-nodes{position:relative;inset:auto;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ex-panel .tm-node{overflow-wrap:anywhere;hyphens:auto}
+  .ex-panel .tm-nodes svg{display:none}
+  .ex-panel .tm-node{position:relative;left:auto !important;top:auto !important;transform:none;white-space:normal;padding:12px 12px 12px 28px;font-weight:600}
+  .ex-panel .tm-node::before{content:"";position:absolute;left:13px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+  .ex-panel .tm-node small{font-weight:400;margin-top:2px}
   /* connected systems: stacked top to bottom, inputs above the agent, outputs below */
   .sys{grid-template-columns:1fr;gap:26px;padding:4px 0}
   .sys-col{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -595,7 +611,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .explorer{grid-template-columns:minmax(0,1fr)}
   .ex-panel,.calc-l,.calc-r{min-width:0}
   .calc{padding:28px;gap:30px}
-  .ex-views{display:flex;overflow-x:auto;max-width:100%}
+  .ex-views{display:flex;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .ex-views::-webkit-scrollbar{display:none}
   .ex-views button{flex:none}
   .tools-map{height:360px}
 }
