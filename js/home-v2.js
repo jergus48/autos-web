@@ -221,7 +221,13 @@
   const exo = new IntersectionObserver(es => { if (es[0].isIntersecting) { playAgent('orders'); exo.disconnect(); } }, { threshold: .3 });
   exo.observe($('.explorer'));
   // fill the panel right away so it is never empty
-  (() => { const a = AG.orders; $('.ex-desc').textContent = a.desc; })();
+  // (steps and messages too, so the panel already has its full height and nothing below it moves when it starts playing)
+  (() => {
+    const a = AG.orders; $('.ex-desc').textContent = a.desc;
+    $('.bubble.in').innerHTML = `<span class="from">${a.in[0]}</span>${a.in[1]}`;
+    $('.bubble.out').innerHTML = `<span class="from">${a.out[0]}</span>${a.out[1]}`;
+    $('.ex-steps ol').innerHTML = a.steps.map(s => `<li><span class="tick"></span>${s}</li>`).join('');
+  })();
 
   /* bento: each tile runs its loop only while it is on screen */
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -238,15 +244,25 @@
     const nodes = Object.fromEntries($$('.node', sys).map(n => [n.dataset.n, n]));
     const NS = 'http://www.w3.org/2000/svg', wires = {};
     const draw = () => {
-      const b = sys.getBoundingClientRect(), c = core.getBoundingClientRect();
+      const b = sys.getBoundingClientRect(), c = core.getBoundingClientRect(), m = core.parentNode.getBoundingClientRect();
       svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
       svg.innerHTML = '';
+      // on a phone the columns stack, so the wires run vertically: inputs into the top of the agent, outputs out of the bottom
+      const vert = sys.children[1].getBoundingClientRect().bottom <= c.top;
       Object.entries(nodes).forEach(([k, n]) => {
         const r = n.getBoundingClientRect(), left = n.closest('.sys-col') === sys.children[1];
-        const x1 = (left ? r.right : r.left) - b.left, y1 = r.top + r.height / 2 - b.top;
-        const x2 = (left ? c.left : c.right) - b.left, y2 = c.top + c.height / 2 - b.top;
-        const mx = (x1 + x2) / 2, p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+        const p = document.createElementNS(NS, 'path');
+        if (vert) {
+          const x1 = r.left + r.width / 2 - b.left, y1 = (left ? r.bottom : r.top) - b.top;
+          const x2 = c.left + c.width / 2 - b.left, y2 = (left ? c.top : m.bottom) - b.top;
+          const my = (y1 + y2) / 2;
+          p.setAttribute('d', `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+        } else {
+          const x1 = (left ? r.right : r.left) - b.left, y1 = r.top + r.height / 2 - b.top;
+          const x2 = (left ? c.left : c.right) - b.left, y2 = c.top + c.height / 2 - b.top;
+          const mx = (x1 + x2) / 2;
+          p.setAttribute('d', `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+        }
         svg.appendChild(p); wires[k] = p;
       });
     };
@@ -470,7 +486,26 @@
   addEventListener('resize', moveInd); setTimeout(moveInd, 300);
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { moveInd(); o.disconnect(); } }).observe($('.explorer'));
 
-  /* try your own message: a small rule-based reader, all in the browser */
+  /* try your own message: a small rule-based reader, all in the browser.
+     Keyword patterns (RX) and every sentence below are replaced per language at build time. */
+  const L = Object.assign({ locale: 'en-GB' }, window.HOME_L10N);
+  const RX = Object.assign({
+    angry: 'refund|complain|damaged|disappoint|unacceptable|angry|terrible|again|second time',
+    status: 'where is|track|not arrived|hasn.?t arrived|status of|delivery date',
+    quote: 'quote|price|how much|estimate|cost',
+    booking: 'book|viewing|appointment|visit|reschedul|available',
+    invoice: 'invoice|receipt|payment|paid',
+    order: 'order|send|deliver|need|pallets?|supply|po[- ]?\\d',
+    thanks: 'thanks|regards|cheers|best|thank you',
+    units: 'pallets?|boxes|crates|units|pcs|pieces|m2|m²|sq ?m|tonnes?|kg|items?',
+    days: 'today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|this week|january|february|march|april|may|june|july|august|september|october|november|december',
+    week: 'week',
+    prep: 'to|in|at',
+    own: 'our'
+  }, L.rx);
+  const re = (p, fl = 'iu') => new RegExp(p, fl);
+  const f = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] == null ? '' : o[k]));
+  const num = n => n.toLocaleString(L.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const EG = [
     'Hi, could you send 25 pallets to our Leeds depot by Friday? PO-4410. Thanks, Sarah',
     'Hello, where is my order #9921? It should have arrived on Tuesday. Mark',
@@ -481,54 +516,72 @@
   $$('.try-eg button').forEach(b => b.addEventListener('click', () => { $('#tryIn').value = EG[+b.dataset.eg]; run(); }));
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function read(t) {
-    const low = t.toLowerCase();
-    const name = (t.match(/(?:thanks|regards|cheers|best|thank you)[,!.]?\s+([A-Z][a-z]+)/i) || t.match(/\n\s*([A-Z][a-z]+)\s*$/) || t.match(/[.!]\s+([A-Z][a-z]+)\s*$/) || [])[1];
-    const qty = (t.match(/(\d+(?:[.,]\d+)?)\s*(pallets?|boxes|crates|units|pcs|pieces|m2|m²|sq ?m|tonnes?|kg|items?)/i) || []);
+    const cap = m => (m && /^\p{Lu}/u.test(m[1]) ? m[1] : undefined);
+    const name = cap(t.match(re('(?:' + RX.thanks + ')[,!.]?\\s+(\\p{L}+)'))) || (t.match(/\n\s*(\p{Lu}\p{Ll}+)\s*$/u) || [])[1] || (t.match(/[.!]\s+(\p{Lu}\p{Ll}+)\s*$/u) || [])[1];
+    const qty = t.match(re('(\\d+(?:[.,]\\d+)?)\\s*((?:' + RX.units + ')\\p{L}*)')) || [];
     const ref = (t.match(/(PO[- ]?\d+|#\d+|INV[- ]?\d+)/i) || [])[1];
-    const day = (t.match(/\b(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|this week|january|february|march|april|may|june|july|august|september|october|november|december)\b/i) || [])[1];
-    const MONTHS = /^(January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/;
-    let place = (t.match(/\b(?:to|in|at)\s+(?:our\s+)?([A-Z][a-z]+)(?:\s+depot|\s+office|\s+site)?/) || [])[1];
-    if (place && MONTHS.test(place)) place = null;
-    let intent = 'general', angry = /refund|complain|damaged|disappoint|unacceptable|angry|terrible|again|second time/.test(low);
-    if (angry) intent = 'complaint';
-    else if (/where is|track|not arrived|hasn.?t arrived|status of|delivery date/.test(low)) intent = 'status';
-    else if (/quote|price|how much|estimate|cost/.test(low)) intent = 'quote';
-    else if (/book|viewing|appointment|visit|reschedul|available/.test(low)) intent = 'booking';
-    else if (/invoice|receipt|payment|paid/.test(low)) intent = 'invoice';
-    else if (/order|send|deliver|need|pallets?|supply|po[- ]?\d/.test(low)) intent = 'order';
+    const day = (t.match(re('(?<![\\p{L}])((?:' + RX.days + ')\\p{L}*)')) || [])[1];
+    let place = (t.match(re('(?<![\\p{L}])(?:' + RX.prep + ')\\s+(?:(?:' + RX.own + ')\\s+)?(\\p{Lu}\\p{Ll}+)', 'u')) || [])[1];
+    if (place && re('^(?:' + RX.days + ')$').test(place)) place = null;
+    const low = t.toLowerCase();
+    let intent = 'general';
+    if (re(RX.angry).test(low)) intent = 'complaint';
+    else if (re(RX.status).test(low)) intent = 'status';
+    else if (re(RX.quote).test(low)) intent = 'quote';
+    else if (re(RX.booking).test(low)) intent = 'booking';
+    else if (re(RX.invoice).test(low)) intent = 'invoice';
+    else if (re(RX.order).test(low)) intent = 'order';
     return { name, qty: qty[1] ? qty[1] + ' ' + qty[2] : null, ref, day, place, intent };
   }
   const LABEL = { order: 'New order', status: 'Order status', quote: 'Quote request', booking: 'Booking', invoice: 'Invoice', complaint: 'Complaint', general: 'General question' };
+  // returns [steps, index of the step that needs a person (-1 = none), reply]
   function plan(r) {
-    const hi = r.name ? `Hi ${r.name},` : 'Hi,';
-    const P = {
-      order: [[`Read the order${r.qty ? ': ' + r.qty : ''}`, `Matched the customer in the CRM`, r.qty ? `Checked stock for ${r.qty}` : `Missing quantity: asks the customer`, r.ref ? `Entered ${r.ref.toUpperCase()} in the ERP` : `Entered the order in the ERP`, `Wrote the confirmation`], r.qty ? -1 : 2,
-        `${hi}\nthanks, your order${r.qty ? ' for ' + r.qty : ''} is confirmed${r.place ? ' for ' + r.place : ''}${r.day ? ', delivery ' + r.day : ''}.${r.ref ? ' Reference ' + r.ref.toUpperCase() + '.' : ''}`],
-      status: [[`Read the question`, r.ref ? `Found order ${r.ref}` : `Looked up the customer's latest order`, `Checked the courier status`, `Wrote the reply with tracking`], -1,
-        `${hi}\nyour order${r.ref ? ' ' + r.ref : ''} is with the courier and arrives tomorrow. Here is your tracking link.`],
-      quote: [[`Read the request${r.qty ? ': ' + r.qty : ''}`, `Pulled your price list`, r.qty ? `Calculated materials and labour` : `Missing size: asks for measurements`, `Built the quote for your review`], r.qty ? -1 : 2,
-        r.qty ? `For your review:\nquote for ${r.qty}${r.day ? ', ' + r.day : ''} is ready. Approve it and it goes to ${r.name || 'the customer'}.` : `${hi}\nhappy to quote. Could you send the size in m2 and the address?`],
-      booking: [[`Read the request`, `Matched it to the listing or service`, r.day ? `Checked the diary for ${r.day}` : `Checked the diary for free slots`, `Booked and sent the confirmation`], -1,
-        `${hi}\nyou are booked for ${!r.day ? 'Thursday' : /week/i.test(r.day) ? 'Tuesday ' + r.day : r.day} at 11:00. Reply if you need another time.`],
-      invoice: [[`Read the document`, `Checked the supplier and VAT number`, `Matched it to an order`, `Booked it in your accounting`], -1,
-        `Booked:\ninvoice${r.ref ? ' ' + r.ref.toUpperCase() : ''} matched to its order and posted. Nothing for you to do.`],
-      complaint: [[`Read the message`, `Recognised a complaint`, `Pulled the order history`, `Handed to a person with a summary`], 3,
-        `To your team:\n${r.name || 'A customer'} is unhappy and asks for a refund. Order history and a suggested reply are attached. Not answered automatically.`],
-      general: [[`Read the message`, `Searched your answers`, `Not sure: drafted a reply for a person`], 2,
-        `Waiting for a person:\nthe agent drafted a reply but will not send it until someone checks it.`],
-    };
-    return P[r.intent];
+    const v = { ...r, REF: r.ref ? r.ref.toUpperCase() : '' };
+    const hi = r.name ? f('Hi {name},', v) : 'Hi,';
+    if (r.intent === 'order') {
+      const body = ['thanks, your order is confirmed.'];
+      if (r.qty) body.push(f('Quantity: {qty}.', v));
+      if (r.place) body.push(f('Deliver to: {place}.', v));
+      if (r.day) body.push(f('When: {day}.', v));
+      if (r.ref) body.push(f('Reference: {REF}.', v));
+      return [[r.qty ? f('Read the order: {qty}', v) : 'Read the order', 'Matched the customer in the CRM',
+        r.qty ? f('Checked stock for {qty}', v) : 'Missing quantity: asks the customer',
+        r.ref ? f('Entered {REF} in the ERP', v) : 'Entered the order in the ERP', 'Wrote the confirmation'], r.qty ? -1 : 2, hi + '\n' + body.join(' ')];
+    }
+    if (r.intent === 'status') {
+      return [['Read the question', r.ref ? f('Found order {ref}', v) : "Looked up the customer's latest order", 'Checked the courier status', 'Wrote the reply with tracking'], -1,
+        hi + '\n' + (r.ref ? f('your order {ref} is with the courier and arrives tomorrow. Here is your tracking link.', v) : 'your order is with the courier and arrives tomorrow. Here is your tracking link.')];
+    }
+    if (r.intent === 'quote') {
+      return [[r.qty ? f('Read the request: {qty}', v) : 'Read the request', 'Pulled your price list', r.qty ? 'Calculated materials and labour' : 'Missing size: asks for measurements', 'Built the quote for your review'], r.qty ? -1 : 2,
+        r.qty ? f('For your review:\nthe quote for {qty} is ready. Approve it and it goes out.', v) : hi + '\nhappy to quote. Could you send the size in m2 and the address?'];
+    }
+    if (r.intent === 'booking') {
+      const when = !r.day ? 'Thursday' : re(RX.week).test(r.day) ? f('Tuesday, {day}', v) : r.day;
+      return [['Read the request', 'Matched it to the listing or service', r.day ? f('Checked the diary for {day}', v) : 'Checked the diary for free slots', 'Booked and sent the confirmation'], -1,
+        hi + '\n' + f('you are booked for {when} at 11:00. Reply if you need another time.', { when })];
+    }
+    if (r.intent === 'invoice') {
+      return [['Read the document', 'Checked the supplier and VAT number', 'Matched it to an order', 'Booked it in your accounting'], -1,
+        r.ref ? f('Booked:\ninvoice {REF} matched to its order and posted. Nothing for you to do.', v) : 'Booked:\ninvoice matched to its order and posted. Nothing for you to do.'];
+    }
+    if (r.intent === 'complaint') {
+      return [['Read the message', 'Recognised a complaint', 'Pulled the order history', 'Handed to a person with a summary'], 3,
+        f('To your team:\n{who} is unhappy and asks for a refund. Order history and a suggested reply are attached. Not answered automatically.', { who: r.name || 'A customer' })];
+    }
+    return [['Read the message', 'Searched your answers', 'Not sure: drafted a reply for a person'], 2,
+      'Waiting for a person:\nthe agent drafted a reply but will not send it until someone checks it.'];
   }
   let tr = 0;
   async function run() {
     const t = $('#tryIn').value.trim() || EG[0]; if (!$('#tryIn').value.trim()) $('#tryIn').value = t;
     const r = read(t), [steps, warnAt, reply] = plan(r), id = ++tr;
     const chips = [`<span>${LABEL[r.intent]}</span>`];
-    if (r.name) chips.push(`<span class="k">name: ${esc(r.name)}</span>`);
+    if (r.name) chips.push(`<span class="k">${esc(f('name: {v}', { v: r.name }))}</span>`);
     if (r.qty) chips.push(`<span class="k">${esc(r.qty)}</span>`);
-    if (r.ref) chips.push(`<span class="k">ref: ${esc(r.ref)}</span>`);
-    if (r.day) chips.push(`<span class="k">when: ${esc(r.day)}</span>`);
-    if (r.place) chips.push(`<span class="k">place: ${esc(r.place)}</span>`);
+    if (r.ref) chips.push(`<span class="k">${esc(f('ref: {v}', { v: r.ref }))}</span>`);
+    if (r.day) chips.push(`<span class="k">${esc(f('when: {v}', { v: r.day }))}</span>`);
+    if (r.place) chips.push(`<span class="k">${esc(f('place: {v}', { v: r.place }))}</span>`);
     $('.try-intent').innerHTML = chips.join('');
     const ol = $('.try-steps'), out = $('.try-reply');
     ol.innerHTML = steps.map(s => `<li><span class="tick"></span>${esc(s)}</li>`).join('');
@@ -551,9 +604,9 @@
     ins.forEach(i => i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%'));
     $('#vMsgs').textContent = m; $('#vMin').textContent = mi; $('#vShare').textContent = sh + '%'; $('#vDays').textContent = d;
     const perDay = m * mi * sh / 100 / 60, month = perDay * d, fte = month / 160;
-    $('#oDay').textContent = perDay.toFixed(1); $('#oFte').textContent = fte.toFixed(1);
+    $('#oDay').textContent = num(perDay); $('#oFte').textContent = num(fte);
     $('#oBar').style.width = Math.min(100, fte / 3 * 100) + '%';
-    $('#oFormula').textContent = `${m} x ${mi} min x ${sh}% x ${d} days / 60 = ${Math.round(month)} h. Full-time = 160 h a month.`;
+    $('#oFormula').textContent = f('{m} x {mi} min x {sh}% x {d} days / 60 = {h} h. Full-time = 160 h a month.', { m, mi, sh, d, h: Math.round(month) });
     const from = shown.h, to = Math.round(month), t0 = performance.now();
     const tick = now => { const p = Math.min(1, (now - t0) / 500); shown.h = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); $('#oHours').textContent = shown.h; if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
@@ -566,3 +619,8 @@ if (/[?&]static\b/.test(location.search)) {
   document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'));
   if (location.hash) setTimeout(() => { const t = document.querySelector(location.hash); if (t) scrollTo(0, t.getBoundingClientRect().top + scrollY - 70); }, 60);
 }
+
+/* picking a language sticks: the first-visit redirect only runs while no swx_geo cookie is set */
+document.querySelectorAll('.langs a').forEach(a => a.addEventListener('click', () => {
+  document.cookie = 'swx_geo=1; max-age=31536000; path=/; SameSite=Lax';
+}));
