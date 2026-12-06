@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Novērtējums</span>
           <h2>Tas jautā, kad nav pārliecināts.</h2>
           <p>Neskaidro neuzmin. Tas gaida cilvēku ar jau sagatavotu jautājumu.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Nepieciešams cilvēks<span class="tag mono">1 jautājums</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Nepieciešams cilvēks</span><span class="tag mono">1 jautājums</span></div>
             <div class="ask-body">
-              <b>Pasūtījumam no Nordline nav piegādes adreses.</b>
-              <p>Atbildes melnraksts gatavs: “Vai 12 kastes jāsūta uz biroju Viļņā vai uz noliktavu Kauņā?”</p>
-              <div class="ask-act"><span class="chip">Nosūtīt melnrakstu</span><span class="chip ghost">Rediģēt</span></div>
+              <div class="ask-open">
+                <b>Pasūtījumam no Nordline nav piegādes adreses.</b>
+                <span class="ask-lbl">Atbildes melnraksts gatavs:</span>
+                <div class="ask-draft" spellcheck="false">Vai 12 kastes jāsūta uz biroju Viļņā vai uz noliktavu Kauņā?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Nosūtīt melnrakstu</button><button class="chip ghost" type="button" data-ask="edit">Rediģēt</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Atbilde nosūtīta Laurai</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>Pasūtījums gaida viņas atbildi, tad aģents to reģistrē.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Rādīt vēlreiz</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

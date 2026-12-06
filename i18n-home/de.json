@@ -71,7 +71,6 @@
   "54": "Braucht einen Menschen",
   "55": "1 Vorgang",
   "56": "Bei der Bestellung von Nordline fehlt die Lieferadresse.",
-  "57": "Antwortentwurf bereit: „Sollen die 12 Kisten ins Büro Vilnius oder ins Lager Kaunas gehen?“",
   "58": "Entwurf senden",
   "59": "Bearbeiten",
   "60": "04 · Morgen",
@@ -512,6 +511,15 @@
   "495": "Wann: {v}",
   "496": "Ort: {v}",
   "497": "{m} x {mi} Min. x {sh} % x {d} Tage / 60 = {h} Std. Vollzeit = 160 Std. im Monat.",
-  "502": "KI-Agenten, die Ihr Backoffice erledigen."
+  "502": "KI-Agenten, die Ihr Backoffice erledigen.",
+  "503": "Antwortentwurf bereit:",
+  "504": "Sollen die 12 Kisten ins Büro Vilnius oder ins Lager Kaunas gehen?",
+  "505": "Antwort an Laura gesendet",
+  "506": "Die Bestellung wartet auf ihre Antwort, dann erfasst der Agent sie.",
+  "507": "Erneut zeigen",
+  "508": "Speichern",
+  "509": "Wird gesendet…",
+  "510": "Alles erledigt",
+  "511": "0 Vorgänge"
  }
 }

@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Avaliação</span>
           <h2>Pergunta quando não tem certeza.</h2>
           <p>Não adivinha o que não é claro. Espera por uma pessoa, com a pergunta já formulada.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Precisa de uma pessoa<span class="tag mono">1 pedido</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Precisa de uma pessoa</span><span class="tag mono">1 pedido</span></div>
             <div class="ask-body">
-              <b>A encomenda da Nordline não tem morada de entrega.</b>
-              <p>Rascunho de resposta pronto: «As 12 caixas devem ir para o escritório de Vilnius ou para o armazém de Kaunas?»</p>
-              <div class="ask-act"><span class="chip">Enviar rascunho</span><span class="chip ghost">Editar</span></div>
+              <div class="ask-open">
+                <b>A encomenda da Nordline não tem morada de entrega.</b>
+                <span class="ask-lbl">Rascunho de resposta pronto:</span>
+                <div class="ask-draft" spellcheck="false">As 12 caixas devem ir para o escritório de Vilnius ou para o armazém de Kaunas?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Enviar rascunho</button><button class="chip ghost" type="button" data-ask="edit">Editar</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Resposta enviada à Laura</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>A encomenda aguarda a resposta dela e depois o agente regista-a.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Mostrar de novo</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Criterio</span>
           <h2>Pregunta cuando no está seguro.</h2>
           <p>Lo que no está claro no se adivina. Espera a una persona, con la pregunta ya redactada.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Necesita a una persona<span class="tag mono">1 asunto</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Necesita a una persona</span><span class="tag mono">1 asunto</span></div>
             <div class="ask-body">
-              <b>El pedido de Nordline no tiene dirección de entrega.</b>
-              <p>Borrador de respuesta listo: «¿Las 12 cajas van a la oficina de Vilna o al almacén de Kaunas?»</p>
-              <div class="ask-act"><span class="chip">Enviar borrador</span><span class="chip ghost">Editar</span></div>
+              <div class="ask-open">
+                <b>El pedido de Nordline no tiene dirección de entrega.</b>
+                <span class="ask-lbl">Borrador de respuesta listo:</span>
+                <div class="ask-draft" spellcheck="false">¿Las 12 cajas van a la oficina de Vilna o al almacén de Kaunas?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Enviar borrador</button><button class="chip ghost" type="button" data-ask="edit">Editar</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Respuesta enviada a Laura</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>El pedido espera su respuesta y luego el agente lo registra.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Ver de nuevo</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

@@ -614,6 +614,47 @@ window.HOME_L10N={"locale":"fi-FI","rx":{"angry":"hyvit|palaut|reklamaa|valitu|v
   }
   ins.forEach(i => i.addEventListener('input', calc)); calc();
 })();
+/* needs-a-person card: edit the draft reply, send it, show it again */
+(() => {
+  const card = document.getElementById('ask'); if (!card) return;
+  const q = s => card.querySelector(s);
+  const draft = q('.ask-draft'), open = q('.ask-open'), sent = q('.ask-sent');
+  const sendB = q('[data-ask=send]'), editB = q('[data-ask=edit]'), head = q('.ask-h'), tag = q('.tag'), dot = q('.dot');
+  const orig = { text: draft.textContent, send: sendB.textContent, edit: editB.textContent, head: head.textContent, tag: tag.textContent };
+  const L = { save: "Tallenna", sending: "Lähetetään…", clear: "Kaikki hoidettu", none: "0 asiaa" };
+  let editing = false;
+  const stopEdit = () => {
+    editing = false; draft.contentEditable = 'false'; editB.textContent = orig.edit;
+    if (!draft.textContent.trim()) draft.textContent = orig.text;
+  };
+  const startEdit = () => {
+    editing = true; draft.contentEditable = 'true'; editB.textContent = L.save; draft.focus();
+    const r = document.createRange(); r.selectNodeContents(draft); r.collapse(false);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  };
+  editB.addEventListener('click', () => (editing ? stopEdit() : startEdit()));
+  draft.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); stopEdit(); }
+    if (e.key === 'Escape') { draft.textContent = orig.text; stopEdit(); }
+  });
+  // pasted text stays plain
+  draft.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
+  sendB.addEventListener('click', () => {
+    if (editing) stopEdit();
+    sendB.disabled = editB.disabled = true; sendB.classList.add('busy'); sendB.textContent = L.sending;
+    setTimeout(() => {
+      q('.ask-sent-txt').textContent = draft.textContent.trim();
+      open.hidden = true; sent.hidden = false;
+      card.classList.add('sent'); dot.classList.remove('amber'); head.textContent = L.clear; tag.textContent = L.none;
+      sendB.classList.remove('busy'); sendB.textContent = orig.send; sendB.disabled = editB.disabled = false;
+    }, 900);
+  });
+  q('[data-ask=reset]').addEventListener('click', () => {
+    draft.textContent = orig.text; sent.hidden = true; open.hidden = false;
+    card.classList.remove('sent'); dot.classList.add('amber'); head.textContent = orig.head; tag.textContent = orig.tag;
+  });
+})();
+
 /* ?static shows every section at once (used for screenshots) */
 if (/[?&]static\b/.test(location.search)) {
   document.documentElement.style.scrollBehavior = 'auto';

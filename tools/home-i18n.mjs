@@ -39,7 +39,7 @@ const readJson = f => (fs.existsSync(P(f)) ? JSON.parse(read(f)) : null);
 
 /* ---------- which strings are text for people ---------- */
 const NEVER = new Set(['Swiftrix', 'ERP', 'CRM', 'PDF', 'Enter', 'NL', 'Hakom', 'Aluprint', 'Gaya', 'Geosoul', 'Upshift',
-  'Baltic Timber', 'Baltic Timber UAB', 'Nordline', 'Nordline Logistics UAB', 'R. Kowalski', 'Jonas, Kaunas', 'Laura Vaitkė',
+  'Escape', 'Baltic Timber', 'Baltic Timber UAB', 'Nordline', 'Nordline Logistics UAB', 'R. Kowalski', 'Jonas, Kaunas', 'Laura Vaitkė',
   'Accounts, Nordline', 'M. Petrov', 'done warn', 'now typing', 'English', 'Lietuvių', 'Deutsch', 'Français', 'Español', 'Norsk', 'Dansk', 'Suomi', 'Svenska', 'Português', 'Latviešu']);
 const ENT = { amp: '&', middot: '·', euro: '€', times: '×', rsaquo: '›', lt: '<', gt: '>', quot: '"', nbsp: ' ' };
 const decode = s => s.replace(/&(\w+);/g, (m, k) => (k in ENT ? ENT[k] : m));

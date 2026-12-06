@@ -71,7 +71,6 @@
   "54": "Reikia žmogaus",
   "55": "1 atvejis",
   "56": "Nordline užsakymas be pristatymo adreso.",
-  "57": "Atsakymo projektas paruoštas: „Ar 12 dėžių vežti į Vilniaus biurą, ar į Kauno sandėlį?“",
   "58": "Siųsti projektą",
   "59": "Redaguoti",
   "60": "04 · Rytas",
@@ -512,6 +511,15 @@
   "495": "kada: {v}",
   "496": "vieta: {v}",
   "497": "{m} x {mi} min. x {sh} % x {d} d. / 60 = {h} val. Pilnas etatas = 160 val. per mėnesį.",
-  "502": "DI agentai, kurie atlieka jūsų biuro darbus."
+  "502": "DI agentai, kurie atlieka jūsų biuro darbus.",
+  "503": "Atsakymo projektas paruoštas:",
+  "504": "Ar 12 dėžių vežti į Vilniaus biurą, ar į Kauno sandėlį?",
+  "505": "Laura gavo atsakymą",
+  "506": "Užsakymas laukia jos atsakymo, tada agentas jį įveda.",
+  "507": "Rodyti dar kartą",
+  "508": "Išsaugoti",
+  "509": "Siunčiama…",
+  "510": "Viskas sutvarkyta",
+  "511": "0 atvejų"
  }
 }

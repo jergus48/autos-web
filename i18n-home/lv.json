@@ -71,7 +71,6 @@
   "54": "Nepieciešams cilvēks",
   "55": "1 jautājums",
   "56": "Pasūtījumam no Nordline nav piegādes adreses.",
-  "57": "Atbildes melnraksts gatavs: “Vai 12 kastes jāsūta uz biroju Viļņā vai uz noliktavu Kauņā?”",
   "58": "Nosūtīt melnrakstu",
   "59": "Rediģēt",
   "60": "04 · Rīts",
@@ -512,6 +511,15 @@
   "495": "kad: {v}",
   "496": "vieta: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} dienas / 60 = {h} st. Pilna slodze = 160 st. mēnesī.",
-  "502": "AI aģenti, kas veic jūsu back office darbu."
+  "502": "AI aģenti, kas veic jūsu back office darbu.",
+  "503": "Atbildes melnraksts gatavs:",
+  "504": "Vai 12 kastes jāsūta uz biroju Viļņā vai uz noliktavu Kauņā?",
+  "505": "Atbilde nosūtīta Laurai",
+  "506": "Pasūtījums gaida viņas atbildi, tad aģents to reģistrē.",
+  "507": "Rādīt vēlreiz",
+  "508": "Saglabāt",
+  "509": "Sūta…",
+  "510": "Viss kārtībā",
+  "511": "0 jautājumu"
  }
 }

@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Harkinta</span>
           <h2>Se kysyy, kun on epävarma.</h2>
           <p>Epäselvää ei arvata. Se odottaa ihmistä, ja kysymys on jo kirjoitettu valmiiksi.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Tarvitsee ihmisen<span class="tag mono">1 asia</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Tarvitsee ihmisen</span><span class="tag mono">1 asia</span></div>
             <div class="ask-body">
-              <b>Nordlinen tilauksesta puuttuu toimitusosoite.</b>
-              <p>Vastausluonnos valmis: ”Menevätkö 12 laatikkoa Vilnan toimistoon vai Kaunasin varastoon?”</p>
-              <div class="ask-act"><span class="chip">Lähetä luonnos</span><span class="chip ghost">Muokkaa</span></div>
+              <div class="ask-open">
+                <b>Nordlinen tilauksesta puuttuu toimitusosoite.</b>
+                <span class="ask-lbl">Vastausluonnos valmis:</span>
+                <div class="ask-draft" spellcheck="false">Menevätkö 12 laatikkoa Vilnan toimistoon vai Kaunasin varastoon?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Lähetä luonnos</button><button class="chip ghost" type="button" data-ask="edit">Muokkaa</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Vastaus lähetetty Lauralle</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>Tilaus odottaa hänen vastaustaan, sitten agentti kirjaa sen.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Näytä uudelleen</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

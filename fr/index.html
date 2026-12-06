@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Jugement</span>
           <h2>Il demande quand il a un doute.</h2>
           <p>Ce qui n’est pas clair n’est pas deviné. Il attend une personne, avec la question déjà rédigée.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Besoin d’une personne<span class="tag mono">1 point</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Besoin d’une personne</span><span class="tag mono">1 point</span></div>
             <div class="ask-body">
-              <b>La commande de Nordline n’a pas d’adresse de livraison.</b>
-              <p>Brouillon de réponse prêt : « Les 12 caisses doivent-elles aller au bureau de Vilnius ou à l’entrepôt de Kaunas ? »</p>
-              <div class="ask-act"><span class="chip">Envoyer le brouillon</span><span class="chip ghost">Modifier</span></div>
+              <div class="ask-open">
+                <b>La commande de Nordline n’a pas d’adresse de livraison.</b>
+                <span class="ask-lbl">Brouillon de réponse prêt :</span>
+                <div class="ask-draft" spellcheck="false">Les 12 caisses doivent-elles aller au bureau de Vilnius ou à l’entrepôt de Kaunas ?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Envoyer le brouillon</button><button class="chip ghost" type="button" data-ask="edit">Modifier</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Réponse envoyée à Laura</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>La commande attend sa réponse, puis l’agent la saisit.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Revoir</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

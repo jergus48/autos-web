@@ -71,7 +71,6 @@
   "54": "Tarvitsee ihmisen",
   "55": "1 asia",
   "56": "Nordlinen tilauksesta puuttuu toimitusosoite.",
-  "57": "Vastausluonnos valmis: ”Menevätkö 12 laatikkoa Vilnan toimistoon vai Kaunasin varastoon?”",
   "58": "Lähetä luonnos",
   "59": "Muokkaa",
   "60": "04 · Aamu",
@@ -512,6 +511,15 @@
   "495": "milloin: {v}",
   "496": "paikka: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} päivää / 60 = {h} h. Kokoaikainen = 160 h kuukaudessa.",
-  "502": "Tekoälyagentit, jotka hoitavat toimistotyönne."
+  "502": "Tekoälyagentit, jotka hoitavat toimistotyönne.",
+  "503": "Vastausluonnos valmis:",
+  "504": "Menevätkö 12 laatikkoa Vilnan toimistoon vai Kaunasin varastoon?",
+  "505": "Vastaus lähetetty Lauralle",
+  "506": "Tilaus odottaa hänen vastaustaan, sitten agentti kirjaa sen.",
+  "507": "Näytä uudelleen",
+  "508": "Tallenna",
+  "509": "Lähetetään…",
+  "510": "Kaikki hoidettu",
+  "511": "0 asiaa"
  }
 }

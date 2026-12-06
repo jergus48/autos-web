@@ -71,7 +71,6 @@
   "54": "Behöver en person",
   "55": "1 ärende",
   "56": "Order från Nordline saknar leveransadress.",
-  "57": "Svarsutkast klart: ”Ska de 12 lådorna till kontoret i Vilnius eller till lagret i Kaunas?”",
   "58": "Skicka utkast",
   "59": "Redigera",
   "60": "04 · Morgon",
@@ -512,6 +511,15 @@
   "495": "när: {v}",
   "496": "plats: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} dagar / 60 = {h} tim. Heltid = 160 tim. per månad.",
-  "502": "AI-agenter som sköter ert back office."
+  "502": "AI-agenter som sköter ert back office.",
+  "503": "Svarsutkast klart:",
+  "504": "Ska de 12 lådorna till kontoret i Vilnius eller till lagret i Kaunas?",
+  "505": "Svar skickat till Laura",
+  "506": "Ordern väntar på hennes svar, sedan lägger agenten in den.",
+  "507": "Visa igen",
+  "508": "Spara",
+  "509": "Skickar…",
+  "510": "Allt klart",
+  "511": "0 ärenden"
  }
 }

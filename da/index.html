@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Vurdering</span>
           <h2>Den spørger, når den er i tvivl.</h2>
           <p>Det, der er uklart, gættes ikke. Den venter på et menneske, med spørgsmålet allerede skrevet.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Har brug for et menneske<span class="tag mono">1 sag</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Har brug for et menneske</span><span class="tag mono">1 sag</span></div>
             <div class="ask-body">
-              <b>Ordre fra Nordline mangler leveringsadresse.</b>
-              <p>Svarudkast klar: «Skal de 12 kasser til kontoret i Vilnius eller til lageret i Kaunas?»</p>
-              <div class="ask-act"><span class="chip">Send udkast</span><span class="chip ghost">Rediger</span></div>
+              <div class="ask-open">
+                <b>Ordre fra Nordline mangler leveringsadresse.</b>
+                <span class="ask-lbl">Svarudkast klar:</span>
+                <div class="ask-draft" spellcheck="false">Skal de 12 kasser til kontoret i Vilnius eller til lageret i Kaunas?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Send udkast</button><button class="chip ghost" type="button" data-ask="edit">Rediger</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Svar sendt til Laura</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>Ordren venter på hendes svar, så registrerer agenten den.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Vis igen</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

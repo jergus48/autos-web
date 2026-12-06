@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Bedömning</span>
           <h2>Den frågar när den är osäker.</h2>
           <p>Det som är oklart gissas inte. Den väntar på en människa, med frågan redan formulerad.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Behöver en person<span class="tag mono">1 ärende</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Behöver en person</span><span class="tag mono">1 ärende</span></div>
             <div class="ask-body">
-              <b>Order från Nordline saknar leveransadress.</b>
-              <p>Svarsutkast klart: ”Ska de 12 lådorna till kontoret i Vilnius eller till lagret i Kaunas?”</p>
-              <div class="ask-act"><span class="chip">Skicka utkast</span><span class="chip ghost">Redigera</span></div>
+              <div class="ask-open">
+                <b>Order från Nordline saknar leveransadress.</b>
+                <span class="ask-lbl">Svarsutkast klart:</span>
+                <div class="ask-draft" spellcheck="false">Ska de 12 lådorna till kontoret i Vilnius eller till lagret i Kaunas?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Skicka utkast</button><button class="chip ghost" type="button" data-ask="edit">Redigera</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Svar skickat till Laura</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>Ordern väntar på hennes svar, sedan lägger agenten in den.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Visa igen</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

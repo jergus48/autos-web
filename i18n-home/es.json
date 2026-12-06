@@ -71,7 +71,6 @@
   "54": "Necesita a una persona",
   "55": "1 asunto",
   "56": "El pedido de Nordline no tiene dirección de entrega.",
-  "57": "Borrador de respuesta listo: «¿Las 12 cajas van a la oficina de Vilna o al almacén de Kaunas?»",
   "58": "Enviar borrador",
   "59": "Editar",
   "60": "04 · Mañana",
@@ -512,6 +511,15 @@
   "495": "cuándo: {v}",
   "496": "lugar: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} días / 60 = {h} h. Jornada completa = 160 h al mes.",
-  "502": "Agentes de IA que llevan su trabajo de oficina."
+  "502": "Agentes de IA que llevan su trabajo de oficina.",
+  "503": "Borrador de respuesta listo:",
+  "504": "¿Las 12 cajas van a la oficina de Vilna o al almacén de Kaunas?",
+  "505": "Respuesta enviada a Laura",
+  "506": "El pedido espera su respuesta y luego el agente lo registra.",
+  "507": "Ver de nuevo",
+  "508": "Guardar",
+  "509": "Enviando…",
+  "510": "Todo resuelto",
+  "511": "0 asuntos"
  }
 }

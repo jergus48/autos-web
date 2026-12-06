@@ -71,7 +71,6 @@
   "54": "Trenger en person",
   "55": "1 sak",
   "56": "Bestilling fra Nordline mangler leveringsadresse.",
-  "57": "Utkast til svar klart: «Skal de 12 kassene til kontoret i Vilnius eller til lageret i Kaunas?»",
   "58": "Send utkast",
   "59": "Rediger",
   "60": "04 · Morgen",
@@ -512,6 +511,15 @@
   "495": "når: {v}",
   "496": "sted: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} dager / 60 = {h} t. Heltid = 160 t per måned.",
-  "502": "KI-agenter som gjør back-office-jobben."
+  "502": "KI-agenter som gjør back-office-jobben.",
+  "503": "Utkast til svar klart:",
+  "504": "Skal de 12 kassene til kontoret i Vilnius eller til lageret i Kaunas?",
+  "505": "Svar sendt til Laura",
+  "506": "Bestillingen venter på svaret hennes, så legger agenten den inn.",
+  "507": "Vis igjen",
+  "508": "Lagre",
+  "509": "Sender…",
+  "510": "Alt klart",
+  "511": "0 saker"
  }
 }

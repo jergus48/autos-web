@@ -71,7 +71,6 @@
   "54": "Har brug for et menneske",
   "55": "1 sag",
   "56": "Ordre fra Nordline mangler leveringsadresse.",
-  "57": "Svarudkast klar: «Skal de 12 kasser til kontoret i Vilnius eller til lageret i Kaunas?»",
   "58": "Send udkast",
   "59": "Rediger",
   "60": "04 · Morgen",
@@ -512,6 +511,15 @@
   "495": "hvornår: {v}",
   "496": "sted: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} dage / 60 = {h} t. Fuldtid = 160 t om måneden.",
-  "502": "AI-agenter, der klarer jeres back office."
+  "502": "AI-agenter, der klarer jeres back office.",
+  "503": "Svarudkast klar:",
+  "504": "Skal de 12 kasser til kontoret i Vilnius eller til lageret i Kaunas?",
+  "505": "Svar sendt til Laura",
+  "506": "Ordren venter på hendes svar, så registrerer agenten den.",
+  "507": "Vis igen",
+  "508": "Gem",
+  "509": "Sender…",
+  "510": "Alt klaret",
+  "511": "0 sager"
  }
 }

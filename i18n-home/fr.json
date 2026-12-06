@@ -71,7 +71,6 @@
   "54": "Besoin d’une personne",
   "55": "1 point",
   "56": "La commande de Nordline n’a pas d’adresse de livraison.",
-  "57": "Brouillon de réponse prêt : « Les 12 caisses doivent-elles aller au bureau de Vilnius ou à l’entrepôt de Kaunas ? »",
   "58": "Envoyer le brouillon",
   "59": "Modifier",
   "60": "04 · Matin",
@@ -512,6 +511,15 @@
   "495": "quand : {v}",
   "496": "lieu : {v}",
   "497": "{m} x {mi} min x {sh} % x {d} jours / 60 = {h} h. Temps plein = 160 h par mois.",
-  "502": "Des agents IA qui gèrent votre back-office."
+  "502": "Des agents IA qui gèrent votre back-office.",
+  "503": "Brouillon de réponse prêt :",
+  "504": "Les 12 caisses doivent-elles aller au bureau de Vilnius ou à l’entrepôt de Kaunas ?",
+  "505": "Réponse envoyée à Laura",
+  "506": "La commande attend sa réponse, puis l’agent la saisit.",
+  "507": "Revoir",
+  "508": "Enregistrer",
+  "509": "Envoi…",
+  "510": "Tout est réglé",
+  "511": "0 point"
  }
 }

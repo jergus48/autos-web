@@ -137,12 +137,24 @@
           <span class="kicker mono">03 &middot; Judgement</span>
           <h2>It asks when it is unsure.</h2>
           <p>Anything unclear is not guessed. It waits for a person, with the question already written.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Needs a person<span class="tag mono">1 item</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Needs a person</span><span class="tag mono">1 item</span></div>
             <div class="ask-body">
-              <b>Order from Nordline has no delivery address.</b>
-              <p>Draft reply ready: "Should the 12 crates go to the Vilnius office or to the Kaunas warehouse?"</p>
-              <div class="ask-act"><span class="chip">Send draft</span><span class="chip ghost">Edit</span></div>
+              <div class="ask-open">
+                <b>Order from Nordline has no delivery address.</b>
+                <span class="ask-lbl">Draft reply ready:</span>
+                <div class="ask-draft" spellcheck="false">Should the 12 crates go to the Vilnius office or to the Kaunas warehouse?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Send draft</button><button class="chip ghost" type="button" data-ask="edit">Edit</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Reply sent to Laura</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>The order waits for her answer, then the agent enters it.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Show again</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Urteil</span>
           <h2>Er fragt nach, wenn er unsicher ist.</h2>
           <p>Unklares wird nicht geraten. Der Agent wartet auf einen Menschen, mit bereits formulierter Rückfrage.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Braucht einen Menschen<span class="tag mono">1 Vorgang</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Braucht einen Menschen</span><span class="tag mono">1 Vorgang</span></div>
             <div class="ask-body">
-              <b>Bei der Bestellung von Nordline fehlt die Lieferadresse.</b>
-              <p>Antwortentwurf bereit: „Sollen die 12 Kisten ins Büro Vilnius oder ins Lager Kaunas gehen?“</p>
-              <div class="ask-act"><span class="chip">Entwurf senden</span><span class="chip ghost">Bearbeiten</span></div>
+              <div class="ask-open">
+                <b>Bei der Bestellung von Nordline fehlt die Lieferadresse.</b>
+                <span class="ask-lbl">Antwortentwurf bereit:</span>
+                <div class="ask-draft" spellcheck="false">Sollen die 12 Kisten ins Büro Vilnius oder ins Lager Kaunas gehen?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Entwurf senden</button><button class="chip ghost" type="button" data-ask="edit">Bearbeiten</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Antwort an Laura gesendet</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>Die Bestellung wartet auf ihre Antwort, dann erfasst der Agent sie.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Erneut zeigen</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

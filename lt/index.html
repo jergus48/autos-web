@@ -137,12 +137,24 @@
           <span class="kicker mono">03 · Sprendimas</span>
           <h2>Jis klausia, kai nėra tikras.</h2>
           <p>Neaiškaus dalyko jis nespėlioja. Jis laukia žmogaus ir jau turi parengtą klausimą.</p>
-          <div class="card ask">
-            <div class="card-h"><span class="dot amber"></span>Reikia žmogaus<span class="tag mono">1 atvejis</span></div>
+          <div class="card ask" id="ask">
+            <div class="card-h"><span class="dot amber"></span><span class="ask-h">Reikia žmogaus</span><span class="tag mono">1 atvejis</span></div>
             <div class="ask-body">
-              <b>Nordline užsakymas be pristatymo adreso.</b>
-              <p>Atsakymo projektas paruoštas: „Ar 12 dėžių vežti į Vilniaus biurą, ar į Kauno sandėlį?“</p>
-              <div class="ask-act"><span class="chip">Siųsti projektą</span><span class="chip ghost">Redaguoti</span></div>
+              <div class="ask-open">
+                <b>Nordline užsakymas be pristatymo adreso.</b>
+                <span class="ask-lbl">Atsakymo projektas paruoštas:</span>
+                <div class="ask-draft" spellcheck="false">Ar 12 dėžių vežti į Vilniaus biurą, ar į Kauno sandėlį?</div>
+                <div class="ask-act"><button class="chip" type="button" data-ask="send">Siųsti projektą</button><button class="chip ghost" type="button" data-ask="edit">Redaguoti</button></div>
+              </div>
+              <div class="ask-sent" hidden>
+                <span class="ask-ok" aria-hidden="true"></span>
+                <div>
+                  <b>Laura gavo atsakymą</b>
+                  <p class="ask-sent-txt"></p>
+                  <small>Užsakymas laukia jos atsakymo, tada agentas jį įveda.</small>
+                  <button class="ask-again" type="button" data-ask="reset">Rodyti dar kartą</button>
+                </div>
+              </div>
             </div>
           </div>
         </article>

@@ -144,6 +144,26 @@ img{display:block;max-width:100%}
 .ask-act{display:flex;gap:8px;margin-top:12px}
 .chip{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;background:var(--lime);color:#0d1404}
 .chip.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+/* needs-a-person card: the draft can be edited and sent */
+.ask-body b{display:block}
+.ask-lbl{display:block;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+.ask-draft{margin-top:6px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.5;color:#e4ded1;background:rgba(0,0,0,.28);box-shadow:inset 2px 0 0 rgba(255,207,138,.5);outline:0;transition:box-shadow .3s,background .3s;word-break:break-word}
+.ask-draft[contenteditable=true]{background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px var(--lime),0 0 0 3px rgba(197,240,122,.12);cursor:text}
+.ask button.chip{border:0;font-family:inherit;cursor:pointer;transition:transform .2s var(--ease),filter .2s,opacity .2s}
+.ask button.chip:hover{filter:brightness(1.08)}.ask button.chip:active{transform:scale(.96)}
+.ask button.chip:disabled{opacity:.6;cursor:default}
+.ask button.chip.busy::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;vertical-align:-1px;border-radius:50%;border:1.5px solid rgba(13,20,4,.3);border-top-color:#0d1404;animation:spin .8s linear infinite}
+.ask .card-h .dot{transition:background .4s,box-shadow .4s}
+.ask.sent .card-h .dot{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.ask.sent .ask-body{background:rgba(197,240,122,.06);box-shadow:inset 0 0 0 1px rgba(197,240,122,.22)}
+.ask-body{transition:background .4s,box-shadow .4s}
+.ask-sent{display:flex;gap:12px;align-items:flex-start;animation:viewIn .5s var(--ease)}
+.ask-sent[hidden]{display:none}
+.ask-ok{flex:none;position:relative;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px rgba(197,240,122,.5)}
+.ask-ok::after{content:"";position:absolute;left:8px;top:4.5px;width:5px;height:9px;border:solid #0d1404;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ask-sent p{margin:6px 0 0;font-size:13px;color:#cfd1cb;font-style:italic}
+.ask-sent small{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
+.ask-again{margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;color:var(--lime);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .nums div{padding:14px;border-radius:12px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
 .nums b{display:block;font-family:var(--display);font-size:38px;font-weight:500;line-height:1;letter-spacing:-.02em}

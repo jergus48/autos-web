@@ -55,7 +55,6 @@
  "54": "Needs a person",
  "55": "1 item",
  "56": "Order from Nordline has no delivery address.",
- "57": "Draft reply ready: \"Should the 12 crates go to the Vilnius office or to the Kaunas warehouse?\"",
  "58": "Send draft",
  "59": "Edit",
  "60": "04 · Morning",
@@ -496,5 +495,14 @@
  "495": "when: {v}",
  "496": "place: {v}",
  "497": "{m} x {mi} min x {sh}% x {d} days / 60 = {h} h. Full-time = 160 h a month.",
- "502": "AI agents that run your back office."
+ "502": "AI agents that run your back office.",
+ "503": "Draft reply ready:",
+ "504": "Should the 12 crates go to the Vilnius office or to the Kaunas warehouse?",
+ "505": "Reply sent to Laura",
+ "506": "The order waits for her answer, then the agent enters it.",
+ "507": "Show again",
+ "508": "Save",
+ "509": "Sending…",
+ "510": "All clear",
+ "511": "0 items"
 }

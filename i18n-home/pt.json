@@ -71,7 +71,6 @@
   "54": "Precisa de uma pessoa",
   "55": "1 pedido",
   "56": "A encomenda da Nordline não tem morada de entrega.",
-  "57": "Rascunho de resposta pronto: «As 12 caixas devem ir para o escritório de Vilnius ou para o armazém de Kaunas?»",
   "58": "Enviar rascunho",
   "59": "Editar",
   "60": "04 · Manhã",
@@ -512,6 +511,15 @@
   "495": "quando: {v}",
   "496": "local: {v}",
   "497": "{m} x {mi} min x {sh} % x {d} dias / 60 = {h} h. Tempo inteiro = 160 h por mês.",
-  "502": "Agentes de IA que tratam do seu back office."
+  "502": "Agentes de IA que tratam do seu back office.",
+  "503": "Rascunho de resposta pronto:",
+  "504": "As 12 caixas devem ir para o escritório de Vilnius ou para o armazém de Kaunas?",
+  "505": "Resposta enviada à Laura",
+  "506": "A encomenda aguarda a resposta dela e depois o agente regista-a.",
+  "507": "Mostrar de novo",
+  "508": "Guardar",
+  "509": "A enviar…",
+  "510": "Tudo resolvido",
+  "511": "0 pedidos"
  }
 }
