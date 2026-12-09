@@ -32,7 +32,7 @@
 [done 2026-12-06 automate-polite-overdue-payment-reminders] How to automate payment reminders for overdue invoices politely
 [done 2026-12-07 when-spreadsheet-builder-leaves] What to do when the person who built your spreadsheet leaves
 [done 2026-12-08 prepare-team-to-use-automation] How to prepare your team for an automation so they actually use it
-Can an AI agent answer the phone, and when is email the better place to start
+[done 2026-12-09 ai-agent-phone-or-email-first] Can an AI agent answer the phone, and when is email the better place to start
 How to automate timesheets and job tracking for a field service team
 How to maintain an automation after it is built: who fixes it when something changes
 How to automate purchase orders to suppliers from a stock spreadsheet
