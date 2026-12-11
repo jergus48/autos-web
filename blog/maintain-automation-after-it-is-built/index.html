@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who fixes an automation when something changes? | Swiftrix</title>
+  <meta name="description" content="Automations break when the tools or processes around them change. Here is who should own maintenance, what to agree before go-live, and what it involves.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/maintain-automation-after-it-is-built">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/maintain-automation-after-it-is-built">
+  <meta property="og:title" content="Who fixes an automation when something changes? | Swiftrix">
+  <meta property="og:description" content="Automations break when the tools or processes around them change. Here is who should own maintenance, what to agree before go-live, and what it involves.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Who fixes an automation when something changes?","description":"Automations break when the tools or processes around them change. Here is who should own maintenance, what to agree before go-live, and what it involves.","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":"https://www.swiftrix.eu/blog/maintain-automation-after-it-is-built","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>Who fixes an automation when something changes?</h1>
+        <p class="meta"><time datetime="2026-12-11">11 December 2026</time> · 5 min read · automation, maintenance, integrations, ownership</p>
+      </header>
+      <div class="prose">
+<p>An automation needs a named owner inside your company and an agreed way to get it fixed, because it will eventually break when something around it changes: a software update, a new invoice layout, a renamed folder. Most of the work is not repairs but noticing early, and that is cheap to arrange if you decide it before the automation goes live rather than after the first failure.</p>
+<h2 id="why-do-automations-break-at-all">Why do automations break at all?</h2>
+<p>An automation is a set of instructions that relies on things staying roughly the same. It expects the supplier's invoice to have the total in a certain place, the shared folder to keep its name, and the accounting tool to accept data in a certain format. When one of those changes, the automation either stops or, worse, carries on doing the wrong thing.</p>
+<p>Typical causes in a small business:</p>
+<ul><li><strong>A connected tool updates.</strong> Online software changes its screens, its exports or the way other programs connect to it.</li><li><strong>Your own process changes.</strong> You add a new product category, a new VAT rate, a second warehouse or a new approval step, and nobody tells the automation.</li><li><strong>The input changes.</strong> A big supplier redesigns its invoices, a customer starts sending orders as photos instead of PDFs, a form gets a new field.</li><li><strong>Access expires.</strong> A password is changed, the person whose account the automation used leaves, or a connection token runs out.</li><li><strong>Volume grows.</strong> Something built for twenty orders a day starts struggling at two hundred.</li></ul>
+<p>None of this means automation is fragile by nature. A spreadsheet process breaks in the same situations; you just notice it as &quot;someone spent all morning fixing the report&quot; rather than as an error message.</p>
+<h2 id="who-should-own-it-inside-the-company">Who should own it inside the company?</h2>
+<p>Every automation should have one person inside the business who owns it. Not a developer, just someone who uses its output and would notice if it went quiet. For an invoice automation that is usually whoever handles payables. For an order entry agent, the person who used to type the orders.</p>
+<p>Their job is small:</p>
+<ul><li>Glance at a short daily or weekly summary of what the automation did.</li><li>Know where to look when something seems off.</li><li>Report problems to whoever maintains it, with an example.</li><li>Tell the maintainer in advance about changes to the process: a new supplier, a new product line, a new tool.</li></ul>
+<p>The last point matters most. Many breakages are predictable. If the office knows the accounting software is moving to a new version in March, a short message beforehand turns an emergency into a planned change.</p>
+<h2 id="who-does-the-actual-fixing">Who does the actual fixing?</h2>
+<p>There are three realistic options, and the right one depends on how important the automation is and who built it.</p>
+<p><strong>The people who built it.</strong> For anything custom, this is usually the simplest. Agree up front how small fixes are handled: a support arrangement with a set number of hours, or fixes charged per job with a rough response time. Either is fine, as long as it is written down.</p>
+<p><strong>Someone in-house.</strong> If you built the automation in a no-code tool and it is simple, a technically confident person in your team can often maintain it. This works well until that person leaves, which is the same problem we wrote about in <a href="/blog/when-spreadsheet-builder-leaves">what to do when the person who built your spreadsheet leaves</a>. Insist on a short written description of how it works.</p>
+<p><strong>Nobody, by design.</strong> Some automations are small enough that if they break, you simply go back to doing the task by hand for a week. That is a legitimate choice, as long as it is a conscious one and the manual steps are still written down somewhere.</p>
+<h2 id="what-should-you-agree-before-it-goes-live">What should you agree before it goes live?</h2>
+<p>A few minutes of planning here saves a lot of stress later. Before go-live, make sure you have:</p>
+<ul><li><strong>A short description in plain words</strong> of what the automation does, what it reads, what it writes and which accounts it uses.</li><li><strong>Alerts that reach a person.</strong> If a run fails, someone should get an email or a message, not just a line in a log nobody reads.</li><li><strong>A manual fallback.</strong> Write down how to do the task by hand, so a breakage slows you down rather than stopping you.</li><li><strong>Access in the company's name.</strong> Connections should use a company or service account, not the personal login of whoever set it up.</li><li><strong>Your own copy of everything.</strong> Code, settings and documentation should be somewhere you control, so you can hand them to someone else if you ever need to.</li><li><strong>A clear support arrangement.</strong> Who to contact, how quickly they respond, and how fixes are paid for.</li></ul>
+<h2 id="how-much-maintenance-does-an-automation-really-need">How much maintenance does an automation really need?</h2>
+<p>It varies a lot, and anyone who gives you a precise figure without seeing the setup is guessing. As a rough guide: a simple automation between two stable tools may need almost nothing for long stretches. An AI agent that reads free-form emails from many different senders needs more attention, mainly in the first weeks, as you find the cases it handles poorly and adjust its instructions.</p>
+<p>A useful habit is a short review a month or so after launch, then every few months. Look at what the automation got wrong, which cases it handed to a person, and whether anything in your process has changed.</p>
+<h2 id="when-is-it-not-worth-maintaining-an-automation">When is it not worth maintaining an automation?</h2>
+<p>Sometimes the honest answer is to switch it off. If the process it supports has changed so much that it needs rebuilding, if the volume has dropped to a few cases a month, or if the time spent fixing it is close to the time it saves, retire it and go back to a simple manual routine. Keeping a broken or barely used automation running out of habit is worse than not having one.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>Automations do not need constant care, but they do need an owner, alerts, a fallback and a clear person to call. Agree those before go-live and most breakages become a short message and a quick fix rather than a lost week.</p>
+<p>If you want to see what a well-behaved agent looks like, including how it hands unclear cases to a person, try the <a href="/demo">live demo</a>. And if you are planning an automation and want to talk through how it would be maintained, you can <a href="https://cal.com/swiftrix" rel="noopener" target="_blank">book a call</a>.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/automate-field-service-timesheets-job-tracking"><span class="pdate">10 December 2026</span><h3>How to automate timesheets and job tracking for field teams</h3><p>Field timesheets can be automated with a simple phone form per job that feeds payroll, invoicing and job status. Here is how to set it up and where it goes wrong.</p></a><a class="pcard" href="/blog/ai-agent-phone-or-email-first"><span class="pdate">9 December 2026</span><h3>Can an AI agent answer the phone, or should you start with email?</h3><p>AI agents can answer simple phone calls, but email is usually the safer first step: it is easier to check, cheaper to fix and shows what customers really ask.</p></a><a class="pcard" href="/blog/prepare-team-to-use-automation"><span class="pdate">8 December 2026</span><h3>How to prepare your team so they actually use a new automation</h3><p>Involve the people who do the work early, start with one painful task, show what changes for them, keep a clear fallback and fix their complaints fast.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>
