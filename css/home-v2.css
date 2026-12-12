@@ -95,6 +95,77 @@ img{display:block;max-width:100%}
 .h-feed span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-feed time{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
 .h-feed em{font-style:normal;font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:6px;background:rgba(197,240,122,.12);color:var(--lime)}
+/* hero window, modern pass: gradient edge, live meter, avatars, progress ring, timeline feed */
+.hero-stage{position:relative}
+.hero-stage::after{content:"";position:absolute;left:8%;right:8%;bottom:-60px;height:140px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(197,240,122,.22),transparent);filter:blur(30px)}
+.win-hero{border-radius:22px;
+  background:radial-gradient(120% 80% at 50% -10%,rgba(197,240,122,.09),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 40%),rgba(9,11,12,.94);
+  backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);
+  box-shadow:0 60px 140px -50px rgba(0,0,0,.95),0 0 160px -50px rgba(197,240,122,.3)}
+.win-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 30%,rgba(255,255,255,.03) 70%,rgba(197,240,122,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.win-hero::after{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;pointer-events:none;z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(232,255,190,.9),transparent)}
+.win-hero .win-bar{height:46px;background:rgba(255,255,255,.015)}
+.win-hero .win-bar i{width:10px;height:10px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.win-hero .win-bar>span.mono{margin:0 auto;padding:5px 14px;border-radius:8px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--line);font-size:11.5px;color:#9a9d96}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px;width:28px;justify-content:flex-end}
+.win-hero .win-bar .eq i{width:3px;height:100%;border-radius:2px;background:var(--lime);box-shadow:0 0 8px rgba(197,240,122,.6);transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
+.win-hero .win-bar .eq i:nth-child(2){animation-delay:-.3s}.win-hero .win-bar .eq i:nth-child(3){animation-delay:-.7s}
+.win-hero .win-bar .eq i:nth-child(4){animation-delay:-.15s}.win-hero .win-bar .eq i:nth-child(5){animation-delay:-.5s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+.win-hero .win-side{padding:16px 12px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent)}
+.win-hero .mail{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:11px;align-items:center;padding:10px 10px 10px 12px;border-radius:12px;transition:background .5s var(--ease),box-shadow .5s,opacity .5s}
+.win-hero .mail b,.win-hero .mail>span:not(.av){grid-column:2;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-hero .mail .av{grid-row:1 / span 2;width:30px;height:30px;font-size:10.5px;letter-spacing:.02em;
+  background:linear-gradient(145deg,#33383a,#1d2022);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.05);transition:background .5s,color .5s,box-shadow .5s}
+.win-hero .mail::before{content:"";position:absolute;left:0;top:50%;width:3px;height:0;border-radius:3px;background:var(--lime);box-shadow:0 0 12px var(--lime);transform:translateY(-50%);transition:height .5s var(--ease)}
+.win-hero .mail.on{background:linear-gradient(90deg,rgba(197,240,122,.12),rgba(197,240,122,.02));box-shadow:inset 0 0 0 1px rgba(197,240,122,.2)}
+.win-hero .mail.on::before{height:60%}
+.win-hero .mail.on .av{color:#0d1404;background:linear-gradient(145deg,#e4fbb4,var(--lime2));box-shadow:0 0 18px -2px rgba(197,240,122,.55)}
+.win-hero .mail.seen:not(.on) b{color:#bfc1bb}
+
+.win-hero .win-main{position:relative;gap:22px}
+.win-hero .win-main::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask:radial-gradient(80% 70% at 70% 0%,#000,transparent 75%);mask:radial-gradient(80% 70% at 70% 0%,#000,transparent 75%)}
+.win-hero .status{position:relative;overflow:hidden;align-self:stretch;gap:16px;padding:16px 20px 18px 16px;border-radius:16px;
+  background:linear-gradient(100deg,rgba(197,240,122,.1),rgba(255,255,255,.03) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(197,240,122,.16)}
+.win-hero .status b{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:-.01em}
+.win-hero .status span{font-size:12px;margin-top:2px}
+.win-hero .spin{position:relative;width:34px;height:34px;border:0;
+  background:conic-gradient(from 0deg,rgba(197,240,122,0),rgba(197,240,122,.15) 40%,var(--lime));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+  animation:spin .9s linear infinite;transition:background .4s}
+.win-hero .status::after{content:"";position:absolute;left:33px;top:50%;box-sizing:content-box;width:11px;height:5px;margin:-5px 0 0 -7px;border:solid #0d1404;border-width:0 0 2px 2px;transform:rotate(-45deg) scale(0);transition:transform .35s var(--ease)}
+.win-hero .status.done .spin{animation:none;background:linear-gradient(145deg,#e4fbb4,var(--lime2));-webkit-mask:none;mask:none;box-shadow:0 0 22px -2px rgba(197,240,122,.6)}
+.win-hero .status.done::after{transform:rotate(-45deg) scale(1)}
+.st-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--lime));box-shadow:0 0 12px var(--lime);transform-origin:left;transform:scaleX(0)}
+.status.run .st-bar{animation:stBar 1.6s cubic-bezier(.3,.6,.3,1) forwards}
+.status.done .st-bar{transform:scaleX(1);opacity:0;transition:opacity .6s .2s}
+@keyframes stBar{to{transform:scaleX(1)}}
+
+.win-hero .h-feed{position:relative;height:200px;gap:8px;padding-left:18px;
+  -webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.win-hero .h-feed::before{content:"";position:absolute;left:4px;top:10px;bottom:0;width:1px;background:linear-gradient(rgba(197,240,122,.5),rgba(255,255,255,.08) 60%)}
+.win-hero .h-feed div{position:relative;height:44px;grid-template-columns:52px minmax(0,1fr) auto;border-radius:12px;overflow:visible;
+  background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);animation:feedIn .6s var(--ease) both;transition:opacity .6s,background .6s}
+.win-hero .h-feed div::before{content:"";position:absolute;left:-18px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#1a1d1e;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.win-hero .h-feed div:first-child{background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.1)}
+.win-hero .h-feed div:first-child::before{background:var(--lime);box-shadow:0 0 0 3px rgba(197,240,122,.18),0 0 12px var(--lime)}
+.win-hero .h-feed div:nth-child(2){opacity:.85}.win-hero .h-feed div:nth-child(3){opacity:.65}.win-hero .h-feed div:nth-child(4){opacity:.45}
+.win-hero .h-feed div:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);background-size:250% 100%;animation:sweep 1.2s .15s var(--ease) both}
+.win-hero .h-feed span{color:#e6e7e2}
+.win-hero .h-feed em{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:10.5px;color:#a3a59f;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.07)}
+.win-hero .h-feed div:first-child em{color:#e6e7e2}
+@keyframes feedIn{from{opacity:0;transform:translateY(-10px) scale(.98);filter:blur(4px)}}
+@keyframes sweep{from{background-position:100% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.win-hero .win-bar .eq i,.win-hero .spin{animation:none}.win-hero .h-feed div:first-child::after{display:none}}
 .mock-lines{display:flex;flex-direction:column;gap:12px}
 .mock-lines i{height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
 
@@ -483,6 +554,11 @@ img{display:block;max-width:100%}
   .win-main{padding:18px;gap:18px}
   .status{align-self:stretch}
   .h-feed div{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:0 12px}
+  .win-hero .h-feed{padding-left:14px}
+  .win-hero .h-feed div{grid-template-columns:40px minmax(0,1fr) auto}
+  .win-hero .h-feed div::before{left:-14px;width:7px;height:7px;margin-top:-3.5px}
+  .win-hero .h-feed::before{left:3px}
+  .win-hero .win-bar .eq{display:none}
   /* explorer tools: the round map is too cramped on a phone, so the agent sits on top of a 2x2 grid */
   .ex-panel .tools-map{height:auto;display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:24px}
   .ex-panel .tm-core{position:relative;left:auto;top:auto;transform:none}

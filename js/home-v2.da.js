@@ -31,18 +31,27 @@ window.HOME_L10N={"locale":"da-DK","rx":{"angry":"refusion|refunder|penge tilbag
       ["Læser INV-5530", "Faktura INV-5530 bogført", "Faktura"],
       ["Beregner 120 m² gulv", "Tilbud Q-118 klar til gennemgang", "Tilbud"],
     ];
-    const mailsEl = $$('.hero-win .mail'), feed = $('#hFeed'), sub = $('#hSub'), stat = $('#hStat');
+    const mailsEl = $$('.hero-win .mail'), feed = $('#hFeed'), sub = $('#hSub'), stat = $('#hStat'), box = $('#hStatus');
+    const KINDS = ['k-order', 'k-reply', 'k-invoice', 'k-quote'];
+    mailsEl.forEach(m => {
+      const av = document.createElement('span'); av.className = 'av';
+      av.textContent = m.querySelector('b').textContent.split(/[\s,.]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      m.prepend(av);
+    });
     let t = 9 * 60 + 13, i = 0;
     for (;;) {
       const [doing, done, kind] = HM[i % HM.length];
       mailsEl.forEach((m, k) => m.classList.toggle('on', k === i % HM.length));
       stat.textContent = "Kører"; sub.textContent = doing;
+      box.classList.remove('done'); void box.offsetWidth; box.classList.add('run');
       await wait(1600);
       t += 1; const hh = String(Math.floor(t / 60)).padStart(2, '0'), mm = String(t % 60).padStart(2, '0');
-      const row = document.createElement('div');
+      const row = document.createElement('div'); row.className = KINDS[i % HM.length];
       row.innerHTML = `<time>${hh}:${mm}</time><span>${done}</span><em>${kind}</em>`;
       feed.prepend(row); if (feed.children.length > 4) feed.lastElementChild.remove();
+      mailsEl[i % HM.length].classList.add('seen');
       stat.textContent = "Færdig"; sub.textContent = done;
+      box.classList.remove('run'); box.classList.add('done');
       await wait(900); i++;
       if (reduced && i > 3) break;
     }
