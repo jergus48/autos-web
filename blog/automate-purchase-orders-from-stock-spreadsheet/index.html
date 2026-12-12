@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to automate purchase orders from a stock spreadsheet | Swiftrix</title>
+  <meta name="description" content="You can turn low stock in a spreadsheet into draft purchase orders automatically. Here is how it works, what you need first and where a person should still decide.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/automate-purchase-orders-from-stock-spreadsheet">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/automate-purchase-orders-from-stock-spreadsheet">
+  <meta property="og:title" content="How to automate purchase orders from a stock spreadsheet | Swiftrix">
+  <meta property="og:description" content="You can turn low stock in a spreadsheet into draft purchase orders automatically. Here is how it works, what you need first and where a person should still decide.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to automate purchase orders from a stock spreadsheet","description":"You can turn low stock in a spreadsheet into draft purchase orders automatically. Here is how it works, what you need first and where a person should still decide.","datePublished":"2026-12-12","dateModified":"2026-12-12","mainEntityOfPage":"https://www.swiftrix.eu/blog/automate-purchase-orders-from-stock-spreadsheet","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>How to automate purchase orders from a stock spreadsheet</h1>
+        <p class="meta"><time datetime="2026-12-12">12 December 2026</time> · 5 min read · automation, purchasing, stock, spreadsheets</p>
+      </header>
+      <div class="prose">
+<p>You can automate purchase orders from a stock spreadsheet by setting a reorder point for each item, letting a small program check stock levels on a schedule, and having it prepare draft orders per supplier for a person to approve and send. It works well when your stock figures are trustworthy and your suppliers are fairly stable; if your spreadsheet is often out of date, fix that first, because an automation will only order the wrong things faster.</p>
+<h2 id="what-does-the-manual-process-usually-look-like">What does the manual process usually look like?</h2>
+<p>In many small businesses, purchasing is a weekly ritual. Someone opens the stock spreadsheet, scrolls through it, spots the items that look low, checks how much is on the way, then writes an email or fills in a supplier portal for each supplier. They copy item codes, quantities and prices by hand, and keep the sent emails as the only record of what was ordered.</p>
+<p>It works, but it has familiar weak points:</p>
+<ul><li>Items get missed because nobody scrolled that far down.</li><li>The same item is ordered twice because the first order was not written anywhere visible.</li><li>Orders depend on one person's memory of which supplier sells what, at which minimum quantity.</li><li>When that person is on holiday, purchasing slows down or stops.</li></ul>
+<p>None of this is dramatic, but it adds up to stockouts, rushed deliveries and hours each week spent on copying.</p>
+<h2 id="how-does-an-automated-purchase-order-flow-work">How does an automated purchase order flow work?</h2>
+<p>The basic version has four steps.</p>
+<ol><li><strong>Check stock against a reorder point.</strong> For each item, you set the level at which it should be reordered. On a schedule, for example every morning, the automation reads the spreadsheet and finds items at or below that level.</li><li><strong>Subtract what is already on order.</strong> It looks at a list of open orders, so it does not order something that is already on its way.</li><li><strong>Group by supplier and build drafts.</strong> It collects the items for each supplier, applies minimum order quantities or pack sizes, and prepares a draft purchase order: a PDF, an email, or a file in the format the supplier accepts.</li><li><strong>Ask a person to approve.</strong> Someone gets a short summary (&quot;three draft orders, two suppliers, here are the lines&quot;) and approves, edits or rejects each one. Only approved orders are sent, and each is logged as open until it is received.</li></ol>
+<p>That last step is what makes this safe for a small business. The automation removes the scrolling and copying; a person still makes the buying decision.</p>
+<h2 id="what-do-you-need-in-place-before-automating">What do you need in place before automating?</h2>
+<p>Most of the effort is in the data, not the automation itself. Before anything is built, check that you have:</p>
+<ul><li><strong>One stock list that people actually update.</strong> If goods in and goods out are recorded late or in different places, the reorder logic will be working with wrong numbers. We covered keeping stock consistent in <a href="/blog/sync-stock-spreadsheet-online-shop">syncing a stock spreadsheet with an online shop</a>.</li><li><strong>A preferred supplier for each item</strong>, with their item code, price, pack size and minimum order.</li><li><strong>A reorder point and a usual order quantity per item.</strong> These can start as sensible guesses and be adjusted later. You do not need a forecasting model to begin.</li><li><strong>A record of open orders</strong>, even a simple sheet with item, quantity, supplier and expected date.</li><li><strong>A rule for who approves</strong>, and what happens when they are away.</li></ul>
+<p>If these do not exist yet, writing them down is a useful exercise on its own, and it is often the part that takes longest.</p>
+<h2 id="how-are-orders-actually-sent-to-suppliers">How are orders actually sent to suppliers?</h2>
+<p>This depends on the supplier, and most businesses have a mix.</p>
+<ul><li><strong>Email with a PDF or spreadsheet attached</strong> is the most common and the easiest to automate. The order is generated in your layout and sent from a shared purchasing address.</li><li><strong>Supplier portals</strong> that need someone to log in and click through are harder. Some offer a way to upload a file or connect directly; where they do not, the automation can prepare the list and a person enters it.</li><li><strong>Direct connections</strong> between systems exist with some larger wholesalers. They are worth using where available, but you rarely need them to get most of the benefit.</li></ul>
+<p>It is fine for the automation to handle three suppliers fully and leave the awkward fourth one as a prepared list. Partial automation that is reliable beats full automation that keeps breaking.</p>
+<h2 id="where-should-a-person-stay-involved">Where should a person stay involved?</h2>
+<p>Some purchasing decisions need judgement that a spreadsheet does not have:</p>
+<ul><li><strong>Seasonal or one-off demand.</strong> A big project, a promotion or a holiday period changes what you need. A person should be able to adjust quantities before approving.</li><li><strong>Price changes.</strong> If a supplier's price has moved noticeably since the last order, the draft should flag it rather than send it quietly.</li><li><strong>New or changed suppliers.</strong> Switching supplier, or trying a new one, should be a deliberate decision.</li><li><strong>Large orders.</strong> A simple rule, such as a second approval above a certain amount, protects you from a typo turning into a pallet of the wrong thing.</li></ul>
+<p>An AI agent can help around the edges here, for example by reading supplier order confirmations and updating expected delivery dates, or by flagging an unusual quantity. It should not be placing orders on its own.</p>
+<h2 id="when-is-it-not-worth-automating-purchase-orders">When is it not worth automating purchase orders?</h2>
+<p>Be honest about the size of the problem. If you order from two suppliers once a week and it takes twenty minutes, a clear checklist and a tidy spreadsheet are probably enough. Automation starts to pay off when you have many items, several suppliers, frequent orders or real costs from stockouts and double orders.</p>
+<p>It is also not worth it while your stock figures are unreliable. In that case, spend the effort on recording goods in and out properly first. Once the numbers are right, the purchasing automation is a fairly small step on top.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>Set reorder points, keep a list of open orders, and let an automation turn low stock into draft orders grouped by supplier. Keep a person on the approval step, and flag price changes and large orders. Start with the suppliers that accept email, and leave the awkward ones for later.</p>
+<p>If you want to see how an agent handles routine paperwork and passes unclear cases to a person, try the <a href="/demo">live demo</a>. If you are thinking about automating your own purchasing, you can <a href="https://cal.com/swiftrix" rel="noopener" target="_blank">book a call</a> to talk it through.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/maintain-automation-after-it-is-built"><span class="pdate">11 December 2026</span><h3>Who fixes an automation when something changes?</h3><p>Automations break when the tools or processes around them change. Here is who should own maintenance, what to agree before go-live, and what it involves.</p></a><a class="pcard" href="/blog/automate-field-service-timesheets-job-tracking"><span class="pdate">10 December 2026</span><h3>How to automate timesheets and job tracking for field teams</h3><p>Field timesheets can be automated with a simple phone form per job that feeds payroll, invoicing and job status. Here is how to set it up and where it goes wrong.</p></a><a class="pcard" href="/blog/ai-agent-phone-or-email-first"><span class="pdate">9 December 2026</span><h3>Can an AI agent answer the phone, or should you start with email?</h3><p>AI agents can answer simple phone calls, but email is usually the safer first step: it is easier to check, cheaper to fix and shows what customers really ask.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>

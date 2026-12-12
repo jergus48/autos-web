@@ -35,7 +35,7 @@
 [done 2026-12-09 ai-agent-phone-or-email-first] Can an AI agent answer the phone, and when is email the better place to start
 [done 2026-12-10 automate-field-service-timesheets-job-tracking] How to automate timesheets and job tracking for a field service team
 [done 2026-12-11 maintain-automation-after-it-is-built] How to maintain an automation after it is built: who fixes it when something changes
-How to automate purchase orders to suppliers from a stock spreadsheet
+[done 2026-12-12 automate-purchase-orders-from-stock-spreadsheet] How to automate purchase orders to suppliers from a stock spreadsheet
 How to pull data out of PDF documents automatically, and when it fails
 How to automate delivery notes and proof of delivery for a small haulier
 How to turn website contact form enquiries into tasks automatically
