@@ -477,9 +477,9 @@ window.HOME_L10N={"locale":"fr-FR","rx":{"angry":"rembours|remboursement|plainte
   }
   function fillTools() {
     const d = RT[curKey()], box = $('.tm-nodes'), n = d.tools.length;
-    const pos = d.tools.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n + Math.PI / n; return [50 + Math.cos(a) * 36, 50 + Math.sin(a) * 38]; });
-    box.innerHTML = `<svg>${pos.map(([x, y]) => `<line x1="50%" y1="50%" x2="${x}%" y2="${y}%"/>`).join('')}</svg>` +
-      d.tools.map(([t, s], i) => `<div class="tm-node" style="left:${pos[i][0]}%;top:${pos[i][1]}%;animation-delay:${i * .08}s">${t}<small>${s}</small></div>`).join('');
+    const pos = d.tools.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n + Math.PI / n; return [50 + Math.cos(a) * 36, 50 + Math.sin(a) * 40]; });
+    box.innerHTML = `<svg><circle cx="50%" cy="50%" r="96"/><circle class="r2" cx="50%" cy="50%" r="150"/>${pos.map(([x, y], i) => `<line x1="50%" y1="50%" x2="${x}%" y2="${y}%"/><line class="pulse${i % 2 ? ' back' : ''}" style="animation-delay:${i * .55}s" x1="50%" y1="50%" x2="${x}%" y2="${y}%"/>`).join('')}</svg>` +
+      d.tools.map(([t, s], i) => `<div class="tm-node" style="left:${pos[i][0]}%;top:${pos[i][1]}%;animation-delay:${i * .08}s"><span class="tm-ic" aria-hidden="true">${t.charAt(0)}</span><span class="tm-t">${t}<small>${s}</small></span></div>`).join('');
   }
   function showView(v) {
     views.forEach(b => b.classList.toggle('on', b.dataset.v === v));
