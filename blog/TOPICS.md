@@ -37,7 +37,7 @@
 [done 2026-12-11 maintain-automation-after-it-is-built] How to maintain an automation after it is built: who fixes it when something changes
 [done 2026-12-12 automate-purchase-orders-from-stock-spreadsheet] How to automate purchase orders to suppliers from a stock spreadsheet
 [done 2026-12-13 extract-data-from-pdf-documents] How to pull data out of PDF documents automatically, and when it fails
-How to automate delivery notes and proof of delivery for a small haulier
+[done 2026-12-14 automate-delivery-notes-proof-of-delivery] How to automate delivery notes and proof of delivery for a small haulier
 How to turn website contact form enquiries into tasks automatically
 How to automate expense receipts and mileage claims for staff
 How to get a weekly sales summary in your inbox without building a dashboard
