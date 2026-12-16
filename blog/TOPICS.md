@@ -39,7 +39,7 @@
 [done 2026-12-13 extract-data-from-pdf-documents] How to pull data out of PDF documents automatically, and when it fails
 [done 2026-12-14 automate-delivery-notes-proof-of-delivery] How to automate delivery notes and proof of delivery for a small haulier
 [done 2026-12-15 turn-contact-form-enquiries-into-tasks] How to turn website contact form enquiries into tasks automatically
-How to automate expense receipts and mileage claims for staff
+[done 2026-12-16 automate-expense-receipts-mileage-claims] How to automate expense receipts and mileage claims for staff
 How to get a weekly sales summary in your inbox without building a dashboard
 How to automate contract renewals and deadline reminders
 How to clean up a messy customer list before automating anything
