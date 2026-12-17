@@ -40,7 +40,7 @@
 [done 2026-12-14 automate-delivery-notes-proof-of-delivery] How to automate delivery notes and proof of delivery for a small haulier
 [done 2026-12-15 turn-contact-form-enquiries-into-tasks] How to turn website contact form enquiries into tasks automatically
 [done 2026-12-16 automate-expense-receipts-mileage-claims] How to automate expense receipts and mileage claims for staff
-How to get a weekly sales summary in your inbox without building a dashboard
+[done 2026-12-17 weekly-sales-summary-email-without-dashboard] How to get a weekly sales summary in your inbox without building a dashboard
 How to automate contract renewals and deadline reminders
 How to clean up a messy customer list before automating anything
 What an AI agent should never do without asking a person first
@@ -50,3 +50,18 @@ How to test an automation before it touches real customers
 How to automate translation of routine customer emails for an EU business
 How to back up and export your data before connecting new tools
 How to automate certificate and compliance document tracking for staff
+How to find and merge duplicate customer records across two systems
+How to automate meeting notes and follow-up tasks without losing the details
+How to automate price list updates from suppliers
+How to match bank payments to invoices automatically
+How to automate recurring invoices and subscriptions in a small service business
+How to automate stock take and stock count records in a small warehouse
+How to write instructions an AI agent can follow: turning office know-how into rules
+How to automate holiday and absence requests in a small company
+How to handle customer returns and refunds with less manual work
+How to automate document collection from clients in an accounting or legal office
+How to connect an old desktop program with no API to your other tools
+How to automate booking confirmations and changes for a small logistics company
+How long to keep customer data in automated systems, and how to delete it on time
+How to automate subcontractor paperwork and insurance checks in construction
+What to do in the first hour when an automation stops working
