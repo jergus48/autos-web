@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to clean up a messy customer list before automating | Swiftrix</title>
+  <meta name="description" content="Back up the list, agree what one record means, fix the fields your automation will use, merge duplicates with care, then stop the mess coming back.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/clean-up-messy-customer-list">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/clean-up-messy-customer-list">
+  <meta property="og:title" content="How to clean up a messy customer list before automating | Swiftrix">
+  <meta property="og:description" content="Back up the list, agree what one record means, fix the fields your automation will use, merge duplicates with care, then stop the mess coming back.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to clean up a messy customer list before automating","description":"Back up the list, agree what one record means, fix the fields your automation will use, merge duplicates with care, then stop the mess coming back.","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://www.swiftrix.eu/blog/clean-up-messy-customer-list","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>How to clean up a messy customer list before automating</h1>
+        <p class="meta"><time datetime="2026-12-19">19 December 2026</time> · 5 min read · data entry, spreadsheets, customer data, automation</p>
+      </header>
+      <div class="prose">
+<p>To clean up a messy customer list, make a backup, agree what one row stands for, then fix only the fields your automation will rely on, usually the name, email, status and a customer number. Merge duplicates after that, not before, and change how new customers are added so the mess does not return.</p>
+<h2 id="why-does-a-messy-list-matter-more-once-you-automate">Why does a messy list matter more once you automate?</h2>
+<p>A person working from a bad list makes small corrections without noticing. They know that &quot;J. Murphy&quot; and &quot;Murphy Joinery&quot; are the same customer, and that the address in the notes column is the right one.</p>
+<p>An automation knows none of this. It reads what is in the cell and acts on it. A duplicate becomes two reminders to the same customer. An old email address becomes an invoice nobody received. A blank status becomes a message to someone who left two years ago.</p>
+<p>So the list needs to be reliable in the places the automation will look.</p>
+<h2 id="what-should-you-do-before-changing-anything">What should you do before changing anything?</h2>
+<p>Three things, in this order:</p>
+<ol><li><strong>Save an untouched copy.</strong> Export the whole list with today's date in the file name, and store it somewhere with the same access limits as the original. Work on a second copy.</li><li><strong>Find out where else the list lives.</strong> The accounting package, the webshop, the email tool and someone's phone may each hold their own version. Decide which one is the main list.</li><li><strong>Agree a short freeze or a change log.</strong> If colleagues keep editing the old list while you clean the copy, their changes will be lost. Either pause edits for a day or have people note them down.</li></ol>
+<h2 id="what-does-one-row-stand-for">What does one row stand for?</h2>
+<p>This is the question most clean-ups skip. Is a row a company, a person, or a delivery address? In many lists it is all three, depending on who typed it.</p>
+<p>Pick one and write it down. For a business selling to other businesses, a sensible choice is one row per company, with contacts and delivery addresses kept in separate lists that refer back to it. For a clinic or a shop selling to individuals, one row per person usually works.</p>
+<p>Then give every row a customer number that never changes. Names change, emails change and companies move. If your accounting software already assigns one, use that.</p>
+<h2 id="which-fields-should-you-fix-first">Which fields should you fix first?</h2>
+<p>Start from the task you want to automate and list what it needs. Payment reminders need a billing email and a customer number, for example. Ignore the rest for now.</p>
+<p>For each field that matters, choose one format and apply it throughout:</p>
+<ul><li><strong>Email:</strong> one address per cell, no names or comments beside it. Put second addresses in their own column.</li><li><strong>Phone:</strong> one format with the country code, stored as text so the spreadsheet does not remove a leading zero or plus sign.</li><li><strong>Status:</strong> a short fixed list, such as active, inactive and do not contact. Use a dropdown so nobody types their own version.</li><li><strong>Country and language:</strong> one spelling each. &quot;UK&quot;, &quot;U.K.&quot; and &quot;United Kingdom&quot; are three different values to a computer.</li><li><strong>Dates:</strong> real dates, not text. Check whether 03/04 means March or April before you convert anything.</li></ul>
+<p>Look closely at the notes column too. It often holds the facts that matter most: &quot;pays by cheque&quot;, &quot;call the daughter&quot;, &quot;never email before ten&quot;. If an automation must respect one of these, give it its own column.</p>
+<h2 id="how-do-you-deal-with-duplicates-safely">How do you deal with duplicates safely?</h2>
+<p>Fix the formats first, because many duplicates only become visible once emails and phone numbers are written the same way. Then sort the matches into two groups.</p>
+<p><strong>Clear matches</strong> share something specific, such as the same company registration number, or the same name and email. These can be merged quickly.</p>
+<p><strong>Possible matches</strong> only look alike: similar names, the same street, a shared info@ address. A person should check these. Two branches of one company, or a parent and child at the same address, are not duplicates.</p>
+<p>When you merge, keep the older customer number, carry over the notes from both rows, and record which number was merged into which. Invoices and orders elsewhere may still point to the one you removed. If your accounting software has its own merge function, use it.</p>
+<h2 id="what-about-old-customers-and-people-who-opted-out">What about old customers and people who opted out?</h2>
+<p>Do not delete rows just because they look old. Some records may need to be kept for tax or warranty reasons, so check with your accountant first. Marking a customer as inactive is often enough to keep them out of the automation.</p>
+<p>Equally, personal details you no longer have a reason to keep should not stay in the list for ever. Our post on <a href="/blog/gdpr-checks-before-connecting-tools">GDPR checks before connecting tools</a> covers the basics.</p>
+<p>Take special care with people who asked not to be contacted. If two rows are merged and one says &quot;do not contact&quot;, the merged row must say it too.</p>
+<h2 id="can-an-ai-agent-do-the-cleaning">Can an AI agent do the cleaning?</h2>
+<p>It can do part of it. An AI agent is useful for suggesting likely duplicates, splitting a messy address into separate fields, or pulling facts out of a notes column. It should propose changes, not make them silently, and it should never fill in a missing email or phone number by guessing.</p>
+<p>Removing extra spaces, standardising phone numbers and spotting badly formed emails need no AI at all.</p>
+<h2 id="how-do-you-stop-the-mess-coming-back">How do you stop the mess coming back?</h2>
+<p>Change the way new customers get in. Use one form or one screen, make the key fields required, and have it search for an existing customer before creating a new one. Name one person who owns the list, and have them look at new and incomplete records once a month.</p>
+<h2 id="when-is-a-full-clean-up-not-worth-it">When is a full clean-up not worth it?</h2>
+<p>If the list is short, fix it by hand in an afternoon. If you are about to move to a new system, clean only what you plan to move. And if you only need the automation for active customers, clean those and leave the rest marked as inactive.</p>
+<p>A good first step is to take fifty rows at random and count how many you would trust an automation to act on. If it is nearly all of them, you are ready to start. If you would like a second opinion on whether your list is ready, you can book a short call with Swiftrix at https://cal.com/swiftrix.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/automate-contract-renewals-deadline-reminders"><span class="pdate">18 December 2026</span><h3>How to automate contract renewals and deadline reminders</h3><p>Keep one list of contracts with notice dates, send scheduled reminders to a named owner early enough to act, and record each decision. Here is how.</p></a><a class="pcard" href="/blog/weekly-sales-summary-email-without-dashboard"><span class="pdate">17 December 2026</span><h3>How to get a weekly sales summary email without a dashboard</h3><p>A scheduled email with five or six sales figures often does the job of a dashboard. What to put in it, three ways to set it up, and how to keep it accurate.</p></a><a class="pcard" href="/blog/automate-expense-receipts-mileage-claims"><span class="pdate">16 December 2026</span><h3>How to automate expense receipts and mileage claims for staff</h3><p>Let staff photograph receipts and log trips on the day, check claims against simple rules, and send approved ones to accounting. What to set up and avoid.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>
