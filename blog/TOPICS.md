@@ -43,7 +43,7 @@
 [done 2026-12-17 weekly-sales-summary-email-without-dashboard] How to get a weekly sales summary in your inbox without building a dashboard
 [done 2026-12-18 automate-contract-renewals-deadline-reminders] How to automate contract renewals and deadline reminders
 [done 2026-12-19 clean-up-messy-customer-list] How to clean up a messy customer list before automating anything
-What an AI agent should never do without asking a person first
+[done 2026-12-21 what-ai-agent-should-never-do-alone] What an AI agent should never do without asking a person first
 How to automate tenant and maintenance requests for a small property manager
 How to automate job sheets and quotes for tradespeople
 How to test an automation before it touches real customers
