@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="lv" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zobārstniecības un optikas demo | Swiftrix</title>
+  <meta name="description" content="Izmēģiniet tiešsaistes pieraksta automatizāciju un pacientu ziņu aģentu neatkarīgai zobārstniecībai vai optikai.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zobārstniecības un optikas demo | Swiftrix">
+  <meta property="og:description" content="Pieraksts internetā ar atgādinājumiem un aģents, kas atbild pacientiem. Izmēģiniet abus.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" hreflang="en" href="https://www.swiftrix.eu/demo/healthcare">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/demo/demo.css">
+  <link rel="stylesheet" href="/demo/vertical.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/night-theme.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/lv" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a data-site="#process" href="/lv#process">Kā tas darbojas</a>
+      <a data-site="#testimonial" href="/lv#testimonial">Piemēri</a>
+      <a data-page="/lv/demo" href="/lv/demo">Aģentu demo</a>
+      <a data-page="/lv/asistents" href="/lv/asistents">MI asistents</a>
+      <a data-site="#faq" href="/lv#faq">BUJ</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Izvēlne" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><span>ZOBĀRSTIEM UN OPTIKĀM · IZMĒĢINIET PAŠI</span></p>
+      <h1>Tiešsaistes pieraksts un pacientu aģents <span class="hl">neatkarīgām praksēm</span></h1>
+      <p>Daudzas nelielas zobārstniecības un optikas vēl pieraksta pa tālruni. Automatizācija ļauj pacientiem pašiem pierakstīties jūsu mājaslapā patiešām brīvos laikos un nosūta apstiprinājumu un atgādinājumus. Aģents atbild uz pacientu ziņām pēc jūsu kalendāra un noteikumiem, aizpilda atceltos laikus un visu medicīnisko nodod ārstam.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" role="tab" type="button" data-agent-tab="booking" aria-selected="true"><b>Pieraksts internetā</b><span>Automatizācija: pacienti pierakstās, atgādinājumi aiziet paši</span></button>
+      <button class="tab" role="tab" type="button" data-agent-tab="patients" aria-selected="false"><b>Pacientu ziņas</b><span>Aģents: atbild pacientiem, medicīnisko nodod ārstam</span></button>
+    </div>
+
+    <div data-agent="booking">
+      <div class="app">
+        <section class="panel" aria-label="Pacienta skats">
+          <div class="panel-head"><span class="step-no">1</span>Pacienta skats: pieraksts internetā</div>
+          <div class="panel-body" id="bk-widget"></div>
+        </section>
+        <section class="panel" aria-label="Automatizācija">
+          <div class="panel-head"><span class="step-no">2</span>Automatizācija<span class="pill" id="bk-pill"><i></i><span></span></span></div>
+          <div class="panel-body"><div class="systems"><span class="sys" data-bsys="site"></span><span class="sys" data-bsys="diary"></span><span class="sys" data-bsys="records"></span><span class="sys" data-bsys="sms"></span><span class="sys" data-bsys="forms"></span><span class="sys" data-bsys="recall"></span></div><ul class="steps" id="bk-steps" aria-live="polite"></ul></div>
+        </section>
+        <section class="panel panel-result" aria-label="Rezultāts">
+          <div class="panel-head"><span class="step-no">3</span>Rezultāts<span class="pill" id="bk-result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="bk-result" aria-live="polite"></div>
+        </section>
+      </div>
+      <section class="panel sheet" aria-label="Prakses kalendārs" style="margin-top:16px">
+        <div class="panel-head"><span class="step-no">&#9638;</span>Prakses kalendārs nākamnedēļ</div>
+        <div class="bk-legend"><span><i class="lg-b" style="background:var(--surface-2)"></i>Aizņemts vai pusdienas</span><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>Brīvs neatliekamiem gadījumiem</span><span><i style="background:var(--accent)"></i>Tikko pierakstīts internetā</span></div>
+        <div class="panel-body"><div class="cal-wrap" id="bk-diary"></div></div>
+      </section>
+      <section class="panel sheet" aria-label="Ziņas, ko sūta automatizācija">
+        <div class="panel-head"><span class="xls">X</span>Ziņas, ko sūta automatizācija</div>
+        <div class="sheet-scroll"><table style="min-width:520px"><thead><tr id="bk-rem-head"></tr></thead><tbody id="bk-rem-body"></tbody></table></div>
+      </section>
+    </div>
+    <div data-agent="patients" hidden>
+      <div class="app">
+        <section class="panel" aria-label="Pacientu ziņas">
+          <div class="panel-head"><span class="step-no">1</span>Pacientu ziņas</div>
+          <ul class="mail-list" id="p-list" role="tablist"></ul>
+          <div class="panel-body">
+            <div id="p-reader" data-placeholder="Ielīmējiet pacienta ziņu…" data-privacy="Darbojas jūsu pārlūkā. Nekas, ko ielīmējat, nekur netiek sūtīts."></div>
+            <div class="run-row"><button class="btn btn-primary" id="p-run" type="button">Palaist aģentu</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-label="Aģents">
+          <div class="panel-head"><span class="step-no">2</span>Aģents<span class="pill" id="p-agent-pill"><i></i><span></span></span></div>
+          <div class="panel-body">
+            <div class="systems"><span class="sys" data-psys="inbox"></span><span class="sys" data-psys="diary"></span><span class="sys" data-psys="records"></span><span class="sys" data-psys="prices"></span><span class="sys" data-psys="wait"></span><span class="sys" data-psys="dentist"></span></div>
+            <ul class="steps" id="p-steps" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="panel panel-result" aria-label="Rezultāts">
+          <div class="panel-head"><span class="step-no">3</span>Rezultāts<span class="pill" id="p-result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="p-result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+    <div class="two">
+      <section class="panel price" style="margin-top:0" aria-label="Prakses noteikumi">
+        <div class="panel-head"><span class="step-no">&#10003;</span>Jūsu noteikumi, ko aģents ievēro</div>
+        <div class="panel-body"><ul class="rules">
+          <li><span><b>Bez medicīniskiem padomiem:</b> sāpes, tūska un ārstēšanas jautājumi nonāk pie zobārsta. Trauksmes pazīmes (tūska, grūti elpot vai norīt): vispirms norāde zvanīt 113.</span></li>
+          <li><span><b>Neatliekamie:</b> divi laiki dienā tiek turēti brīvi, 12:30 un 16:30. Ārpus darba laika: 113.</span></li>
+          <li><span><b>Atcelšana:</b> bez maksas, ja brīdina 24 stundas iepriekš, citādi 20 €; slimības gadījumā maksu nepiemēro.</span></li>
+          <li><span><b>Atbrīvotie laiki:</b> vispirms uz 2 stundām piedāvā gaidīšanas sarakstam.</span></li>
+          <li><span><b>Valsts apmaksa:</b> privāta klīnika, valsts apmaksātus pakalpojumus nepiedāvā.</span></li>
+        </ul></div>
+      </section>
+      <section class="panel sheet" style="margin-top:0" aria-label="Cenrādis">
+        <div class="panel-head"><span class="xls">X</span>Jūsu cenrādis</div>
+        <div class="sheet-scroll"><table style="min-width:280px"><tbody id="p-prices"></tbody></table></div>
+      </section>
+    </div>
+    <section class="panel sheet" aria-label="Ziņu žurnāls">
+      <div class="panel-head"><span class="xls">X</span>Messages.xlsx</div>
+      <div class="kpi" id="p-kpi"></div>
+      <div class="sheet-scroll"><table><thead><tr id="p-log-head"></tr></thead><tbody id="p-log-body"></tbody></table></div>
+    </section>
+    </div>
+
+    <p class="note demo-note">Šie demo darbojas jūsu pārlūkā ar parauga kalendāru un parauga ziņām. Nekas, ko ierakstāt, netiek saglabāts vai sūtīts. Īstās versijas strādā ar jūsu prakses programmu, kalendāru un tālruņa numuru, un pacientu datus redz tikai jūsu komanda.</p>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Kāpēc tas svarīgi</span>
+      <h2>Kas mainās nelielā praksē</h2>
+      <p class="lead">Reģistratūra lielu dienas daļu pavada pie telefona, pierakstot, pārceļot un atgādinot. Kas darba laikā nevar sazvanīt, pierakstās citur, un katra neierašanās ir tukšs krēsls.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><h3>Pieraksts arī 22:00</h3><p>Mājaslapā redzami patiešām brīvi laiki. Pacients pierakstās, kad viņam ērti, ne tikai tad, kad reģistratūra var atbildēt.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Mazāk neierašanos</h3><p>Apstiprinājums, atgādinājums 2 dienas un 2 stundas iepriekš, ar vienkāršu iespēju pārcelt. Atceltie laiki nonāk gaidīšanas sarakstam.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Medicīna paliek ārstam</h3><p>Aģents nekad nedod medicīniskus padomus. Sāpes, tūska un jautājumi par ārstēšanu nonāk pie ārsta, vispirms ar drošības norādēm.</p></div></div>
+    </section>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Jūsu praksē</span>
+      <h2>Ar ko savienojas īstais risinājums</h2>
+      <p class="lead">Demo viss ir imitēts. Jūsu praksē tas strādā ar to, ko jau lietojat.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><h3>Jūsu prakses programma</h3><p>Lasa un raksta kalendāru jūsu programmā vai kopīgā kalendārā, ja programmas nav.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>SMS, e-pasts un čats</h3><p>Sūta apstiprinājumus un atgādinājumus un atbild pacientiem no jūsu numura un adreses.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Jūsu anketas</h3><p>Pirms vizītes nosūta veselības anketu, lai papīri būtu nokārtoti jau ierodoties.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Jūsu cenas un noteikumi</h3><p>Atbild pēc jūsu cenrāža, atcelšanas noteikumiem un darba laika.</p></div></div>
+    </section>
+
+    <section class="cta">
+      <span class="sec-badge"><i></i>Parunāsim</span>
+      <h2>Vēlaties šādu risinājumu savai praksei?</h2>
+      <p>15 minūšu sarunā parādīsim, kā pieraksts internetā un pacientu aģents strādātu ar jūsu kalendāru un programmu.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+        <a class="btn btn-ghost" data-page="/lv/asistents" href="/lv/asistents">Aprakstīt savu problēmu</a>
+      </div>
+      <div class="more-demos" aria-label="Citi demo"><a class="btn btn-ghost" data-page="/lv/demo" href="/lv/demo">Pasūtījumu aģenta demo</a><a class="btn btn-ghost" data-page="/lv/demo/buvnieciba" href="/lv/demo/buvnieciba">Būvniecības demo</a><a class="btn btn-ghost" data-page="/lv/demo/parvadajumi" href="/lv/demo/parvadajumi">Pārvadājumu demo</a><a class="btn btn-ghost" data-page="/lv/demo/gramatvediba" href="/lv/demo/gramatvediba">Grāmatvedības demo</a><a class="btn btn-ghost" data-page="/lv/demo/nekustamais-ipasums" href="/lv/demo/nekustamais-ipasums">Īres demo</a></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Swiftrix · <a data-site="" href="/lv">swiftrix.eu</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/js/pages.js" defer></script>
+  <script src="/demo/tabs.js" defer></script>
+  <script src="/demo/healthcare/booking.lv.js" defer></script>
+  <script src="/demo/healthcare/patients.lv.js" defer></script>
+  <script src="/js/night-theme.js" defer></script>
+</body>
+</html>
