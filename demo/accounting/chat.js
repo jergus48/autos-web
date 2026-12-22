@@ -4,7 +4,7 @@
   'use strict'
   var box = document.getElementById('c-messages'); if (!box || !window.SWX_ACC) return
   var A = window.SWX_ACC, LANG = A.LANG, fill = A.fill, fmt = A.fmt
-  var ACCOUNTANT = 'Jonas'
+  var ACCOUNTANT = LANG === 'lv' ? 'Jānis' : 'Jonas'
 
   var COPY = {
     en: {
@@ -35,6 +35,35 @@
       handoff: 'I am not sure about that one, and I do not want to guess on a question like this. I have passed it to {who}, your accountant, with a summary. They will reply to you directly.',
       sumTitle: 'Summary passed on', sumQ: 'Question', sumP: 'Period', sumD: 'Documents', sumDv: '{ready} posted, {waiting} waiting for you, {review} with {who}',
       you: 'You', bot: 'Assistant', placeholder: 'Ask a question…'
+    },
+    lv: {
+      greet: 'Labdien, es esmu Kreda grāmatvedības asistents. Redzu dokumentus, ko atsūtījāt par periodu ({period}), failu skaits: {n}. Jautājiet par dokumentu, kā trūkst, par PVN vai perioda slēgšanu.',
+      chips: ['Vai saņēmāt manu degvielas čeku?', 'Kā no manis vēl trūkst?', 'Cik daudz PVN iegrāmatots par martu?', 'Vai varu atskaitīt PVN no degvielas čeka?', 'Kad tiek slēgts periods?', 'Atsūtiet man žurnālu', 'Vai man aizdot uzņēmumam 20 000 EUR?'],
+      tools: { journal: 'Žurnāls', docs: 'Dokumentu pasts', policy: 'Biroja noteikumi', person: 'Jūsu grāmatvedis' },
+      topic: { status: 'dokumenta statuss', missing: 'kā trūkst', vat: 'perioda PVN', deduct: 'PVN atskaitīšana', deadline: 'perioda slēgšanas termiņš', export: 'žurnāla kopija', hello: 'sveiciens', human: 'jautājums cilvēkam' },
+      lUnderstood: 'Sapratu jautājumu: {topic}', lLooked: 'Apskatīju: {tools}', lAnswered: 'Atbildēju pēc jūsu dokumentiem', lHanded: 'Šeit minēt nedrīkst: nodots ({who})', lMore: 'Piedāvāju lejupielādējamu failu',
+      status: {
+        ready: 'Jā, fails {file} ({supplier}, {total}) man ir. Tas iegrāmatots žurnālā, kategorija: {cat}.',
+        waiting: 'Fails {file} ({supplier}, {total}) man ir, bet to vēl nevarēju iegrāmatot. {ask}',
+        duplicate: 'Fails {file} man ir, bet tā ir jau iegrāmatota rēķina kopija ({orig}), tāpēc otrreiz to negrāmatoju.',
+        contract: 'Fails {file} man ir. Tas ir līgums, nevis grāmatvedības dokuments, tāpēc nodevu to grāmatvedim ({who}), lai izlemj, kā to uzskaitīt{rent}.',
+        review: 'Fails {file} ({supplier}, {total}) man ir. Tas gaida grāmatveža ({who}) apstiprinājumu.'
+      },
+      dupNote: ' Man ir arī otrs fails ar to pašu rēķinu ({dup}), to uzskatīju par dublikātu.',
+      rent: ' (mēneša noma {rent})',
+      none: 'Šādu dokumentu neatradu. Man ir šie faili: {files}.',
+      missingNone: 'Par periodu ({period}) nekā netrūkst. Viss atsūtītais ir iegrāmatots vai pie grāmatveža ({who}).',
+      missingList: 'Par periodu ({period}) vēl vajag:\n{list}\nAtsūtiet līdz piektdienai, lai periodu varētu noslēgt.',
+      vat: 'Par periodu ({period}) iegrāmatoju dokumentus: {n}, priekšnodoklis {input}. Vēl {held} PVN ir dokumentos, kas jāizlabo (to skaits: {m}), tāpēc tas pagaidām nav ieskaitīts.{rc} Jūsu pārdošanas PVN šajā demo nav, tāpēc nevaru pateikt, cik jāmaksā: to apstiprina grāmatvedis ({who}).',
+      vatRc: ' Viens rēķins ir bez PVN apgrieztās maksāšanas dēļ, tas vēl jāapstiprina grāmatvedim ({who}).',
+      deduct: 'Pēc mūsu kontrolsaraksta ar čeku bez piegādātāja PVN numura nepietiek, lai atskaitītu PVN. Par degvielas čeku man vajag pilnu rēķinu ar PVN numuru. Ar to var ieskaitīt PVN {vat}. Par visu, kas ir ārpus šī saraksta, lemj grāmatvedis ({who}).',
+      deadline: 'Periodu ({period}) slēdzam piektdien. Vēlāk saņemtie dokumenti nonāk nākamajā mēnesī. Šobrīd vēl vajag dokumentus: {n}, tie ir {list}.',
+      deadlineNone: 'Periodu ({period}) slēdzam piektdien. Vēlāk saņemtie dokumenti nonāk nākamajā mēnesī. Šobrīd no jums neko negaidām.',
+      exportTxt: 'Lūk, perioda ({period}) žurnāls failā: iegrāmatotie un aizturētie dokumenti ar statusu.', exportBtn: 'Lejupielādēt CSV',
+      hello: 'Labdien! Kā varu palīdzēt ar jūsu dokumentiem par periodu ({period})?',
+      handoff: 'Par šo neesmu pārliecināts un negribu minēt šādā jautājumā. Nodevu to jūsu grāmatvedim ({who}) kopā ar kopsavilkumu. Atbildi saņemsiet tieši.',
+      sumTitle: 'Nodotais kopsavilkums', sumQ: 'Jautājums', sumP: 'Periods', sumD: 'Dokumenti', sumDv: 'Iegrāmatoti: {ready}, gaida jūs: {waiting}, pie grāmatveža ({who}): {review}',
+      you: 'Jūs', bot: 'Asistents', placeholder: 'Uzdodiet jautājumu…'
     },
     lt: {
       greet: 'Sveiki, aš Kreda buhalterijos asistentas. Matau dokumentus, kuriuos atsiuntėte už laikotarpį ({period}), failų: {n}. Klauskite apie dokumentą, ko trūksta, PVM ar laikotarpio uždarymą.',
@@ -68,8 +97,8 @@
   }
   var T = COPY[LANG]
   var KEYS = {
-    d1: /0412|baltic|biuro|office supplies|paper|toner|folder|popier|tonerio|segtuv/i, d2: /shell|receipt|fuel|diesel|nafta|čekį|čekis|degalin|kvit/i, d3: /scan|0041|duplicate|dublikat|skenav/i,
-    d4: /cloudhost|hosting|usd|dollar|talpin/i, d5: /118|studio|studij|logo|dizain/i, d6: /rent|agreement|contract|landlord|nuom|sutart/i
+    d1: /0412|baltic|biuro|office supplies|paper|toner|folder|popier|tonerio|segtuv|papīr|toneri|mapes|kancelej/i, d2: /shell|receipt|fuel|diesel|nafta|čekį|čekis|degalin|kvit|degviel|čeks|čeku|kvīt/i, d3: /scan|0041|duplicate|dublikat|skenav|dublikāt|skenēj/i,
+    d4: /cloudhost|hosting|usd|dollar|talpin/i, d5: /118|studio|studij|logo|dizain|dizaina/i, d6: /rent|agreement|contract|landlord|nuom|sutart|nomas|līgum/i
   }
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
@@ -94,15 +123,15 @@
     var all = A.analyseAll(), A_ = A.T, period = A.periodLabel(), who = ACCOUNTANT
     var ready = all.filter(function (r) { return r.c.status === 'ready' && r.c.kind !== 'contract' }), waiting = all.filter(function (r) { return r.c.status === 'waiting' }), review = all.filter(function (r) { return r.c.status === 'review' })
     var total = function (r) { return r.d.total != null ? fmtC(r) : '-' }
-    function fmtC(r) { return r.d.currency === 'EUR' ? fmt(r.d.total) : (LANG === 'lt' ? r.d.total.toFixed(2).replace('.', ',') + ' ' + r.d.currency : r.d.currency + ' ' + r.d.total.toFixed(2)) }
+    function fmtC(r) { return r.d.currency === 'EUR' ? fmt(r.d.total) : (LANG !== 'en' ? r.d.total.toFixed(2).replace('.', ',') + ' ' + r.d.currency : r.d.currency + ' ' + r.d.total.toFixed(2)) }
     var s = q.trim(), out = { topic: 'human', used: ['person'], text: '', handoff: false, action: null }
-    if (/^(hi|hello|hey|thanks|thank you|ačiū|aciu|sveiki|labas)\b/i.test(s) && s.split(/\s+/).length <= 4) { out.topic = 'hello'; out.used = ['policy']; out.text = fill(T.hello, { period: period }); return out }
+    if (/^(hi|hello|hey|thanks|thank you|ačiū|aciu|sveiki|labas|labdien|paldies)\b/i.test(s) && s.split(/\s+/).length <= 4) { out.topic = 'hello'; out.used = ['policy']; out.text = fill(T.hello, { period: period }); return out }
     if (/deduct|reclaim|claim back|atskait|įskaityt|atskaityt/i.test(s)) {
       var fuel = all[1]; out.topic = 'deduct'; out.used = ['docs', 'policy']; out.text = fill(T.deduct, { vat: fmt(fuel.d.vat || 0), who: who }); return out
     }
-    if (/should i|can i (write off|expense|lend|borrow)|legal|audit|fine\b|penalty|loan|lend|borrow|payroll|salary|bonus|dividend|tax advice|inspection|bauda|patarim|teisėt|paskol|atlyginim|dividend|inspekc/i.test(s)) { out.handoff = true; return handoff(s, out, all, ready, waiting, review, period, who) }
-    if (/export|csv|download|spreadsheet|excel|journal|atsisiųs|atsiuns|eksport|žurnal|zurnal/i.test(s)) { out.topic = 'export'; out.used = ['journal']; out.text = fill(T.exportTxt, { period: period }); out.action = 'csv'; return out }
-    if (/(vat|pvm)/i.test(s) && /(how much|total|owe|pay|recorded|sum|kiek|suma|mokėt|įrašyt)/i.test(s)) {
+    if (/should i|can i (write off|expense|lend|borrow)|legal|audit|fine\b|penalty|loan|lend|borrow|payroll|salary|bonus|dividend|tax advice|inspection|bauda|patarim|teisėt|paskol|atlyginim|dividend|inspekc|aizdot|aizdev|aizņem|algu|alga|soda|juridisk|padom/i.test(s)) { out.handoff = true; return handoff(s, out, all, ready, waiting, review, period, who) }
+    if (/export|csv|download|spreadsheet|excel|journal|atsisiųs|atsiuns|eksport|žurnal|zurnal|žurnāl|lejupielād|atsūti/i.test(s)) { out.topic = 'export'; out.used = ['journal']; out.text = fill(T.exportTxt, { period: period }); out.action = 'csv'; return out }
+    if (/(vat|pvm|pvn)/i.test(s) && /(how much|total|owe|pay|recorded|sum|kiek|suma|mokėt|įrašyt|cik|summa|jāmaksā|iegrāmat)/i.test(s)) {
       var input = 0, held = 0, rc = 0
       ready.forEach(function (r) { input += r.d.vat || 0; if (r.d.reverse) rc++ }); waiting.forEach(function (r) { held += r.d.vat || 0 })
       out.topic = 'vat'; out.used = ['journal', 'docs']; out.text = fill(T.vat, { period: period, n: ready.length, input: fmt(input), held: fmt(held), m: waiting.length, rc: rc ? fill(T.vatRc, { who: who }) : '', who: who }); return out
@@ -119,12 +148,12 @@
       else text = fill(T.status.review, { file: file, supplier: r.d.supplier, total: total(r), who: who })
       out.topic = 'status'; out.used = ['docs', 'journal']; out.text = text; return out
     }
-    if (/missing|still need|outstanding|what do you need|need from me|trūksta|ko (dar )?reikia|ko trūksta|ko iš manęs/i.test(s)) {
+    if (/missing|still need|outstanding|what do you need|need from me|trūksta|ko (dar )?reikia|ko trūksta|ko iš manęs|trūkst|vēl vajag/i.test(s)) {
       out.topic = 'missing'; out.used = ['docs', 'journal']
       var items = []; all.forEach(function (r) { r.c.holds.forEach(function (h) { items.push('- ' + r.doc.file + ': ' + h.ask) }) })
       out.text = items.length ? fill(T.missingList, { period: period, list: items.join('\n') }) : fill(T.missingNone, { period: period, who: who }); return out
     }
-    if (/deadline|clos(e|ing)|cut-?off|when.*(month|period)|terminas|uždar|uzdar|kada.*(laikotarp|mėnes)/i.test(s)) {
+    if (/deadline|clos(e|ing)|cut-?off|when.*(month|period)|terminas|uždar|uzdar|kada.*(laikotarp|mėnes)|termiņ|slēg|slēdz|aizvēr/i.test(s)) {
       out.topic = 'deadline'; out.used = ['policy', 'docs']
       out.text = waiting.length ? fill(T.deadline, { period: period, n: waiting.length, list: waiting.map(function (r) { return r.doc.file }).join(', ') }) : fill(T.deadlineNone, { period: period }); return out
     }

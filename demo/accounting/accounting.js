@@ -4,9 +4,9 @@
 // The same reading and checks are offered to the chat agent (js/chat.js) as window.SWX_ACC, so both agents answer from the same books.
 (function () {
   'use strict'
-  var LANG = document.documentElement.lang === 'lt' ? 'lt' : 'en'
+  var LANG = /^(lt|lv)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'en'
   var USD_EUR = 0.92, VAT_RATE = 21
-  var FIRM = LANG === 'lt' ? 'Kreda buhalterija' : 'Kreda Accounting'
+  var FIRM = LANG === 'lt' ? 'Kreda buhalterija' : LANG === 'lv' ? 'Kreda grāmatvedība' : 'Kreda Accounting'
   var rules = { period: { y: 2026, m: 3 }, limit: 500, conf: 80, needVat: true }
 
   var COPY = {
@@ -67,6 +67,65 @@
         { id: 'd4', fromName: 'Dev Studio MB', file: 'cloudhost_7781.pdf', time: '09:40', text: 'Invoice 7781\nCloudHost Inc., Austin, USA\nDate: 12 March 2026\nHosting, March\nTotal USD 120.00\nNo VAT charged (reverse charge applies)' },
         { id: 'd5', fromName: 'Marketing Plus MB', file: 'invoice_118.pdf', time: '10:15', text: 'Invoice 2026/118\nSupplier: Studio Vilnius MB\nVAT code: LT200045678914\nDate: 18 March 2026\nLogo design\nNet: 500.00 EUR\nVAT 21%: 105.00 EUR\nTotal: 650.00 EUR' },
         { id: 'd6', fromName: 'Office Landlord', file: 'rent_agreement.pdf', time: '10:40', text: 'Office rent agreement\nLandlord: Vilnius Properties UAB\nMonthly rent: 450.00 EUR (excl. VAT)\nValid from: 1 April 2026, 12 months' }
+      ]
+    },
+    lv: {
+      from: 'No', file: 'Fails', run: 'Palaist aģentu', rerun: 'Palaist vēlreiz', runAll: 'Apstrādāt visus dokumentus', own: 'Jūsu dokuments', ownSubj: 'Ielīmējiet dokumenta tekstu',
+      idle: 'Gaida', busy: 'Strādā', done: 'Pabeigts', periods: [{ y: 2026, m: 3, label: '2026. gada marts' }, { y: 2026, m: 4, label: '2026. gada aprīlis' }],
+      sys: { inbox: 'E-pasts', read: 'Lasītājs', checks: 'Pārbaudes', ledger: 'Journal.xlsx', client: 'Pieprasījums klientam' },
+      type: { invoice: 'rēķins', receipt: 'čeks', contract: 'līgums', other: 'cits dokuments' },
+      cat: { office: 'Biroja preces', fuel: 'Degviela', software: 'Programmatūra un hostings', design: 'Dizains un mārketings', rent: 'Noma', other: 'Jāklasificē' },
+      sInbox: 'Saņemts fails {file} (klients: {client})', sRead: 'Izlasīju dokumentu: {type}, {supplier}, nr. {no}', sReadBad: 'Neizdevās nolasīt visu: {parts}',
+      sAmounts: 'Summas: bez PVN {net}, PVN {vat}, kopā {total}', sFx: 'Pārrēķināts no {from} uz {to} pēc kursa {rate}', sConf: 'Nolasīšanas ticamība: {n}%',
+      sChecksOk: 'Pārbaudes izietas: PVN numurs, summas, dublikāti, periods', sChecksBad: 'Pārbaude nav izieta: {what}',
+      sPost: 'Iegrāmatots žurnālā: {cat}', sHold: 'Aizturēts: gaidām klientu', sDup: 'Nav iegrāmatots: dublikāts', sReview: 'Nav iegrāmatots: vajag jūsu lēmumu',
+      sClient: 'Pievienots pieprasījumam klientam',
+      fields: { type: 'Veids', supplier: 'Piegādātājs', vatCode: 'PVN numurs', no: 'Dok. nr.', date: 'Datums', net: 'Bez PVN', vat: 'PVN', total: 'Kopā', cat: 'Kategorija', conf: 'Ticamība' },
+      calc: '(aprēķināts)', none: 'nav', eur: 'EUR',
+      summary: {
+        ready: 'Gatavs iegrāmatošanai. Aģents aizpildīja žurnālu.', readyNote: 'Iegrāmatots, zemāk ir piezīme jums.',
+        waiting: 'Aizturēts: klientam kaut kas jāizlabo. Pieprasījumam klientam pievienota rinda.',
+        duplicate: 'Tas ir agrāka dokumenta dublikāts, tāpēc netiek iegrāmatots.',
+        review: 'Nav iegrāmatots: šim dokumentam vajag jūsu lēmumu.',
+        contract: 'Tas ir līgums, nevis grāmatvedības dokuments. Aģents to negrāmato, bet atzīmē jums.'
+      },
+      checksTitle: 'Pārbaudes',
+      okVat: 'Piegādātāja PVN numurs ir', badVatNo: 'Nav piegādātāja PVN numura: bez tā PVN atskaitīt nevar', badVatFmt: 'PVN numurs {code} neizskatās pareizs', infoVatOff: 'Nav piegādātāja PVN numura, bet jūsu noteikumi to neprasa',
+      okSum: 'Summa bez PVN + PVN atbilst kopsummai', badSum: 'Bez PVN + PVN ir {exp}, bet kopsumma norādīta {got}',
+      okDup: 'Nav dublikāts', badDup: 'Tas pats piegādātājs, numurs un summa kā agrākā dokumentā',
+      okPeriod: 'Datums ietilpst periodā: {period}', badPeriod: 'Datums {date} neietilpst periodā: {period}',
+      badMissing: 'Trūkst: {parts}', mTotal: 'summa', mDate: 'datums', mSupplier: 'piegādātājs',
+      badLimit: 'Summa {total} pārsniedz jūsu limitu ({limit}) automātiskai grāmatošanai: vajag jūsu apstiprinājumu',
+      badConf: 'Ticamība {n}% ir zemāka par jūsu slieksni ({t}%): jāpārbauda cilvēkam',
+      infoFx: 'Ārvalstu valūta: pārrēķināts pēc kursa {rate} (parauga kurss, īstais aģents izmanto rēķina datuma bankas kursu)',
+      infoReverse: 'PVN nav aprēķināts: iespējama apgrieztā nodokļa maksāšana. Apstipriniet jūs.',
+      infoRent: 'Mēneša noma {rent}: izveidot regulāru ierakstu? Vajag jūsu apstiprinājumu.',
+      ask: {
+        noVat: 'Lūdzu, atsūtiet pilnu rēķinu ar piegādātāja PVN numuru (čekā ir tikai kopsumma).',
+        badVat: 'PVN numurs {code} neizskatās pareizs. Lūdzu, precizējiet to pie piegādātāja.',
+        sum: 'Summas nesakrīt (bez PVN + PVN = {exp}, norādīts {got}). Lūdzu, palūdziet piegādātājam labotu rēķinu.',
+        period: 'Datums {date} ir ārpus perioda ({period}). Lūdzu, apstipriniet, kuram periodam tas pieder.',
+        missing: 'Daļu datu neizdevās nolasīt ({parts}). Lūdzu, atsūtiet skaidrāku kopiju.'
+      },
+      st: { ready: 'Iegrāmatots', waiting: 'Gaidām klientu', review: 'Vajag jūs', duplicate: 'Dublikāts' },
+      post: { title: 'Grāmatojuma priekšskatījums', debit: 'Debets', credit: 'Kredīts', exp: 'Izmaksas: {cat}', vatIn: 'Priekšnodoklis (PVN)', pay: 'Parāds piegādātājam: {supplier}' },
+      monthTitle: 'Perioda slēgšanas stāvoklis', pending: 'vēl nav apstrādāts', legendReady: 'iegrāmatots', legendWaiting: 'gaidām klientu', legendReview: 'vajag jūs', legendDup: 'dublikāti',
+      monthLine: 'Apstrādāti {n} no {t} dokumentiem',
+      vat: { net: 'Iegrāmatotie pirkumi bez PVN', input: 'Iegrāmatotais priekšnodoklis', held: 'PVN, kas gaida dokumentus', rc: 'Apgrieztās maksāšanas gadījumi jāapstiprina' },
+      clientTitle: 'Pieprasījums klientam', clientEmpty: 'Pagaidām nav ko jautāt. Palaidiet aģentu ar dokumentiem.', approve: 'Apstiprināt un nosūtīt', toast: 'Īstā sistēmā šī ziņa tagad tiktu nosūtīta.',
+      remind: 'Atgādināt klientam ceturtdien 10:00, ja neatbild', remindOn: 'Atgādinājums ieplānots: ceturtdien 10:00', remindOff: 'Atgādinājums nav ieplānots',
+      reqBody: 'Labdien!\n\nLai noslēgtu periodu ({period}), mums vēl vajag:\n\n{list}\n\nLūdzu, atsūtiet līdz piektdienai.\n\nAr cieņu\n{firm}',
+      to: 'Kam', subject: 'Tēma', reqSubject: 'Dokumenti, kas vēl vajadzīgi: {period}',
+      head: ['#', 'Datums', 'Piegādātājs', 'Dok. nr.', 'Kategorija', 'Bez PVN', 'PVN', 'Kopā (EUR)', 'Statuss'], csvHead: ['Datums', 'Piegādātājs', 'Dok. nr.', 'Kategorija', 'Bez PVN', 'PVN', 'Kopā (EUR)', 'Statuss', 'Ticamība (%)'],
+      emptyRow: 'Žurnāls ir tukšs. Palaidiet aģentu ar dokumentu.', csv: 'Lejupielādēt CSV', csvName: 'Zurnals-{period}.csv',
+      pasteNeed: 'Vispirms ielīmējiet rēķina vai čeka tekstu.',
+      docs: [
+        { id: 'd1', fromName: 'SIA Baltijas tirdzniecība', file: 'rekins_0412.pdf', time: '08:10', text: 'PVN RĒĶINS Nr. BT-2026-0412\nPiegādātājs: SIA Biroja Pasaule\nPVN numurs: LV40003123456\nDatums: 03.03.2026\nPapīrs, toneris, mapes\nSumma bez PVN: 200,00 EUR\nPVN 21%: 42,00 EUR\nKopā apmaksai: 242,00 EUR' },
+        { id: 'd2', fromName: 'SIA Autoserviss Jelgavā', file: 'ceks_degviela.jpg', time: '08:25', text: 'Degvielas stacija Nafta, Jelgava\nČeks Nr. 88213\nDatums: 05.03.2026\nDīzeļdegviela 52,4 l\nKopā: 82,10 EUR (ar PVN)' },
+        { id: 'd3', fromName: 'SIA Baltijas tirdzniecība', file: 'skenejums_0041.pdf', time: '09:02', text: 'Rēķins Nr. BT-2026-0412\nPiegādātājs: SIA Biroja Pasaule\nPVN numurs: LV40003123456\nDatums: 03.03.2026\nPapīrs, toneris, mapes\nSumma bez PVN: 200,00 EUR\nPVN 21%: 42,00 EUR\nKopā apmaksai: 242,00 EUR' },
+        { id: 'd4', fromName: 'SIA Kodu darbnīca', file: 'cloudhost_7781.pdf', time: '09:40', text: 'Invoice 7781\nCloudHost Inc., Austin, USA\nDate: 12 March 2026\nHosting, March\nTotal USD 120.00\nNo VAT charged (reverse charge applies)' },
+        { id: 'd5', fromName: 'SIA Reklāmas birojs', file: 'rekins_118.pdf', time: '10:15', text: 'Rēķins Nr. 2026/118\nPiegādātājs: SIA Studija Rīga\nPVN numurs: LV40203456789\nDatums: 18.03.2026\nLogotipa dizains\nSumma bez PVN: 500,00 EUR\nPVN 21%: 105,00 EUR\nKopā apmaksai: 650,00 EUR' },
+        { id: 'd6', fromName: 'Biroja iznomātājs', file: 'nomas_ligums.pdf', time: '10:40', text: 'Telpu nomas līgums\nIznomātājs: SIA Rīgas īpašumi\nMēneša noma: 450,00 EUR (bez PVN)\nSpēkā no: 01.04.2026, 12 mēneši' }
       ]
     },
     lt: {
@@ -130,11 +189,11 @@
     }
   }
   var T = COPY[LANG]
-  var nf = new Intl.NumberFormat(LANG === 'lt' ? 'lt-LT' : 'en-IE', { style: 'currency', currency: 'EUR' })
+  var nf = new Intl.NumberFormat(LANG === 'lt' ? 'lt-LT' : LANG === 'lv' ? 'lv-LV' : 'en-IE', { style: 'currency', currency: 'EUR' })
   function fmt(n) { return n == null ? '-' : nf.format(n) }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m }) }
   function r2(n) { return Math.round(n * 100) / 100 }
-  function rateStr() { return LANG === 'lt' ? String(USD_EUR).replace('.', ',') : String(USD_EUR) }
+  function rateStr() { return LANG !== 'en' ? String(USD_EUR).replace('.', ',') : String(USD_EUR) }
   function periodLabel() { var p = T.periods.filter(function (x) { return x.y === rules.period.y && x.m === rules.period.m })[0]; return p ? p.label : '' }
 
   // ---- reading a document ----
@@ -146,6 +205,7 @@
     if ((m = t.match(/\b(20\d\d)-(\d\d)-(\d\d)\b/))) { y = +m[1]; mo = +m[2]; d = +m[3] }
     else if ((m = t.match(new RegExp('\\b(\\d{1,2})\\s+(' + MONTHS_EN.join('|') + ')\\s+(20\\d\\d)', 'i')))) { d = +m[1]; mo = MONTHS_EN.indexOf(m[2].toLowerCase()) + 1; y = +m[3] }
     else if ((m = t.match(new RegExp('(20\\d\\d)\\s*m\\.\\s*(' + MONTHS_LT.join('|') + ')\\s*(\\d{1,2})\\s*d', 'i')))) { y = +m[1]; mo = MONTHS_LT.indexOf(m[2].toLowerCase()) + 1; d = +m[3] }
+    else if ((m = t.match(/\b(\d{1,2})\.(\d{2})\.(20\d\d)\b/))) { d = +m[1]; mo = +m[2]; y = +m[3] }
     else return null
     return { y: y, m: mo, d: d, iso: y + '-' + pad(mo) + '-' + pad(d) }
   }
@@ -158,37 +218,37 @@
   }
   function grab(t, re) { var m = t.match(re); return m ? num(m[1]) : null }
   var CATS = [
-    ['office', /toner|paper|folder|office|biuro|popier|kanceliar|segtuv/i], ['fuel', /diesel|petrol|fuel|degal|dyzel|benzin/i],
-    ['software', /cloud|hosting|software|subscription|licen|serveri|talpinim/i], ['design', /design|studio|logo|dizain|studija|marketing|rinkodar/i], ['rent', /\brent|nuom/i]
+    ['office', /toner|paper|folder|office|biuro|popier|kanceliar|segtuv|papīr|kancelej|biroja prec|mapes/i], ['fuel', /diesel|petrol|fuel|degal|dyzel|benzin|degviel|dīzeļ|benzīn/i],
+    ['software', /cloud|hosting|software|subscription|licen|serveri|talpinim|mākoņ|programmat|abonement|hostings/i], ['design', /design|studio|logo|dizain|studija|marketing|rinkodar/i], ['rent', /\brent|nuom|noma/i]
   ]
 
   function readDoc(text) {
     var t = text.replace(/\r/g, ''), lines = t.split('\n').map(function (l) { return l.trim() }).filter(Boolean)
     var d = { type: 'other' }
-    if (/agreement|contract|sutart/i.test(t)) d.type = 'contract'
-    else if (/receipt|kvitas|čekis/i.test(t)) d.type = 'receipt'
-    else if (/invoice|sąskait/i.test(t)) d.type = 'invoice'
-    var sm = t.match(/^(?:supplier|tiekėjas|pardavėjas|seller|landlord|nuomotojas)\s*:\s*(.+)$/im)
+    if (/agreement|contract|sutart|līgum/i.test(t)) d.type = 'contract'
+    else if (/receipt|kvitas|čekis|čeks|kvīts/i.test(t)) d.type = 'receipt'
+    else if (/invoice|sąskait|rēķin/i.test(t)) d.type = 'invoice'
+    var sm = t.match(/^(?:supplier|tiekėjas|pardavėjas|seller|landlord|nuomotojas|piegādātājs|pārdevējs|iznomātājs)\s*:\s*(.+)$/im)
     if (sm) d.supplier = sm[1].trim()
     else {
-      var first = lines.filter(function (l) { return !/^(invoice|receipt|sąskaita|kvitas|čekis|.*(agreement|sutartis))/i.test(l) })[0]
+      var first = lines.filter(function (l) { return !/^(invoice|receipt|sąskaita|kvitas|čekis|čeks|kvīts|(pvn )?rēķins|.*(agreement|sutartis|līgums))/i.test(l) })[0]
       if (first) d.supplier = first.split(',')[0].trim()
     }
-    var vm = t.match(/(?:vat\s*(?:code|no\.?|number)|pvm\s*(?:mokėtojo\s*)?kodas)\s*:?\s*([A-Z]{2}\s?[A-Z0-9]{6,14})/i)
+    var vm = t.match(/(?:vat\s*(?:code|no\.?|number)|pvm\s*(?:mokėtojo\s*)?kodas|pvn\s*(?:reģ(?:istrācijas|\.)\s*)?(?:numurs|nr\.?))\s*:?\s*([A-Z]{2}\s?[A-Z0-9]{6,14})/i)
     d.vatCode = vm ? vm[1].replace(/\s/g, '').toUpperCase() : null
-    var nm = t.match(/(?:sąskaita faktūra|sąskaita|invoice|receipt|kvitas|čekis)\s*(?:no\.?|nr\.?|numeris)?\s*[:#]?\s*([A-Z0-9][A-Z0-9\/\-]{2,})/i)
+    var nm = t.match(/(?:sąskaita faktūra|sąskaita|invoice|receipt|kvitas|čekis|rēķins|čeks|kvīts)\s*(?:no\.?|nr\.?|numeris)?\s*[:#]?\s*([A-Z0-9][A-Z0-9\/\-]{2,})/i)
     d.no = nm && /\d/.test(nm[1]) ? nm[1].toUpperCase() : null
     d.date = parseDate(t)
     d.currency = /\busd\b|\$/i.test(t) ? 'USD' : 'EUR'
-    d.net = grab(t, /(?:\bnet(?:\s+amount)?|subtotal|suma be pvm|be pvm)\s*:?\s*(?:eur|usd|€|\$)?\s*(\d[\d\s.,]*)/i)
-    d.vat = grab(t, /(?:^|\n)\s*(?:vat|pvm)\s*(?:\d{1,2}\s*%)?\s*:?\s*(?:eur|usd|€|\$)?\s*(\d[\d\s.,]*)/i)
-    d.total = grab(t, /(?:\btotal(?:\s+amount)?|iš viso|\bviso|suma mokėti|amount due)\s*:?\s*(?:eur|usd|€|\$)?\s*(\d[\d\s.,]*)/i)
-    d.reverse = /reverse charge|no vat charged|atvirkštin/i.test(t)
+    d.net = grab(t, /(?:\bnet(?:\s+amount)?|subtotal|suma be pvm|be pvm|summa bez pvn|bez pvn)\s*:?\s*(?:eur|usd|€|\$)?\s*(\d[\d\s.,]*)/i)
+    d.vat = grab(t, /(?:^|\n)\s*(?:vat|pvm|pvn)\s*(?:\d{1,2}\s*%)?\s*:?\s*(?:eur|usd|€|\$)?\s*(\d[\d\s.,]*)/i)
+    d.total = grab(t, /(?:\btotal(?:\s+amount)?|iš viso|\bviso|suma mokėti|amount due|kopā apmaksai|kopā|summa apmaksai)\s*:?\s*(?:eur|usd|€|\$)?\s*(\d[\d\s.,]*)/i)
+    d.reverse = /reverse charge|no vat charged|atvirkštin|apgriezt/i.test(t)
     d.derived = false
-    if (d.total != null && d.net == null && d.vat == null && /incl\.?\s*vat|su pvm|including vat/i.test(t)) {
+    if (d.total != null && d.net == null && d.vat == null && /incl\.?\s*vat|su pvm|including vat|ar pvn/i.test(t)) {
       d.vat = r2(d.total * VAT_RATE / (100 + VAT_RATE)); d.net = r2(d.total - d.vat); d.derived = true
     }
-    var rent = grab(t, /(?:monthly rent|mėnesinė nuoma)\s*:?\s*(\d[\d\s.,]*)/i)
+    var rent = grab(t, /(?:monthly rent|mėnesinė nuoma|mēneša noma)\s*:?\s*(\d[\d\s.,]*)/i)
     if (rent != null) d.rent = rent
     var cat = 'other'
     CATS.some(function (c) { if (c[1].test(t)) { cat = c[0]; return true } return false })
@@ -286,7 +346,7 @@
   function finishStep(li, state) { li.className = 'step ' + (state || 'ok') }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
   function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(showToast.t); showToast.t = setTimeout(function () { toast.classList.remove('show') }, 2600) }
-  function fmtC(n, cur) { return cur === 'EUR' ? fmt(n) : (LANG === 'lt' ? n.toFixed(2).replace('.', ',') + ' ' + cur : cur + ' ' + n.toFixed(2)) }
+  function fmtC(n, cur) { return cur === 'EUR' ? fmt(n) : (LANG !== 'en' ? n.toFixed(2).replace('.', ',') + ' ' + cur : cur + ' ' + n.toFixed(2)) }
 
   function stepsFor(r) {
     var d = r.d, c = r.c, s = [['inbox', fill(T.sInbox, { file: r.doc.file || '-', client: r.doc.fromName }), 'ok']]
