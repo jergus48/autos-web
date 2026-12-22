@@ -4,7 +4,8 @@
 (function () {
   'use strict'
   var host = document.getElementById('d-list'); if (!host) return
-  var COMPANY = 'Northway Haulage'
+  var LV = document.documentElement.lang === 'lv'
+  var COMPANY = LV ? 'Nova Kravas' : 'Northway Haulage'
 
   var JOBS = [
     { id: 'J-4401', cust: 'Kirkstall Tiles', email: 'gemma@kirkstalltiles.example', to: 'Leeds LS11 5QB', pallets: 3, eta: '11:00', driver: 'Mike' },
@@ -42,7 +43,44 @@
       { id: 'd5', fromName: 'Unknown', via: 'SMS', time: '14:20', body: 'problem with the drop' }
     ]
   }
-  var gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 })
+  if (LV) {
+    JOBS = [
+      { id: 'J-4401', cust: 'Flīžu nams', email: 'gita@flizunams.example', to: 'Daugavpils, Rīgas iela 12', pallets: 3, eta: '11:00', driver: 'Miķelis', kw: /flīžu|daugavpil/i },
+      { id: 'J-4402', cust: 'Jūras serviss', email: 'marcis@jurasserviss.example', to: 'Liepāja, Brīvības iela 5', pallets: 1, eta: '09:30', driver: 'Dāvis', kw: /jūras serviss|liepāj/i },
+      { id: 'J-4403', cust: 'Stiprinājumi', email: 'pasutijumi@stiprinajumi.example', to: 'Jelgava, Lietuvas šoseja 8', pallets: 2, eta: '13:30', driver: 'Miķelis', kw: /stiprināj|jelgav/i },
+      { id: 'J-4404', cust: 'Kurzemes druka', email: 'noliktava@kurzemesdruka.example', to: 'Valmiera, Cēsu iela 3', pallets: 4, eta: '14:00', driver: 'Sandis', kw: /druk|valmier/i }
+    ]
+    T = {
+      from: 'No', subject: 'Kanāls', run: 'Palaist aģentu', rerun: 'Palaist vēlreiz', own: 'Jūsu ziņa', ownSubj: 'Ielīmējiet šofera ziņu', idle: 'Gaida', busy: 'Strādā', done: 'Pabeigts',
+      sys: { chat: 'Šofera lietotne', jobs: 'Šodienas reisi', rules: 'Jūsu noteikumi', mail: 'E-pasts klientam', planner: 'Plānotājs', invoice: 'Rēķini' },
+      sRead: 'Izlasīju ziņu (no: {name})', sJob: 'Atradu reisu: {id}, {cust}, {to}', sNoJob: 'Neizdevās noteikt reisu: pajautāju šoferim', sKind: 'Atpazīts: {kind}',
+      sPod: 'Fiksēju piegādes apstiprinājumu: parakstīja {who}, {time}', sInv: 'Atzīmēju reisu kā gatavu rēķinam', sLate: 'Jaunais ierašanās laiks {eta} ({mins} min vēlāk, {why})', sLateRule: 'Pārsniedz jūsu {rule} min noteikumu: brīdināju plānotāju', sLateOk: 'Mazāk par jūsu {rule} min noteikumu: brīdinājums nav vajadzīgs',
+      sFail: 'Neizdevusies piegāde: {why}', sRebook: 'Piedāvāju atkārtotu piegādi rīt, maksa {fee} pēc jūsu noteikumiem', sDamage: 'Fiksēju bojājumu: {what}, parakstīts kā bojāts', sClaim: 'Atvēru bojājuma aktu un palūdzu šoferim foto', sKeep: 'Brīdināju plānotāju rīt atstāt vietu',
+      sCust: 'Uzrakstīju ziņu klientam', sAsk: 'Pajautāju šoferim reisa numuru un kas notika', sBoard: 'Atjaunoju šodienas reisus',
+      kind: { delivered: 'piegādāts', late: 'kavējas', failed: 'piegāde neizdevās', damaged: 'bojāta krava', unclear: 'nav skaidrs' },
+      stage: { planned: 'Plānots', out: 'Ceļā', late: 'Kavējas', delivered: 'Piegādāts', failed: 'Neizdevās, jāved vēlreiz', damaged: 'Piegādāts ar bojājumu' },
+      outCust: 'Ziņa klientam', outPlanner: 'Brīdinājums plānotājam', outDriver: 'Atbilde šoferim', to: 'Kam', approve: 'Apstiprināt un nosūtīt', toast: 'Īstā sistēmā tas tagad tiktu nosūtīts.', invTag: ' · rēķinam',
+      custPod: 'Labdien!\n\nJūsu sūtījums {id} (paletes: {pallets}) piegādāts adresē {to} plkst. {time}, parakstīja {who}. Piegādes apstiprinājums pielikumā.\n\nPaldies, ka izvēlējāties mūs!\n\n{co}',
+      custLate: 'Labdien!\n\nĪsa informācija par jūsu sūtījumu {id} uz adresi {to}: šoferis kavējas ({why}). Jaunais paredzamais ierašanās laiks ir {eta}, apmēram {mins} minūtes vēlāk nekā plānots. Atvainojamies par gaidīšanu un ziņosim, ja kas mainīsies.\n\n{co}',
+      custFail: 'Labdien!\n\nMūsu šoferis šodien plkst. {time} mēģināja piegādāt sūtījumu {id} (paletes: {pallets}) adresē {to}, bet neizdevās: {why}. Krava ir drošībā un nogādāta atpakaļ mūsu noliktavā.\n\nVaram piegādāt rīt no 08:00 līdz 12:00. Lūdzu, apstipriniet vai nosauciet citu dienu. Par atkārtotu piegādi saskaņā ar noteikumiem ir maksa {fee}.\n\n{co}',
+      custDamage: 'Labdien!\n\nŠodien piegādājām sūtījumu {id} adresē {to}, un tas parakstīts kā bojāts: {what}. Atvainojamies. Esam atvēruši bojājuma aktu, un šoferis sūta foto.\n\nLūdzu, saglabājiet preci un iepakojumu un 3 dienu laikā atsūtiet īsu bojātā sarakstu, lai pretenziju varam izskatīt ātri.\n\n{co}',
+      plannerLate: '{id} ({cust}) kavējas apmēram {mins} minūtes ({why}), jaunais laiks {eta}. Var nobīdīties arī nākamās piegādes šofera maršrutā ({driver}). Klients ir informēts.',
+      plannerFail: '{id} ({cust}) neizdevās ({why}) un tiek vests atpakaļ uz noliktavu. Klientam piedāvāts rīt no rīta: lūdzu, atstājiet plānā vietu ({pallets} paletes).',
+      plannerDamage: '{id} ({cust}) parakstīts kā bojāts ({what}). Atvērts bojājuma akts, foto pieprasīti šoferim ({driver}). Pārbaudiet iekraušanu noliktavā.',
+      driverPhotos: 'Paldies, {driver}! Lūdzu, atsūti 3 bojātās paletes foto (visa palete, bojājums tuvplānā, etiķete) un parakstītās pavadzīmes foto.',
+      driverAsk: 'Paldies! Par kuru reisu ir runa (reisa numurs vai klients) un kas notika: piegādāts, kavēšanās vai problēma?',
+      head: ['Reiss', 'Klients', 'Piegādes adrese', 'Paletes', 'Laiks', 'Statuss'], kpi: ['Piegādāti', 'Kavējas', 'Jārīkojas', 'Gatavi rēķinam'],
+      rLate: 'Brīdināt plānotāju no', rLateB: 'min kavējuma', rFee: 'Atkārtotas piegādes maksa (€)', pasteNeed: 'Vispirms ielīmējiet ziņas tekstu.',
+      msgs: [
+        { id: 'd1', fromName: 'Miķelis (šoferis)', via: 'Šofera lietotne', time: '10:52', body: '4401 piegādāts 10:42, parakstīja J. Priede, viss kārtībā' },
+        { id: 'd2', fromName: 'Sandis (šoferis)', via: 'WhatsApp', time: '12:15', body: 'Stāvu uz A3 pirms Valmieras, avārija. Valmieras piegāde 4404 kavēsies apmēram 90 min' },
+        { id: 'd3', fromName: 'Miķelis (šoferis)', via: 'Šofera lietotne', time: '13:41', body: 'Stiprinājumi ciet, uz vietas neviena un telefonu neceļ. Gaidīju 20 min. Vedu atpakaļ.' },
+        { id: 'd4', fromName: 'Dāvis (šoferis)', via: 'Šofera lietotne', time: '09:48', body: '4402 piegādāts, bet viens paletes stūris ir iespiests un plēve saplēsta, klients parakstīja kā bojātu' },
+        { id: 'd5', fromName: 'Nezināms', via: 'SMS', time: '14:20', body: 'problēma ar piegādi' }
+      ]
+    }
+  }
+  var gbp = new Intl.NumberFormat(LV ? 'lv-LV' : 'en-GB', { style: 'currency', currency: LV ? 'EUR' : 'GBP', maximumFractionDigits: 0 })
   function fmt(n) { return gbp.format(Math.round(n)) }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m }) }
   function $(s) { return document.querySelector(s) }
@@ -53,8 +91,27 @@
   var rules = { late: 60, fee: 35 }, state = {}, inv = {}, results = {}, current = 0, busy = false, ownText = ''
   JOBS.forEach(function (j) { state[j.id] = { stage: j.id === 'J-4401' || j.id === 'J-4402' ? 'out' : 'planned', eta: j.eta } })
 
+  function analyseLv(msg, t, r) {
+    var num = t.match(/(?:^|\s|J-)(44\d\d)(?!\d)/)
+    r.job = (num && JOBS.filter(function (j) { return j.id === 'J-' + num[1] })[0]) || JOBS.filter(function (j) { return j.kw.test(t) })[0] || null
+    if (/bojāt|iespiest|salauzt|saplēst|saplīs/i.test(t)) r.kind = 'damaged'
+    else if (/(^|\s)ciet([\s,.!]|$)|slēgts|neviena|neceļ|atteicās|neizdevās|vedu atpakaļ|nevar(ēju)? piegādāt/i.test(t)) r.kind = 'failed'
+    else if (/kavē|sastrēgum|avārij|stāvu|rinda/i.test(t)) r.kind = 'late'
+    else if (/piegādā[ts]|nodots|nodevu|paraksti/i.test(t)) r.kind = 'delivered'
+    else r.kind = 'unclear'
+    if (!r.job) r.kind = 'unclear'
+    var who = t.match(/parakstīja ([A-ZĀČĒĢĪĶĻŅŠŪŽ]\.\s?[A-ZĀČĒĢĪĶĻŅŠŪŽ][a-zāčēģīķļņšūž]+)/); r.who = who ? who[1] : 'saņēmējs'
+    var tm = t.match(/\b(\d{1,2}[:.]\d{2})\b/); r.time = tm ? tm[1].replace('.', ':') : msg.time
+    var mins = t.match(/(\d+)\s*min/i), hrs = t.match(/(\d+(?:[.,]\d)?)\s*(?:stund|h(?![a-zāī]))/i)
+    r.mins = mins ? parseInt(mins[1], 10) : hrs ? Math.round(parseFloat(hrs[1].replace(',', '.')) * 60) : 45
+    r.why = /avārij/i.test(t) ? 'avārija uz ceļa' : /slēgt/i.test(t) && r.kind === 'late' ? 'slēgts ceļš' : /sastrēgum|rinda/i.test(t) ? 'sastrēgumi' : 'aizkavēšanās ceļā'
+    if (r.kind === 'failed') r.why = /ciet|slēgts|neviena/i.test(t) ? 'uzņēmums bija slēgts un neviens neatbildēja' : /atteicās/i.test(t) ? 'saņēmējs atteicās pieņemt' : 'neviens nevarēja pieņemt kravu'
+    if (r.kind === 'damaged') r.what = (t.match(/[^,.]*(iespiest|saplēst|salauzt|saplīs)[^,.]*(un [^,.]*)?/i) || [''])[0].trim().replace(/^((4\d{3} )?piegādāts,? )?bet /i, '') || 'bojāta palete'
+    return r
+  }
   function analyse(msg) {
     var t = msg.body.replace(/\s+/g, ' '), r = { msg: msg }
+    if (LV) return analyseLv(msg, t, r)
     var num = t.match(/\b(?:J-?)?(44\d\d)\b/)
     r.job = (num && JOBS.filter(function (j) { return j.id === 'J-' + num[1] })[0]) || JOBS.filter(function (j) { return new RegExp(j.cust.split(' ')[0], 'i').test(t) || new RegExp(j.to.split(' ')[0], 'i').test(t) })[0] || null
     if (/damag|crushed|broken|torn|smashed/i.test(t)) r.kind = 'damaged'
@@ -79,7 +136,7 @@
     s.push(['chat', fill(T.sKind, { kind: T.kind[r.kind] }), r.kind === 'delivered' ? 'ok' : 'err'])
     if (r.kind === 'delivered') { s.push(['jobs', fill(T.sPod, { who: r.who, time: r.time }), 'ok']); s.push(['invoice', T.sInv, 'ok']) }
     if (r.kind === 'late') { s.push(['jobs', fill(T.sLate, { eta: addMin(j.eta, r.mins), mins: r.mins, why: r.why }), 'err']); s.push(['rules', r.mins >= rules.late ? fill(T.sLateRule, { rule: rules.late }) : fill(T.sLateOk, { rule: rules.late }), r.mins >= rules.late ? 'err' : 'ok']) }
-    if (r.kind === 'failed') { s.push(['jobs', fill(T.sFail, { why: r.why }), 'err']); s.push(['rules', fill(T.sRebook, { fee: fmt(rules.fee) }), 'ok']); s.push(['planner', 'Alerted the planner to keep space tomorrow', 'err']) }
+    if (r.kind === 'failed') { s.push(['jobs', fill(T.sFail, { why: r.why }), 'err']); s.push(['rules', fill(T.sRebook, { fee: fmt(rules.fee) }), 'ok']); s.push(['planner', T.sKeep || 'Alerted the planner to keep space tomorrow', 'err']) }
     if (r.kind === 'damaged') { s.push(['jobs', fill(T.sDamage, { what: r.what }), 'err']); s.push(['planner', T.sClaim, 'err']) }
     s.push(['mail', T.sCust, 'ok']); s.push(['jobs', T.sBoard, 'ok'])
     return s
@@ -138,7 +195,7 @@
     var body = $('#d-sheet-body'); body.textContent = ''
     JOBS.forEach(function (j) {
       var st = state[j.id], tr = el('tr'); tr.appendChild(el('td', 'no', j.id)); tr.appendChild(el('td', null, j.cust)); tr.appendChild(el('td', null, j.to)); tr.appendChild(el('td', null, String(j.pallets))); tr.appendChild(el('td', null, st.eta))
-      var td = el('td'); td.appendChild(el('span', 'status ' + (st.stage === 'delivered' ? 'ready' : st.stage === 'planned' || st.stage === 'out' ? 'review' : 'waiting'), T.stage[st.stage] + (inv[j.id] ? ' · invoice' : ''))); tr.appendChild(td)
+      var td = el('td'); td.appendChild(el('span', 'status ' + (st.stage === 'delivered' ? 'ready' : st.stage === 'planned' || st.stage === 'out' ? 'review' : 'waiting'), T.stage[st.stage] + (inv[j.id] ? T.invTag || ' · invoice' : ''))); tr.appendChild(td)
       if (j.id === hl) tr.style.background = 'var(--accent-soft)'
       body.appendChild(tr)
     })
@@ -162,7 +219,7 @@
     if (busy) return
     var msg
     if (current < T.msgs.length) msg = T.msgs[current]
-    else { var txt = (ownText || '').trim(); if (txt.length < 6) { showToast(T.pasteNeed); return } msg = { id: 'own', fromName: 'Driver', via: 'Message', time: '12:00', body: txt } }
+    else { var txt = (ownText || '').trim(); if (txt.length < 6) { showToast(T.pasteNeed); return } msg = { id: 'own', fromName: LV ? 'Šoferis' : 'Driver', via: LV ? 'Ziņa' : 'Message', time: '12:00', body: txt } }
     busy = true; runBtn.disabled = true; stepsEl.textContent = ''; resultBody.textContent = ''; resetSys(); setPill(agentPill, 'busy'); setPill(resultPill, 'idle')
     var r = analyse(msg); results[msg.id] = r
     var chain = Promise.resolve()
