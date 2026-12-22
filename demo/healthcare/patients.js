@@ -5,7 +5,7 @@
 (function () {
   'use strict'
   var host = document.getElementById('p-list'); if (!host) return
-  var PR = 'Brightwater Dental'
+  var PR = window.SWX_WHO || 'Brightwater Dental'
   var BOOKINGS = [
     { ref: 'BW4702', name: 'Tom Hayes', phone: '07700 900456', t: 'Check-up', who: 'Dr Shaw', day: 'Thursday', time: '10:00' },
     { ref: 'BW4715', name: 'Sarah Lin', phone: '07700 900789', t: 'Hygienist clean', who: 'Kate (hygienist)', day: 'Tuesday', time: '14:30' },

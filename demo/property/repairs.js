@@ -5,7 +5,7 @@
 (function () {
   'use strict'
   var host = document.getElementById('r-list'); if (!host) return
-  var COMPANY = 'Harbour Lettings'
+  var COMPANY = window.SWX_WHO || 'Harbour Lettings'
   var TODAY = new Date()
 
   var PROPS = [

@@ -5,7 +5,7 @@
   'use strict'
   var host = document.getElementById('d-list'); if (!host) return
   var LV = document.documentElement.lang === 'lv'
-  var COMPANY = LV ? 'Nova Kravas' : 'Northway Haulage'
+  var COMPANY = window.SWX_WHO || (LV ? 'Nova Kravas' : 'Northway Haulage')
 
   var JOBS = [
     { id: 'J-4401', cust: 'Kirkstall Tiles', email: 'gemma@kirkstalltiles.example', to: 'Leeds LS11 5QB', pallets: 3, eta: '11:00', driver: 'Mike' },

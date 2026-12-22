@@ -5,7 +5,7 @@
 (function () {
   'use strict'
   var LANG = /^(lt|lv)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'en'
-  var COMPANY = document.documentElement.lang === 'lv' ? 'Nova Būve' : 'Nova Statyba'
+  var COMPANY = window.SWX_WHO || (document.documentElement.lang === 'lv' ? 'Nova Būve' : 'Nova Statyba')
   var LIMIT = 15000, WASTE = 0.04, LOW = 0.92, HIGH = 1.12, VAT = 0.21
   var DEFAULT_RATES = { bathroom: 700, kitchen: 380, painting: 18, flooring: 45, roof: 85 }
   var JOB_ORDER = ['bathroom', 'kitchen', 'painting', 'flooring', 'roof']

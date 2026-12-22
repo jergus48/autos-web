@@ -8,7 +8,7 @@
   var TODAY = new Date()
   var PRACTICES = {
     dental: {
-      name: 'Brightwater Dental', short: 'dentist', staff: [{ id: 'dr', name: 'Dr Amelia Shaw', role: 'Dentist' }, { id: 'hy', name: 'Kate Moss', role: 'Hygienist' }],
+      name: window.SWX_WHO || 'Brightwater Dental', short: 'dentist', staff: [{ id: 'dr', name: 'Dr Amelia Shaw', role: 'Dentist' }, { id: 'hy', name: 'Kate Moss', role: 'Hygienist' }],
       treat: [
         { id: 'check', name: 'Check-up', mins: 30, price: 55, who: 'dr', note: 'Examination and any X-rays needed' },
         { id: 'hyg', name: 'Hygienist clean', mins: 30, price: 65, who: 'hy', note: 'Scale and polish, advice on gums' },
