@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="lv" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grāmatvedības aģenta demo | Swiftrix</title>
+  <meta name="description" content="Izmēģiniet divus MI aģentus grāmatvedības birojam: viens lasa, pārbauda un grāmato klientu dokumentus, otrs atbild klientiem pēc uzskaites un nodod cilvēkam, kad nav skaidrs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grāmatvedības aģenta demo | Swiftrix">
+  <meta property="og:description" content="Mēneša dokumenti sakārtoti, pirms tos atverat, un klientu jautājumi atbildēti pēc uzskaites. Paskatieties, kā strādā divi aģenti.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" hreflang="en" href="https://www.swiftrix.eu/demo/accounting">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/demo/demo.css">
+  <link rel="stylesheet" href="/demo/vertical.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/night-theme.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/lv" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a data-site="#process" href="/lv#process">Kā tas darbojas</a>
+      <a data-site="#testimonial" href="/lv#testimonial">Piemēri</a>
+      <a data-page="/lv/demo" href="/lv/demo">Aģentu demo</a>
+      <a data-page="/lv/asistents" href="/lv/asistents">MI asistents</a>
+      <a data-site="#faq" href="/lv#faq">BUJ</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Izvēlne" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><span>GRĀMATVEDĪBAS AĢENTU DEMO · IZMĒĢINIET PAŠI</span></p>
+      <h1>Divi aģenti <span class="hl">grāmatvedības</span> birojam</h1>
+      <p>Viens tiek galā ar mēneša dokumentu kaudzi: izlasa klientu dokumentus, pārbauda PVN numurus, summas un dublikātus, aizpilda žurnālu un uzraksta klientam vienu pieprasījumu. Otrs atbild klientiem pēc uzskaites un nodod cilvēkam, kad nav pārliecināts.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" role="tab" type="button" data-agent-tab="intake" aria-selected="true"><b>Mēneša dokumenti</b><span>Lasa, pārbauda un grāmato klientu dokumentus</span></button>
+      <button class="tab" role="tab" type="button" data-agent-tab="chat" aria-selected="false"><b>Klientu jautājumi</b><span>Atbild klientiem pēc uzskaites, nodod cilvēkam, kad neskaidrs</span></button>
+    </div>
+
+    <div data-agent="intake">
+      <div class="app">
+        <section class="panel" aria-label="Klienta dokumenti">
+          <div class="panel-head"><span class="step-no">1</span>Klienta dokumenti</div>
+          <ul class="mail-list" id="mail-list" role="tablist"></ul>
+          <div class="panel-body">
+            <div id="reader" data-placeholder="Ielīmējiet rēķina vai čeka tekstu…" data-privacy="Darbojas jūsu pārlūkā. Nekas, ko ielīmējat, nekur netiek sūtīts."></div>
+            <div class="run-row"><button class="btn btn-primary" id="run" type="button">Palaist aģentu</button><button class="btn btn-ghost" id="run-all" type="button"></button></div>
+          </div>
+        </section>
+        <section class="panel" aria-label="Aģents">
+          <div class="panel-head"><span class="step-no">2</span>Aģents<span class="pill" id="agent-pill"><i></i><span></span></span></div>
+          <div class="panel-body">
+            <div class="systems"><span class="sys" data-sys="inbox"></span><span class="sys" data-sys="read"></span><span class="sys" data-sys="checks"></span><span class="sys" data-sys="ledger"></span><span class="sys" data-sys="client"></span></div>
+            <ul class="steps" id="steps" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="panel panel-result" aria-label="Rezultāts">
+          <div class="panel-head"><span class="step-no">3</span>Rezultāts<span class="pill" id="result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+    <div class="two">
+      <section class="panel" aria-label="Perioda slēgšanas stāvoklis">
+        <div class="panel-head"><span class="step-no">4</span><span id="month-title">Perioda slēgšanas stāvoklis</span></div>
+        <div class="panel-body"><div class="month-bar" id="month-bar"></div><div class="month-legend" id="month-legend"></div><p class="month-line" id="month-line"></p><dl class="kv vat" id="vat-body"></dl></div>
+      </section>
+      <section class="panel" aria-label="Pieprasījums klientam">
+        <div class="panel-head"><span class="step-no">5</span><span id="client-title">Pieprasījums klientam</span></div>
+        <div class="panel-body" id="client-body"></div>
+      </section>
+    </div>
+    <div class="two">
+      <section class="panel price" style="margin-top:0" aria-label="Jūsu noteikumi">
+        <div class="panel-head"><span class="step-no">&#10003;</span>Jūsu noteikumi</div>
+        <div class="panel-body"><div class="ctl" style="margin-top:0">
+          <label>Periods <select id="r-period"></select></label>
+          <label>Grāmatot automātiski līdz (EUR) <input type="number" id="r-limit" min="0" step="50"></label>
+          <label>Grāmatot automātiski no ticamības (%) <input type="number" id="r-conf" min="0" max="100" step="5"></label>
+          <label><input type="checkbox" id="r-vat" checked> Prasīt piegādātāja PVN numuru</label>
+        </div><p class="hint" style="font-size:13px;color:var(--faint);margin:12px 0 0">Mainiet un palaidiet aģentu vēlreiz.</p></div>
+      </section>
+      <section class="panel price" style="margin-top:0" aria-label="Ko aģents pārbauda">
+        <div class="panel-head"><span class="step-no">?</span>Ko aģents pārbauda</div>
+        <div class="panel-body"><ul class="rules"><li><span><b>PVN numurs:</b> ir un pareizā formātā. Ar čeku bez tā PVN atskaitīt nevar.</span></li><li><span><b>Summas:</b> summai bez PVN plus PVN jāsakrīt ar dokumenta kopsummu.</span></li><li><span><b>Dublikāti:</b> tas pats piegādātājs, numurs un summa kā agrākā dokumentā.</span></li><li><span><b>Periods:</b> datumam jāietilpst jūsu izvēlētajā periodā.</span></li><li><span><b>Ārvalstu valūta un apgrieztā maksāšana:</b> pārrēķina un atzīmē jūsu apstiprinājumam.</span></li><li><span><b>Līgumi:</b> aģents tos nekad negrāmato, vienmēr atzīmē jums.</span></li></ul></div>
+      </section>
+    </div>
+    <section class="panel sheet" aria-label="Journal.xlsx">
+      <div class="panel-head"><span class="xls">X</span>Journal.xlsx<button class="btn btn-ghost" id="csv" type="button"></button></div>
+      <div class="sheet-scroll"><table><thead><tr id="sheet-head"></tr></thead><tbody id="sheet-body"></tbody></table></div>
+    </section>
+    </div>
+    <div data-agent="chat" hidden>
+      <div class="two chat-grid">
+        <section class="panel" style="margin-top:0" aria-label="Saruna ar klientu">
+          <div class="panel-head"><span class="step-no">1</span>Saruna ar klientu</div>
+          <div class="panel-body">
+            <div class="chat" id="c-messages" aria-live="polite"></div>
+            <div class="chips" id="c-chips"></div>
+            <form class="chat-form" id="c-form" autocomplete="off"><input id="c-input" type="text" maxlength="200" placeholder="Uzdodiet jautājumu…" aria-label="Uzdodiet jautājumu…"><button class="btn btn-primary" id="c-send" type="submit">Sūtīt</button></form>
+          </div>
+        </section>
+        <section class="panel" style="margin-top:0" aria-label="Ko izdarīja aģents">
+          <div class="panel-head"><span class="step-no">2</span>Ko izdarīja aģents</div>
+          <div class="panel-body"><ul class="steps" id="c-log" aria-live="polite"></ul></div>
+        </section>
+      </div>
+      <section class="panel price" aria-label="Biroja noteikumi, ko aģents ievēro">
+        <div class="panel-head"><span class="step-no">&#10003;</span>Biroja noteikumi, ko aģents ievēro</div>
+        <div class="panel-body"><ul class="rules"><li><span>Atbild tikai pēc paša klienta dokumentiem un žurnāla.</span></li><li><span>Nekad nedod nodokļu vai juridiskus padomus: tādi jautājumi nonāk pie jūsu grāmatveža.</span></li><li><span>Periodu slēdz piektdien; vēlāk saņemtie dokumenti nonāk nākamajā mēnesī.</span></li><li><span>Kad nav pārliecināts, nodod sarunu cilvēkam ar kopsavilkumu.</span></li></ul></div>
+      </section>
+    </div>
+
+    <p class="note demo-note">Šie demo darbojas jūsu pārlūkā ar parauga dokumentiem un parauga žurnālu. Nekas, ko ierakstāt, nekur netiek sūtīts. Īstie aģenti lasa jūsu klientu failus un strādā jūsu grāmatvedības programmā.</p>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Kāpēc aģents</span>
+      <h2>Kas mainās grāmatvedības birojā</h2>
+      <p class="lead">Lielākā daļa mēneša slēgšanas darba ir tās pašas dažas pārbaudes dokumentu kaudzei, un uz lielāko daļu klientu jautājumu atbilde ir uzskaitē. Šo darbu izdara aģenti, bet jūs skatāties tikai izņēmumus.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></div><h3>Katrs dokuments tiek pārbaudīts</h3><p>PVN numuri, summas, dublikāti un periodi tiek pārbaudīti katrā dokumentā, tāpēc jūs skatāties tikai to, kas neiziet pārbaudi.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Klienti atbildi saņem uzreiz</h3><p>Jautājumi par statusu, trūkstošiem dokumentiem un PVN tiek atbildēti no uzskaites dažās sekundēs, un neskaidrais nonāk pie jums ar kopsavilkumu.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Lemjat jūs</h3><p>Nekas, kas neiziet pārbaudi, netiek grāmatots, nodokļu jautājumi nonāk pie jums, un neparasti dokumenti, piemēram, līgumi, tiek atzīmēti.</p></div></div>
+    </section>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Jūsu birojā</span>
+      <h2>Ar ko savienojas īstie aģenti</h2>
+      <p class="lead">Demo viss ir imitēts. Jūsu birojā aģenti strādā ar rīkiem, ko jau lietojat.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Klientu e-pasts vai mape</h3><p>Savāc dokumentus no kopīga e-pasta, mapes vai klienta augšupielādes lapas.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Jūsu grāmatvedības programma</h3><p>Sagatavo žurnālu formātā, ko jūsu programma importē, tāpēc nekas nav jāraksta divreiz.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Jūsu kontu plāns</h3><p>Sašķiro katru dokumentu jūsu kategorijās un mācās no jūsu labojumiem.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Jūsu saziņa ar klientiem</h3><p>Atbild mājaslapas čatā, e-pastā vai ziņapmaiņas lietotnē, ko klienti jau lieto.</p></div></div>
+    </section>
+
+    <section class="cta">
+      <span class="sec-badge"><i></i>Parunāsim</span>
+      <h2>Vēlaties šādus aģentus savam grāmatvedības birojam?</h2>
+      <p>15 minūšu sarunā parādīsim, kā aģenti strādātu ar jūsu klientu dokumentiem un grāmatvedības programmu.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+        <a class="btn btn-ghost" data-page="/lv/asistents" href="/lv/asistents">Aprakstīt savu problēmu</a>
+      </div>
+      <div class="more-demos" aria-label="Citi demo"><a class="btn btn-ghost" data-page="/lv/demo" href="/lv/demo">Pasūtījumu aģenta demo</a><a class="btn btn-ghost" data-page="/lv/demo/buvnieciba" href="/lv/demo/buvnieciba">Būvniecības demo</a><a class="btn btn-ghost" data-page="/lv/demo/parvadajumi" href="/lv/demo/parvadajumi">Pārvadājumu demo</a><a class="btn btn-ghost" data-page="/lv/demo/nekustamais-ipasums" href="/lv/demo/nekustamais-ipasums">Īres demo</a><a class="btn btn-ghost" data-page="/lv/demo/zobarstnieciba" href="/lv/demo/zobarstnieciba">Zobārstu un optiku demo</a></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Swiftrix · <a data-site="" href="/lv">swiftrix.eu</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/js/pages.js" defer></script>
+  <script src="/demo/tabs.js" defer></script>
+  <script src="/demo/accounting/accounting.js" defer></script>
+  <script src="/demo/accounting/chat.js" defer></script>
+  <script src="/js/night-theme.js" defer></script>
+</body>
+</html>

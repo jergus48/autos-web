@@ -5,7 +5,8 @@
 (function () {
   'use strict'
   var host = document.getElementById('mail-list'); if (!host || !document.getElementById('rate-body')) return
-  var COMPANY = 'Northway Haulage'
+  var LV = document.documentElement.lang === 'lv'
+  var COMPANY = LV ? 'Nova Kravas' : 'Northway Haulage'
   var TODAY = new Date()
 
   // postcode area (letters) -> zone, from a depot in the North West
@@ -56,7 +57,65 @@
         body: 'Hello, how much would it cost to send some stock to Dublin?' }
     ]
   }
-  var gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  var rules = { fuel: 8, disc: 10, discFrom: 4, maxKg: 1000, fullLoad: 12, tail: 15, timed: 20, resi: 12 }
+  // words built in code rather than in T
+  var W = {
+    pallets: function (n, size) { return n + ' ' + (size !== 'full' ? size + ' ' : '') + 'pallet' + (n === 1 ? '' : 's') },
+    each: ' kg each', tail: 'tail-lift', timed: 'timed', abroad: 'Ireland', free: ' free', cap: function (b, c) { return b + ' of ' + c + ' pallet spaces booked' },
+    booked: 'Booked ', customer: 'Customer', yourReq: 'Your request', cust: 'customer', vat: 0.2, loc: 'en-GB', timedTail: ', before 10:00',
+    why: { adr: function (x) { return 'dangerous goods (' + x + ')' }, heavy: function (kg) { return 'over ' + kg + ' kg per pallet' }, full: 'a full load', ie: 'a delivery to Ireland' }
+  }
+  var LV_PLACES = [
+    ['A', 'Rīga', /rīg[aāu]/i], ['A', 'Jūrmala', /jūrmal/i], ['A', 'Ogre', /\bogr[eēi]/i], ['B', 'Jelgava', /jelgav/i], ['B', 'Sigulda', /siguld/i],
+    ['C', 'Valmiera', /valmier/i], ['C', 'Cēsis', /cēs[iīu]/i], ['D', 'Liepāja', /liepāj/i], ['D', 'Daugavpils', /daugavpil/i], ['D', 'Ventspils', /ventspil/i], ['D', 'Rēzekne', /rēzekn/i]
+  ]
+  if (LV) {
+    RATE = { A: 35, B: 55, C: 75, D: 95 }
+    rules.tail = 20; rules.timed = 25; rules.resi = 15
+    DAYS = ['pirmdiena', 'otrdiena', 'trešdiena', 'ceturtdiena', 'piektdiena']; LONG = DAYS
+    W = {
+      pallets: function (n, size) { return n + ' ' + (size === 'half' ? 'pus' : size === 'quarter' ? 'ceturtdaļ' : '') + (n === 1 ? 'palete' : 'paletes') },
+      each: ' kg katra', tail: 'hidrauliskais borts', timed: 'līdz noteiktam laikam', abroad: 'ārvalstis', free: ' br.', cap: function (b, c) { return 'Aizņemtas ' + b + ' no ' + c + ' palešu vietām' },
+      booked: 'Rezervēts: ', customer: 'Klients', yourReq: 'Jūsu pieprasījums', cust: 'klients', vat: 0.21, loc: 'lv-LV', timedTail: ', līdz plkst. 10:00',
+      why: { adr: function (x) { return 'bīstama krava (' + x + ')' }, heavy: function (kg) { return 'vairāk nekā ' + kg + ' kg uz paleti' }, full: 'pilna krava', ie: 'piegāde uz ārvalstīm' }
+    }
+    T = {
+      from: 'No', subject: 'Tēma', run: 'Palaist aģentu', rerun: 'Palaist vēlreiz', own: 'Jūsu pieprasījums', ownSubj: 'Ielīmējiet cenas pieprasījumu', idle: 'Gaida', busy: 'Strādā', done: 'Pabeigts',
+      sys: { mail: 'E-pasts', read: 'Pieprasījuma lasītājs', rates: 'Cenrādis', capacity: 'Auto plāns', sheet: 'Quotes.xlsx' },
+      sRead: 'Izlasīju pieprasījumu (no: {name})', sFound: 'Atrasts: {list}', sMissing: 'Trūkst: {list}', sZone: 'Maršruts {from} → {to}: {z}. zona no noliktavas', sPrice: 'Aprēķināju pēc jūsu cenrāža: {n} × {size}, {rate}', sExtras: 'Pievienoju: {list}',
+      sDisc: 'Atlaide par vairākām paletēm {p}% (sākot no {n})', sFuel: 'Degvielas piemaksa {p}%', sTotal: 'Cena {net} + PVN = {gross}', sCap: 'Vietas ({day}): brīvas {free} no {cap} palešu vietām', sCapNo: 'Diena pilna ({day}): piedāvāju citu dienu, {alt} (brīvas {free} vietas)',
+      sAdr: 'Bīstama krava ({why}): vajag ADR šoferi, nodots plānotājam', sHeavy: '{kg} kg uz paleti pārsniedz {max} kg limitu: nodots plānotājam', sFull: '{n} paletes ir pilna krava: nodots plānotājam atsevišķai mašīnai', sIE: 'Piegāde uz ārvalstīm: nodots plānotājam',
+      sReply: 'Uzrakstīju cenas piedāvājumu', sHold: 'Uzrakstīju klientam starpatbildi', sAsk: 'Uzrakstīju klientam jautājumus', sSheet: 'Ierakstīju failā Quotes.xlsx',
+      miss: { from: 'iekraušanas pilsēta', to: 'piegādes pilsēta', pallets: 'palešu skaits', day: 'iekraušanas diena' },
+      extra: { tail: 'hidrauliskais borts {v}', timed: 'piegāde līdz laikam {v}', resi: 'privātadrese {v}' },
+      head: ['#', 'Klients', 'Maršruts', 'Paletes', 'Iekraušana', 'Cena (bez PVN)', 'Statuss'], empty: 'Piedāvājumu vēl nav. Palaidiet aģentu kādam pieprasījumam.',
+      st: { quoted: 'Cena nosūtīta', planner: 'Pie plānotāja', asked: 'Gaidām informāciju' },
+      rhead: ['Zona', 'Pilsētas (piemēri)', 'Pilna palete'], rzones: { A: 'Rīga, Jūrmala, Ogre', B: 'Jelgava, Sigulda', C: 'Valmiera, Cēsis', D: 'Liepāja, Daugavpils, Ventspils, Rēzekne' },
+      qTitle: 'Cena', qLine: '{n} × {size}, {from} → {to} ({z}. zona)', qExtra: '{name}', qDisc: 'Atlaide par vairākām paletēm', qFuel: 'Degvielas piemaksa', qNet: 'Kopā bez PVN', qVat: 'PVN 21%', qGross: 'Kopā',
+      size: { full: 'pilna palete', half: 'puspalete', quarter: 'ceturtdaļpalete' }, extraName: { tail: 'Piegāde ar hidraulisko bortu', timed: 'Piegāde līdz plkst. 10:00', resi: 'Piegāde uz privātadresi' },
+      reply: 'Atbilde klientam', to: 'Kam', subj: 'Tēma', approve: 'Apstiprināt un nosūtīt', toast: 'Īstā sistēmā tas tagad tiktu nosūtīts.', bookToast: 'Rezervēts: {day}. Īstā sistēmā tas nonāk auto plānā un klients saņem apstiprinājumu.', book: 'Imitēt, ka klients piekrīt',
+      hi: 'Labdien!', sign: '\n\nAr cieņu\n{co} komanda',
+      bodyQuote: 'Paldies par pieprasījumu! Mūsu cena par pārvadājumu {from} → {to} ({n} × {size}):\n\n{lines}\n\nKopā: {net} + PVN ({gross} ar PVN).\n\nIekraušana: {day}, piegāde nākamajā darba dienā{timed}.{capNote} Cena ir spēkā 7 dienas, līdz {max} kg uz paleti.\n\nJa derēs, vienkārši atbildiet „jā“, un mēs rezervēsim pārvadājumu.',
+      capNote: ' Prasītā diena ({day}) ir pilnībā aizņemta, tāpēc piedāvājam pirmo brīvo dienu: {alt}.',
+      bodyHold: 'Paldies par pieprasījumu! {why} Mūsu transporta plānotājs to izskatīs un vēl šodien atsūtīs cenu.',
+      holdAdr: 'Tā kā krava ir bīstama, vajadzīgs šoferis ar ADR apliecību un atbilstoši dokumenti.', holdHeavy: 'Paletes pārsniedz mūsu standarta {max} kg, tāpēc jāpārbauda auto un pacēlājs.', holdFull: '{n} paletēm parasti izdevīgāka ir atsevišķa mašīna.', holdIE: 'Pārvadājumus uz ārvalstīm aprēķinām atsevišķi.',
+      bodyAsk: 'Paldies, ka sazinājāties! Lai nosauktu precīzu cenu, lūdzu, atsūtiet:\n{qs}\n\nTiklīdz saņemsim, nosūtīsim piedāvājumu.',
+      q: { from: '- iekraušanas pilsētu', to: '- piegādes pilsētu', pallets: '- cik palešu un cik apmēram sver katra', day: '- kurā dienā jāiekrauj' },
+      planner: 'Nodots transporta plānotājam', plannerNote: 'Vajag cilvēku: {why}. Plānotājs saņem pieprasījumu ar visu, kas jau nolasīts.',
+      kpi: ['Apstrādāti pieprasījumi', 'Nosūtītas cenas', 'Pie plānotāja', 'Piedāvājumu summa'], pasteNeed: 'Vispirms ielīmējiet pieprasījuma tekstu.',
+      msgs: [
+        { id: 'q1', fromName: 'Gita Liepa, SIA Flīžu nams', email: 'gita@flizunams.example', subj: 'Cena: 3 paletes no Rīgas uz Daugavpili', time: '07:58',
+          body: 'Labrīt! Vai varat nosaukt cenu par 3 paletēm no Rīgas uz Daugavpili, iekraušana otrdien? Katra palete sver apmēram 600 kg. Saņēmējam nav iekrāvēja, tāpēc vajag hidraulisko bortu. Paldies, Gita' },
+        { id: 'q2', fromName: 'Mārcis Kalns, SIA Jūras serviss', email: 'marcis@jurasserviss.example', subj: 'Pus palete uz Liepāju', time: '09:21',
+          body: 'Sveiki! Vajag cenu par 1 pus paleti no Rīgas uz Liepāju. Iekraušana trešdien, un piegādei jānotiek līdz plkst. 10, jo noliktava pusdienlaikā slēdzas. Svars apmēram 300 kg.' },
+        { id: 'q3', fromName: 'Kārlis Ozols, SIA Akumulatoru centrs', email: 'karlis@akucentrs.example', subj: 'Akumulatori uz Valmieru', time: '10:46',
+          body: 'Sveiki! Vai varat nosaukt cenu par 6 paletēm ar litija jonu akumulatoriem (UN3480) no Jelgavas uz Valmieru, iekraušana ceturtdien? Apmēram 700 kg uz paleti.' },
+        { id: 'q4', fromName: 'Anete Bērza', email: 'anete.berza@example.com', subj: 'Cik maksātu uz Tallinu?', time: '12:03',
+          body: 'Labdien! Cik maksātu nosūtīt preces uz Tallinu?' }
+      ]
+    }
+  }
+  var gbp = new Intl.NumberFormat(LV ? 'lv-LV' : 'en-GB', { style: 'currency', currency: LV ? 'EUR' : 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 })
   function fmt(n) { return gbp.format(Math.round(n * 100) / 100) }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m }) }
   function $(s) { return document.querySelector(s) }
@@ -64,7 +123,6 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
   function firstName(n) { return String(n).split(/[\s,]+/)[0] }
 
-  var rules = { fuel: 8, disc: 10, discFrom: 4, maxKg: 1000, fullLoad: 12, tail: 15, timed: 20, resi: 12 }
   var results = {}, rows = [], booked = BOOKED.slice(), current = 0, busy = false, ownText = ''
 
   // ---- reading the request ----
@@ -74,7 +132,30 @@
     while ((m = PC.exec(t.toUpperCase()))) { if (ZONE_OF[m[1]] && !/^(UN|AM|PM|KG)$/.test(m[1])) out.push({ area: m[1], code: (m[1] + m[2] + (m[3] ? ' ' + m[3] : '')).trim() }) }
     return out
   }
+  function placesLv(t) {
+    var found = []
+    LV_PLACES.forEach(function (p) { var m = t.match(p[2]); if (m) found.push({ at: m.index, area: p[0], code: p[1] }) })
+    found.sort(function (a, b) { return a.at - b.at })
+    return found
+  }
+  function readLv(t) {
+    var r = { pcs: placesLv(t), pallets: null, size: 'full', kg: null, day: null, tail: false, timed: false, resi: false, adr: null, ireland: false }
+    var w = { viena: 1, vienu: 1, divas: 2, trīs: 3, četras: 4, piecas: 5, sešas: 6, septiņas: 7, astoņas: 8 }
+    var p = t.match(/(\d+|vien[au]|divas|trīs|četras|piecas|sešas|septiņas|astoņas)\s+(pus\s?|ceturtdaļ\s?)?(?:pilnas? )?pale[tš]/i)
+    if (p) { r.pallets = w[p[1].toLowerCase()] || parseInt(p[1], 10); if (p[2]) r.size = /^pus/i.test(p[2]) ? 'half' : 'quarter' }
+    var kg = t.match(/(\d[\d ]*)\s*kg/i); if (kg) { r.kg = parseFloat(kg[1].replace(/ /g, '')); if (/kopā/i.test(t) && r.pallets) r.kg = r.kg / r.pallets }
+    var d = t.match(/(pirmdien|otrdien|trešdien|ceturtdien|piektdien)/i)
+    if (d) r.day = ['pirmdien', 'otrdien', 'trešdien', 'ceturtdien', 'piektdien'].indexOf(d[1].toLowerCase())
+    else if (/(^|\s)rīt([\s.,!?]|$)/i.test(t)) r.day = Math.min(4, Math.max(0, (TODAY.getDay() + 6) % 7 + 1))
+    r.tail = /hidraulisk|borta pacēlāj|nav iekrāvēj|bez iekrāvēj/i.test(t)
+    r.timed = /(līdz|pirms) (plkst\.\s?)?(9|10|12)(?!\d)/i.test(t)
+    r.resi = /privātmāj|privātadres|dzīvesvietas/i.test(t)
+    var adr = t.match(/\bUN ?\d{4}\b|litij[a-zā]*|aerosol[a-zā]*|uzliesmojoš[a-zā]*|bīstam[a-zā]*|\bADR\b|kodīg[a-zā]*|gāzes balon[a-zā]*/i); if (adr) r.adr = adr[0]
+    r.ireland = /tallin|viļņ|kauņ|lietuv|igaunij|polij|vācij/i.test(t)
+    return r
+  }
   function readRequest(text) {
+    if (LV) return readLv(text.replace(/\s+/g, ' '))
     var t = text.replace(/\s+/g, ' '), r = { pcs: postcodes(t), pallets: null, size: 'full', kg: null, day: null, tail: false, timed: false, resi: false, adr: null, ireland: false }
     var w = { one: 1, a: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 }
     var p = t.match(/(\d+|one|a|two|three|four|five|six|seven|eight|nine|ten)\s+(full |half |quarter )?pallets?/i)
@@ -103,7 +184,7 @@
     if (a.kg && a.kg > rules.maxKg) { r.kind = 'planner'; r.why = 'heavy'; return r }
     if (a.pallets >= rules.fullLoad) { r.kind = 'planner'; r.why = 'full'; return r }
     // the zone is the further of the two ends from the depot
-    var zs = [ZONE_OF[from.area], ZONE_OF[to.area]].sort(); r.zone = zs[1]
+    var zs = (LV ? [from.area, to.area] : [ZONE_OF[from.area], ZONE_OF[to.area]]).sort(); r.zone = zs[1]
     var rate = RATE[r.zone] * SIZE[a.size]
     r.lines = [{ name: fill(T.qLine, { n: a.pallets, size: T.size[a.size], from: from.code, to: to.code, z: r.zone }), amount: rate * a.pallets }]
     r.extras = []
@@ -113,7 +194,7 @@
     r.disc = a.pallets >= rules.discFrom ? -(rate * a.pallets) * rules.disc / 100 : 0
     if (r.disc) r.lines.push({ name: T.qDisc + ' (' + rules.disc + '%)', amount: r.disc })
     r.fuel = (base + r.disc) * rules.fuel / 100; r.lines.push({ name: T.qFuel + ' (' + rules.fuel + '%)', amount: r.fuel })
-    r.net = base + r.disc + r.fuel; r.vat = r.net * 0.2; r.gross = r.net + r.vat
+    r.net = base + r.disc + r.fuel; r.vat = r.net * W.vat; r.gross = r.net + r.vat
     var day = a.day == null ? 1 : a.day, units = Math.ceil(a.pallets * SIZE[a.size])
     r.dayAsked = day; r.day = day
     while (r.day < 4 && freeOn(r.day) < units) r.day++
@@ -125,19 +206,19 @@
   function replyFor(r) {
     var a = r.read, hi = fill(T.hi, { n: firstName(r.msg.fromName) }), body
     if (r.kind === 'ask') body = fill(T.bodyAsk, { qs: r.missing.map(function (k) { return T.q[k] }).join('\n') })
-    else if (r.kind === 'planner') body = fill(T.bodyHold, { why: r.why === 'adr' ? T.holdAdr : r.why === 'heavy' ? fill(T.holdHeavy, { max: rules.maxKg.toLocaleString('en-GB') }) : r.why === 'full' ? fill(T.holdFull, { n: a.pallets }) : T.holdIE })
+    else if (r.kind === 'planner') body = fill(T.bodyHold, { why: r.why === 'adr' ? T.holdAdr : r.why === 'heavy' ? fill(T.holdHeavy, { max: rules.maxKg.toLocaleString(W.loc) }) : r.why === 'full' ? fill(T.holdFull, { n: a.pallets }) : T.holdIE })
     else {
       var lines = r.lines.map(function (l) { return '- ' + l.name + ': ' + fmt(l.amount) }).join('\n')
       body = fill(T.bodyQuote, { n: a.pallets, size: T.size[a.size], s: a.pallets === 1 ? '' : 's', from: r.from.code, to: r.to.code, lines: lines, net: fmt(r.net), gross: fmt(r.gross), day: LONG[r.day],
-        timed: a.timed ? ', before 10:00' : '', capNote: r.day !== r.dayAsked ? fill(T.capNote, { day: LONG[r.dayAsked], alt: LONG[r.day] }) : '', max: rules.maxKg.toLocaleString('en-GB') })
+        timed: a.timed ? W.timedTail : '', capNote: r.day !== r.dayAsked ? fill(T.capNote, { day: LONG[r.dayAsked], alt: LONG[r.day] }) : '', max: rules.maxKg.toLocaleString(W.loc) })
     }
     return hi + '\n\n' + body + fill(T.sign, { co: COMPANY })
   }
   function stepsFor(r) {
     var a = r.read, s = [['mail', fill(T.sRead, { name: r.msg.fromName }), 'ok']], f = []
     a.pcs.slice(0, 2).forEach(function (p) { f.push(p.code) })
-    if (a.pallets) f.push(a.pallets + ' ' + (a.size !== 'full' ? a.size + ' ' : '') + 'pallet' + (a.pallets === 1 ? '' : 's'))
-    if (a.kg) f.push(Math.round(a.kg) + ' kg each'); if (a.day != null) f.push(DAYS[a.day]); if (a.tail) f.push('tail-lift'); if (a.timed) f.push('timed'); if (a.adr) f.push(a.adr); if (a.ireland) f.push('Ireland')
+    if (a.pallets) f.push(W.pallets(a.pallets, a.size))
+    if (a.kg) f.push(Math.round(a.kg) + W.each); if (a.day != null) f.push(DAYS[a.day]); if (a.tail) f.push(W.tail); if (a.timed) f.push(W.timed); if (a.adr) f.push(a.adr); if (a.ireland) f.push(W.abroad)
     if (f.length) s.push(['read', fill(T.sFound, { list: f.join(', ') }), 'ok'])
     if (r.missing.length) s.push(['read', fill(T.sMissing, { list: r.missing.map(function (k) { return T.miss[k] }).join(', ') }), 'err'])
     if (r.kind === 'ask') { s.push(['mail', T.sAsk, 'ok']); s.push(['sheet', T.sSheet, 'ok']); return s }
@@ -194,9 +275,9 @@
   function renderCapacity(hlDay) {
     var c = $('#capacity'); if (!c) return; c.textContent = ''
     DAYS.forEach(function (d, i) {
-      var card = el('div', 'pcard'), h = el('div', 'pcard-h'); h.appendChild(el('b', null, d)); h.appendChild(el('span', 'pct', freeOn(i) + ' free')); card.appendChild(h)
+      var card = el('div', 'pcard'), h = el('div', 'pcard-h'); h.appendChild(el('b', null, d)); h.appendChild(el('span', 'pct', freeOn(i) + W.free)); card.appendChild(h)
       var bar = el('div', 'pbar'), f = el('i'); f.style.width = Math.round(booked[i] / CAP[i] * 100) + '%'; if (booked[i] / CAP[i] > 0.9) f.style.background = 'var(--warn)'; bar.appendChild(f); card.appendChild(bar)
-      card.appendChild(el('div', 'pcard-f', booked[i] + ' of ' + CAP[i] + ' pallet spaces booked'))
+      card.appendChild(el('div', 'pcard-f', W.cap(booked[i], CAP[i])))
       if (i === hlDay) card.style.borderColor = 'var(--accent-ring)'
       c.appendChild(card)
     })
@@ -213,7 +294,7 @@
     if (!rows.length) { var tr0 = el('tr', 'empty-row'), td0 = el('td', null, T.empty); td0.colSpan = T.head.length; tr0.appendChild(td0); body.appendChild(tr0) }
     rows.forEach(function (r, i) {
       var tr = el('tr'); tr.appendChild(el('td', 'no', String(i + 1))); tr.appendChild(el('td', null, r.cust)); tr.appendChild(el('td', null, r.route)); tr.appendChild(el('td', null, r.pallets)); tr.appendChild(el('td', null, r.day)); tr.appendChild(el('td', 'num', r.net ? fmt(r.net) : '-'))
-      var td = el('td'); td.appendChild(el('span', 'status ' + (r.status === 'quoted' ? 'ready' : r.status === 'planner' ? 'waiting' : 'review'), r.bookedDay ? 'Booked ' + r.bookedDay : T.st[r.status])); tr.appendChild(td); body.appendChild(tr)
+      var td = el('td'); td.appendChild(el('span', 'status ' + (r.status === 'quoted' ? 'ready' : r.status === 'planner' ? 'waiting' : 'review'), r.bookedDay ? W.booked + r.bookedDay : T.st[r.status])); tr.appendChild(td); body.appendChild(tr)
     })
     var k = $('#kpi'); if (k) { k.textContent = ''; [String(rows.length), String(rows.filter(function (x) { return x.status === 'quoted' }).length), String(rows.filter(function (x) { return x.status === 'planner' }).length), fmt(rows.reduce(function (n, x) { return n + (x.net || 0) }, 0))].forEach(function (v, i) { var d = el('div', 'kpi-chip'); d.appendChild(el('b', null, v)); d.appendChild(el('span', null, T.kpi[i])); k.appendChild(d) }) }
   }
@@ -226,10 +307,10 @@
       ;[[T.qNet, r.net], [T.qVat, r.vat], [T.qGross, r.gross]].forEach(function (x, i) { var tr = el('tr', i === 2 ? 'est-total' : ''); tr.appendChild(el('td', null, x[0])); tr.appendChild(el('td', 'num', fmt(x[1]))); body.appendChild(tr) })
       tb.appendChild(body); c.appendChild(tb); resultBody.appendChild(c)
     }
-    if (r.kind === 'planner') { var al = el('div', 'missing'); al.appendChild(el('b', null, T.planner)); al.appendChild(el('p', null, fill(T.plannerNote, { why: r.why === 'adr' ? 'dangerous goods (' + r.read.adr + ')' : r.why === 'heavy' ? 'over ' + rules.maxKg + ' kg per pallet' : r.why === 'full' ? 'a full load' : 'a delivery to Ireland' }))); resultBody.appendChild(al) }
+    if (r.kind === 'planner') { var al = el('div', 'missing'); al.appendChild(el('b', null, T.planner)); al.appendChild(el('p', null, fill(T.plannerNote, { why: r.why === 'adr' ? W.why.adr(r.read.adr) : r.why === 'heavy' ? W.why.heavy(rules.maxKg) : r.why === 'full' ? W.why.full : W.why.ie }))); resultBody.appendChild(al) }
     var card = el('div', 'reply'), h = el('div', 'reply-head'); h.appendChild(el('span', null, T.reply))
-    var to = el('span'); to.appendChild(el('b', null, T.to + ': ')); to.appendChild(document.createTextNode(r.msg.email || 'customer')); h.appendChild(to)
-    var sj = el('span'); sj.appendChild(el('b', null, T.subj + ': ')); sj.appendChild(document.createTextNode('Re: ' + (r.msg.subj || 'your request'))); h.appendChild(sj)
+    var to = el('span'); to.appendChild(el('b', null, T.to + ': ')); to.appendChild(document.createTextNode(r.msg.email || W.cust)); h.appendChild(to)
+    var sj = el('span'); sj.appendChild(el('b', null, T.subj + ': ')); sj.appendChild(document.createTextNode('Re: ' + (r.msg.subj || W.yourReq))); h.appendChild(sj)
     card.appendChild(h); var ta = el('textarea'); ta.readOnly = true; ta.value = replyFor(r); card.appendChild(ta)
     var act = el('div', 'reply-actions'); act.appendChild(btn(T.approve, 'btn-primary', function () { showToast(T.toast) }))
     if (r.kind === 'quote' && r.dayOk) act.appendChild(btn(T.book, 'btn-ghost', function (e) {
@@ -242,7 +323,7 @@
     if (busy) return
     var msg
     if (current < T.msgs.length) msg = T.msgs[current]
-    else { var txt = (ownText || '').trim(); if (txt.length < 12) { showToast(T.pasteNeed); return } msg = { id: 'own', fromName: 'Customer', email: 'customer@example.com', subj: 'Your request', body: txt } }
+    else { var txt = (ownText || '').trim(); if (txt.length < 12) { showToast(T.pasteNeed); return } msg = { id: 'own', fromName: W.customer, email: 'customer@example.com', subj: W.yourReq, body: txt } }
     busy = true; runBtn.disabled = true; stepsEl.textContent = ''; resultBody.textContent = ''; resetSys(); setPill(agentPill, 'busy'); setPill(resultPill, 'idle')
     var r = analyse(msg); results[msg.id] = r
     rows = rows.filter(function (x) { return x.id !== msg.id })
@@ -254,7 +335,7 @@
           li.className = 'step ' + st[2]
           if (st[0] === 'capacity') renderCapacity(r.day)
           if (st[0] === 'sheet') {
-            rows.push({ id: msg.id, cust: msg.fromName.split(',').pop().trim(), route: r.from && r.to ? r.from.code.split(' ')[0] + ' → ' + r.to.code.split(' ')[0] : (r.read.ireland ? '→ Ireland' : '?'), pallets: r.read.pallets ? String(r.read.pallets) : '?', day: r.kind === 'quote' ? DAYS[r.day] : r.read.day != null ? DAYS[r.read.day] : '-', net: r.kind === 'quote' ? r.net : 0, status: r.kind === 'quote' ? 'quoted' : r.kind === 'ask' ? 'asked' : r.kind })
+            rows.push({ id: msg.id, cust: msg.fromName.split(',').pop().trim(), route: r.from && r.to ? r.from.code.split(' ')[0] + ' → ' + r.to.code.split(' ')[0] : (r.read.ireland ? '→ ' + W.abroad : '?'), pallets: r.read.pallets ? String(r.read.pallets) : '?', day: r.kind === 'quote' ? DAYS[r.day] : r.read.day != null ? DAYS[r.read.day] : '-', net: r.kind === 'quote' ? r.net : 0, status: r.kind === 'quote' ? 'quoted' : r.kind === 'ask' ? 'asked' : r.kind })
             renderSheet()
           }
         })
