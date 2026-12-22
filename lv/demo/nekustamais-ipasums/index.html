@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="lv" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Īres aģenta demo | Swiftrix</title>
+  <meta name="description" content="Izmēģiniet divus MI aģentus īres un īpašumu pārvaldes uzņēmumam: viens no īrnieku pieprasījumiem sagatavo pārbaudītus pretendentus un apskates, otrs no remonta ziņām sagatavo darbus, uzdevumus un īpašnieka apstiprinājumus.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Īres aģenta demo | Swiftrix">
+  <meta property="og:description" content="No pieprasījuma līdz apskatei un no remonta ziņas līdz darba uzdevumam. Paskatieties, kā strādā divi aģenti.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" hreflang="en" href="https://www.swiftrix.eu/demo/property">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/demo/demo.css">
+  <link rel="stylesheet" href="/demo/vertical.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/night-theme.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/lv" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a data-site="#process" href="/lv#process">Kā tas darbojas</a>
+      <a data-site="#testimonial" href="/lv#testimonial">Piemēri</a>
+      <a data-page="/lv/demo" href="/lv/demo">Aģentu demo</a>
+      <a data-page="/lv/asistents" href="/lv/asistents">MI asistents</a>
+      <a data-site="#faq" href="/lv#faq">BUJ</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Izvēlne" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><span>ĪRES AĢENTU DEMO · IZMĒĢINIET PAŠI</span></p>
+      <h1>Divi aģenti <span class="hl">īres</span> uzņēmumam</h1>
+      <p>Viens atbild pretendentiem: izlasa pieprasījumu, salīdzina to ar sludinājumu un jūsu noteikumiem un piedāvā apskates laikus. Otrs tiek galā ar remontiem: izlasa īrnieka ziņu, nosaka prioritāti, izvēlas meistaru un prasa īpašniekam, kad izmaksas pārsniedz limitu. Pirms kaut kas tiek nosūtīts, jūs to apstiprināt.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" role="tab" type="button" data-agent-tab="lettings" aria-selected="true"><b>No pieprasījuma līdz apskatei</b><span>Pārbauda pretendentus, piedāvā apskates laikus</span></button>
+      <button class="tab" role="tab" type="button" data-agent-tab="repairs" aria-selected="false"><b>Remonta pieteikumi</b><span>Nosaka prioritāti, piesaka meistaru, prasa īpašniekam</span></button>
+    </div>
+
+    <div data-agent="lettings">
+      <div class="app">
+        <section class="panel" aria-label="Pieprasījumi">
+          <div class="panel-head"><span class="step-no">1</span>Pieprasījumi</div>
+          <ul class="mail-list" id="mail-list" role="tablist"></ul>
+          <div class="panel-body">
+            <div id="reader" data-placeholder="Ielīmējiet īrnieka pieprasījumu…" data-privacy="Darbojas jūsu pārlūkā. Nekas, ko ielīmējat, nekur netiek sūtīts."></div>
+            <div class="run-row"><button class="btn btn-primary" id="run" type="button">Palaist aģentu</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-label="Aģents">
+          <div class="panel-head"><span class="step-no">2</span>Aģents<span class="pill" id="agent-pill"><i></i><span></span></span></div>
+          <div class="panel-body">
+            <div class="systems"><span class="sys" data-sys="mail"></span><span class="sys" data-sys="listings"></span><span class="sys" data-sys="rules"></span><span class="sys" data-sys="calendar"></span><span class="sys" data-sys="sheet"></span></div>
+            <ul class="steps" id="steps" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="panel panel-result" aria-label="Rezultāts">
+          <div class="panel-head"><span class="step-no">3</span>Rezultāts<span class="pill" id="result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+    <div class="two">
+      <section class="panel sheet" style="margin-top:0" aria-label="Jūsu sludinājumi">
+        <div class="panel-head"><span class="xls">X</span>Jūsu sludinājumi</div>
+        <div class="sheet-scroll"><table style="min-width:560px"><thead><tr id="listings-head"></tr></thead><tbody id="listings-body"></tbody></table></div>
+      </section>
+      <section class="panel price" style="margin-top:0" aria-label="Jūsu īres noteikumi">
+        <div class="panel-head"><span class="step-no">&#10003;</span>Jūsu īres noteikumi</div>
+        <div class="panel-body"><div class="ctl" style="margin-top:0">
+          <label>Vajadzīgie ienākumi: īre × <input type="number" id="r-multiple" min="1" step="1"> mēnesī</label>
+          <label><input type="checkbox" id="r-guar"> Pieņemt galvotājus</label>
+        </div><ul class="rules" style="margin-top:14px"><li><span><b>Maksātspēja:</b> mājsaimniecības ienākumi vismaz 3 × mēneša īre vai galvotājs ar ap 4 ×.</span></li><li><span><b>Iedzīvotāji:</b> nekad vairāk, nekā mājoklim atļauts.</span></li><li><span><b>Mājdzīvnieki:</b> tikai, kur īpašnieks tos pieņem, citādi piedāvā citu mājokli.</span></li><li><span><b>Jau izīrēts:</b> pretendentam piedāvā līdzīgāko brīvo mājokli.</span></li></ul></div>
+      </section>
+    </div>
+    <section class="panel sheet" aria-label="Apskašu kalendārs šonedēļ" style="margin-top:16px">
+      <div class="panel-head"><span class="step-no">&#9638;</span>Apskašu kalendārs šonedēļ</div>
+      <div class="panel-body"><div class="cal-wrap" id="cal"></div><p class="cal-hint">Izceltie laiki ir aģenta piedāvātie. Uzklikšķiniet uz viena, lai imitētu pretendenta izvēli.</p></div>
+    </section>
+    <section class="panel sheet" aria-label="Applicants.xlsx">
+      <div class="panel-head"><span class="xls">X</span>Applicants.xlsx</div>
+      <div class="kpi" id="kpi"></div>
+      <div class="sheet-scroll"><table><thead><tr id="sheet-head"></tr></thead><tbody id="sheet-body"></tbody></table></div>
+    </section>
+    </div>
+    <div data-agent="repairs" hidden>
+      <div class="app">
+        <section class="panel" aria-label="Īrnieku ziņas">
+          <div class="panel-head"><span class="step-no">1</span>Īrnieku ziņas</div>
+          <ul class="mail-list" id="r-list" role="tablist"></ul>
+          <div class="panel-body">
+            <div id="r-reader" data-placeholder="Ielīmējiet īrnieka ziņu par remontu…" data-privacy="Darbojas jūsu pārlūkā. Nekas, ko ielīmējat, nekur netiek sūtīts."></div>
+            <div class="run-row"><button class="btn btn-primary" id="r-run" type="button">Palaist aģentu</button></div>
+          </div>
+        </section>
+        <section class="panel" aria-label="Aģents">
+          <div class="panel-head"><span class="step-no">2</span>Aģents<span class="pill" id="r-agent-pill"><i></i><span></span></span></div>
+          <div class="panel-body">
+            <div class="systems"><span class="sys" data-rsys="inbox"></span><span class="sys" data-rsys="props"></span><span class="sys" data-rsys="rules"></span><span class="sys" data-rsys="trades"></span><span class="sys" data-rsys="landlord"></span><span class="sys" data-rsys="alert"></span></div>
+            <ul class="steps" id="r-steps" aria-live="polite"></ul>
+          </div>
+        </section>
+        <section class="panel panel-result" aria-label="Rezultāts">
+          <div class="panel-head"><span class="step-no">3</span>Rezultāts<span class="pill" id="r-result-pill"><i></i><span></span></span></div>
+          <div class="panel-body" id="r-result-body" aria-live="polite"></div>
+        </section>
+      </div>
+
+    <div class="two">
+      <section class="panel price" style="margin-top:0" aria-label="Remonta noteikumi">
+        <div class="panel-head"><span class="step-no">&#10003;</span>Remonta noteikumi</div>
+        <div class="panel-body"><div class="ctl" style="margin-top:0"><label>Īpašnieka apstiprinājuma limits (€) <input type="number" id="r-limit" min="0" step="10"></label></div><ul class="rules" style="margin-top:14px"><li><span><b>Drošība vispirms:</b> gāze, dzirksteles vai dūmi: norādes īrniekam un zvans pārvaldniekam.</span></li><li><span><b>Avārija:</b> nav apkures vai karstā ūdens, noplūde, nedroša slēdzene: 24 stundas.</span></li><li><span><b>Īpašnieka limits:</b> virs tā darbu piesaka tikai pēc apstiprinājuma.</span></li><li><span><b>Neskaidra ziņa:</b> aģents pajautā adresi, problēmu un foto.</span></li></ul></div>
+      </section>
+      <section class="panel sheet" style="margin-top:0" aria-label="Jūsu meistari">
+        <div class="panel-head"><span class="xls">X</span>Jūsu meistari</div>
+        <div class="sheet-scroll"><table style="min-width:360px"><thead><tr id="r-trades-head"></tr></thead><tbody id="r-trades-body"></tbody></table></div>
+      </section>
+    </div>
+    <section class="panel sheet" aria-label="Maintenance.xlsx">
+      <div class="panel-head"><span class="xls">X</span>Maintenance.xlsx</div>
+      <div class="kpi" id="r-kpi"></div>
+      <div class="sheet-scroll"><table><thead><tr id="r-sheet-head"></tr></thead><tbody id="r-sheet-body"></tbody></table></div>
+    </section>
+    </div>
+
+    <p class="note demo-note">Šie demo darbojas jūsu pārlūkā ar parauga pieprasījumiem, parauga sludinājumiem un parauga remonta ziņām. Nekas, ko ierakstāt, nekur netiek sūtīts. Īstie aģenti strādā ar jūsu e-pastu, sludinājumu portāliem, pārvaldības programmu un meistaru sarakstu.</p>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Kāpēc aģents</span>
+      <h2>Kas mainās īres uzņēmumā</h2>
+      <p class="lead">Pieprasījumi un īrnieku ziņas pienāk visu dienu un vēlu vakarā, un lielākajai daļai vajag tos pašus pirmos soļus. Šos soļus izdara aģenti, bet lēmumi paliek jūsu komandai.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Atbilde katram dažās minūtēs</h3><p>Kas uzraksta 21:00, saņem apskates laikus, pirms ir paspējis uzrakstīt nākamajam.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Remonti pēc prioritātes</h3><p>Gāze, noplūdes un apkures trūkums nonāk augšgalā ar pareizo meistaru. Drošības gadījumos norādes nosūta uzreiz un brīdina pārvaldnieku.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Jūsu noteikumi, jūsu lēmumi</h3><p>Maksātspēju, mājdzīvniekus, iedzīvotāju skaitu un izdevumu limitus nosakāt jūs. Viss ārpus tiem gaida cilvēku.</p></div></div>
+    </section>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Jūsu uzņēmumā</span>
+      <h2>Ar ko savienojas īstie aģenti</h2>
+      <p class="lead">Demo viss ir imitēts. Jūsu uzņēmumā aģenti strādā ar rīkiem, ko jau lietojat.</p>
+      <div class="cards"><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Jūsu e-pasts un portāli</h3><p>Lasa pieprasījumus no Outlook vai Gmail un sludinājumu portālu ziņas.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><h3>Jūsu pārvaldības programma</h3><p>Ņem sludinājumus, īres līgumus un īpašniekus no programmas vai tabulas.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><h3>Jūsu apskašu kalendārs</h3><p>Piedāvā patiešām brīvus laikus un ieraksta apskates komandas kalendārā.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Jūsu meistari</h3><p>Nosūta darba uzdevumus jūsu meistariem un informē īpašnieku.</p></div></div>
+    </section>
+
+    <section class="cta">
+      <span class="sec-badge"><i></i>Parunāsim</span>
+      <h2>Vēlaties šādus aģentus savam īres uzņēmumam?</h2>
+      <p>15 minūšu sarunā parādīsim, kā aģenti strādātu ar jūsu sludinājumiem, e-pastu un meistariem.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Pieteikt sarunu</a>
+        <a class="btn btn-ghost" data-page="/lv/asistents" href="/lv/asistents">Aprakstīt savu problēmu</a>
+      </div>
+      <div class="more-demos" aria-label="Citi demo"><a class="btn btn-ghost" data-page="/lv/demo" href="/lv/demo">Pasūtījumu aģenta demo</a><a class="btn btn-ghost" data-page="/lv/demo/buvnieciba" href="/lv/demo/buvnieciba">Būvniecības demo</a><a class="btn btn-ghost" data-page="/lv/demo/parvadajumi" href="/lv/demo/parvadajumi">Pārvadājumu demo</a><a class="btn btn-ghost" data-page="/lv/demo/gramatvediba" href="/lv/demo/gramatvediba">Grāmatvedības demo</a></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Swiftrix · <a data-site="" href="/lv">swiftrix.eu</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/js/pages.js" defer></script>
+  <script src="/demo/tabs.js" defer></script>
+  <script src="/demo/property/lettings.lv.js" defer></script>
+  <script src="/demo/property/repairs.lv.js" defer></script>
+  <script src="/js/night-theme.js" defer></script>
+</body>
+</html>
