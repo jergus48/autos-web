@@ -3,30 +3,30 @@
 (function () {
   'use strict'
   var host = document.getElementById('s-list'); if (!host) return
-  var LANG = document.documentElement.lang === 'lt' ? 'lt' : 'en'
-  var COMPANY = 'Nova Statyba'
+  var LANG = /^(lt|lv)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'en'
+  var COMPANY = LANG === 'lv' ? 'Nova Būve' : 'Nova Statyba'
   var TODAY = new Date()
 
   var PROJECTS = {
-    p1: { name: { en: 'Bathroom, Žirmūnai', lt: 'Vonios kambarys, Žirmūnai' }, kw: /bathroom|vonia|vonios|žirmūn/i,
-      tasks: [['demolition', 1, /removed|demolish|demolition|torn out|ripped out|nugriov|išardy|pašalin|nuimt/i], ['plumbing', 2, /plumbing|rough-?in|santechnik|vamzdyn/i], ['waterproofing', 2, /waterproof|membrane|hidroizol/i],
-        ['tiling', 3, /(tiling|tiles) (is |are )?(done|finished|laid|fixed|complete)|išklijuot|plytelės (įklijuotos|baigtos)/i], ['fixtures', 2, /(fixtures|toilet|shower|sink) (is |are )?(installed|fitted|done)|įrengt/i],
-        ['electrics', 1, /(electrics|wiring|electrical) (is |are )?(done|finished|complete)|elektra (baigta|įrengta)/i], ['cleanup', 1, /cleaned|clean-?up done|cleaning done|sutvarkyta|išvalyta/i]] },
-    p2: { name: { en: 'House painting, Kaunas', lt: 'Namo dažymas, Kaunas' }, kw: /paint|dažy|dažym|dažai|namo daž|kaun/i,
-      tasks: [['masking', 1, /masked|masking|taped|užklijuota|užmaskuo/i], ['primer', 1, /primed|primer|gruntuota|nugruntuot|gruntav/i], ['walls', 4, /two coats|2 coats|second coat|painted|nudažyt|dažyta|nudažėme/i],
-        ['ceilings', 2, /ceilings? (painted|done|finished)|lubos (nudažytos|baigtos)/i], ['touchup', 1, /touch-?up|pataisymai (atlikti|baigti)/i], ['cleanup', 1, /cleaned|clean-?up done|cleaning done|sutvarkyta|išvalyta/i]] },
-    p3: { name: { en: 'Extension, Panevėžys', lt: 'Priestatas, Panevėžys' }, kw: /extension|foundation|priestat|pamat|panevėž/i,
-      tasks: [['excavation', 2, /(trenches|excavation|foundation pit)( are| is)? (dug|done|finished)|trenches dug|iškast|iškasėme/i], ['rebar', 2, /rebar|reinforcement|armatūr/i], ['concrete', 3, /concrete (poured|done|finished|laid)|betonas (supiltas|išpiltas)|betonuota/i],
-        ['walls', 8, /walls? (up|built|done|finished)|sienos (pastatytos|baigtos)/i], ['roof', 5, /roof (done|finished|on)|stogas (baigtas|uždėtas)/i], ['windows', 2, /windows (fitted|installed|done)|langai (sumontuoti|įstatyti)/i]] }
+    p1: { name: { en: 'Bathroom, Žirmūnai', lt: 'Vonios kambarys, Žirmūnai', lv: 'Vannas istaba, Purvciems' }, kw: /bathroom|vonia|vonios|žirmūn|vannas|purvciem/i,
+      tasks: [['demolition', 1, /removed|demolish|demolition|torn out|ripped out|nugriov|išardy|pašalin|nuimt|noņemt|nojaukt|demontēt/i], ['plumbing', 2, /plumbing|rough-?in|santechnik|vamzdyn|santehnik|caurul/i], ['waterproofing', 2, /waterproof|membrane|hidroizol|hidroizolācija/i],
+        ['tiling', 3, /(tiling|tiles) (is |are )?(done|finished|laid|fixed|complete)|išklijuot|plytelės (įklijuotos|baigtos)|flīzes (ir )?(ieklātas|pielīmētas)|flīzēšana (ir )?pabeigta/i], ['fixtures', 2, /(fixtures|toilet|shower|sink) (is |are )?(installed|fitted|done)|įrengt|(pods|duša|izlietne) (ir )?uzstādīt/i],
+        ['electrics', 1, /(electrics|wiring|electrical) (is |are )?(done|finished|complete)|elektra (baigta|įrengta)|elektrība (ir )?(pabeigta|ierīkota)/i], ['cleanup', 1, /cleaned|clean-?up done|cleaning done|sutvarkyta|išvalyta|uzkopt|sakopt/i]] },
+    p2: { name: { en: 'House painting, Kaunas', lt: 'Namo dažymas, Kaunas', lv: 'Mājas krāsošana, Jelgava' }, kw: /paint|dažy|dažym|dažai|namo daž|kaun|krāso|jelgav/i,
+      tasks: [['masking', 1, /masked|masking|taped|užklijuota|užmaskuo|nomaskē|aizlīmēt/i], ['primer', 1, /primed|primer|gruntuota|nugruntuot|gruntav|gruntēt/i], ['walls', 4, /two coats|2 coats|second coat|painted|nudažyt|dažyta|nudažėme|nokrāsot|izkrāsot|divās kārtās/i],
+        ['ceilings', 2, /ceilings? (painted|done|finished)|lubos (nudažytos|baigtos)|griesti (ir )?(nokrāsoti|pabeigti)/i], ['touchup', 1, /touch-?up|pataisymai (atlikti|baigti)|labojumi (ir )?(veikti|pabeigti)/i], ['cleanup', 1, /cleaned|clean-?up done|cleaning done|sutvarkyta|išvalyta|uzkopt|sakopt/i]] },
+    p3: { name: { en: 'Extension, Panevėžys', lt: 'Priestatas, Panevėžys', lv: 'Piebūve, Jūrmala' }, kw: /extension|foundation|priestat|pamat|panevėž|piebūv|jūrmal/i,
+      tasks: [['excavation', 2, /(trenches|excavation|foundation pit)( are| is)? (dug|done|finished)|trenches dug|iškast|iškasėme|izrakt/i], ['rebar', 2, /rebar|reinforcement|armatūr/i], ['concrete', 3, /concrete (poured|done|finished|laid)|betonas (supiltas|išpiltas)|betonuota|betons (ir )?(ieliet|iestrādāt)|betonēt/i],
+        ['walls', 8, /walls? (up|built|done|finished)|sienos (pastatytos|baigtos)|sienas (ir )?(uzmūrētas|uzceltas|pabeigtas)/i], ['roof', 5, /roof (done|finished|on)|stogas (baigtas|uždėtas)|jumts (ir )?(uzlikts|pabeigts)/i], ['windows', 2, /windows (fitted|installed|done)|langai (sumontuoti|įstatyti)|logi (ir )?(ielikti|uzstādīti)/i]] }
   }
   var MAT = [
-    { id: 'adhesive', kw: /adhesive|klij/i, name: { en: 'Tile adhesive 25 kg', lt: 'Plytelių klijai 25 kg' }, unit: { en: 'bag', lt: 'maiš.' }, price: 18 },
-    { id: 'paint', kw: /paint|dažų|dažai/i, name: { en: 'White paint 15 l', lt: 'Balti dažai 15 l' }, unit: { en: 'bucket', lt: 'kib.' }, price: 78 },
-    { id: 'membrane', kw: /membrane|hidroizol/i, name: { en: 'Waterproofing membrane', lt: 'Hidroizoliacinė membrana' }, unit: { en: 'roll', lt: 'rul.' }, price: 45 },
-    { id: 'grout', kw: /grout|siūlių/i, name: { en: 'Tile grout', lt: 'Siūlių užpildas' }, unit: { en: 'kg', lt: 'kg' }, price: 12 },
-    { id: 'gravel', kw: /gravel|žvyr/i, name: { en: 'Gravel', lt: 'Žvyras' }, unit: { en: 'tonne', lt: 't' }, price: 26 },
-    { id: 'cement', kw: /cement/i, name: { en: 'Cement 25 kg', lt: 'Cementas 25 kg' }, unit: { en: 'bag', lt: 'maiš.' }, price: 9 },
-    { id: 'tiles', kw: /\btiles?\b|plytel/i, name: { en: 'Floor tiles', lt: 'Grindų plytelės' }, unit: { en: 'm²', lt: 'kv. m' }, price: 32 }
+    { id: 'adhesive', kw: /adhesive|klij|līm[eiju]/i, name: { en: 'Tile adhesive 25 kg', lt: 'Plytelių klijai 25 kg', lv: 'Flīžu līme 25 kg' }, unit: { en: 'bag', lt: 'maiš.', lv: 'mais.' }, price: 18 },
+    { id: 'paint', kw: /paint|dažų|dažai|krās[au]/i, name: { en: 'White paint 15 l', lt: 'Balti dažai 15 l', lv: 'Balta krāsa 15 l' }, unit: { en: 'bucket', lt: 'kib.', lv: 'sp.' }, price: 78 },
+    { id: 'membrane', kw: /membrane|hidroizol/i, name: { en: 'Waterproofing membrane', lt: 'Hidroizoliacinė membrana', lv: 'Hidroizolācijas membrāna' }, unit: { en: 'roll', lt: 'rul.', lv: 'rull.' }, price: 45 },
+    { id: 'grout', kw: /grout|siūlių|šuvj|šuvot/i, name: { en: 'Tile grout', lt: 'Siūlių užpildas', lv: 'Šuvju aizpildītājs' }, unit: { en: 'kg', lt: 'kg', lv: 'kg' }, price: 12 },
+    { id: 'gravel', kw: /gravel|žvyr|šķemb|grant/i, name: { en: 'Gravel', lt: 'Žvyras', lv: 'Šķembas' }, unit: { en: 'tonne', lt: 't', lv: 't' }, price: 26 },
+    { id: 'cement', kw: /cement/i, name: { en: 'Cement 25 kg', lt: 'Cementas 25 kg', lv: 'Cements 25 kg' }, unit: { en: 'bag', lt: 'maiš.', lv: 'mais.' }, price: 9 },
+    { id: 'tiles', kw: /\btiles?\b|plytel|flīz/i, name: { en: 'Floor tiles', lt: 'Grindų plytelės', lv: 'Grīdas flīzes' }, unit: { en: 'm²', lt: 'kv. m', lv: 'm²' }, price: 32 }
   ]
 
   var COPY = {
@@ -81,10 +81,36 @@
         { id: 'm3', project: 'p3', fromName: 'Vytas, objekto vadovas', app: 'pokalbis „Panevėžio priestatas“', time: '15:05', body: 'Pamatų tranšėjos iškastos, armatūra sumontuota. Betono sunkvežimis atšauktas dėl lietaus, perkeltas 3 dienoms. Reikia 2 tonų žvyro pagrindui. Klientas klausia, kada galėsime pradėti kitą etapą.' },
         { id: 'm4', project: 'p1', fromName: 'Rokas, meistras', app: 'pokalbis „Žirmūnų vonia“', time: '18:30', body: 'viskas gerai' }
       ]
+    },
+    lv: {
+      from: 'No', subject: 'Ziņa', run: 'Palaist aģentu', rerun: 'Palaist vēlreiz', own: 'Jūsu ziņa', ownSubj: 'Ielīmējiet ziņu no objekta', idle: 'Gaida', busy: 'Strādā', done: 'Pabeigts',
+      sys: { chat: 'Objekta čats', plan: 'Projekta plāns', stock: 'Materiālu cenas', rules: 'Jūsu noteikumi', mail: 'E-pasts', alert: 'Vadītājs' },
+      tasks: { demolition: 'Demontāža', plumbing: 'Santehnika', waterproofing: 'Hidroizolācija', tiling: 'Flīzēšana', fixtures: 'Aprīkojums', electrics: 'Elektrība', cleanup: 'Uzkopšana', masking: 'Maskēšana', primer: 'Gruntēšana', walls: 'Sienas', ceilings: 'Griesti', touchup: 'Labojumi', excavation: 'Rakšana', rebar: 'Armatūra', concrete: 'Betons', roof: 'Jumts', windows: 'Logi' },
+      cause: { rain: 'lietus', cancel: 'atcelta piegāde', access: 'nav piekļuves objektam' },
+      sRead: 'Izlasīju ziņu no objekta ({name}, {app})', sProject: 'Piesaistīju projektam: {p}', sNoProject: 'Neizdevās noteikt, par kuru projektu ir ziņa', sTick: 'Atzīmēju kā padarītu: {list}', sNoTick: 'Ziņā neatradu pabeigtus posmus',
+      sProg: 'Progress {pct}%: atlikušas apmēram {n} darba dienas, paredzamās beigas {date}', sMat: 'Vajadzīgie materiāli: {list}', sPriced: 'Aprēķināju pēc jūsu materiālu cenām: {total}',
+      sRules: 'Pārbaudīju jūsu noteikumus: vadītājam ziņo, ja kavējums sasniedz {d} d., pasūtījumus līdz {m} nosūta automātiski', sClient: 'Uzrakstīju ziņu klientam', sOrder: 'Sagatavoju pasūtījumu piegādātājam', sAlert: 'Brīdināju vadītāju: kavējums apmēram {n} darba dienas', sAsk: 'Uzrakstīju jautājumu brigadierim',
+      progress: 'Progress', stepsDone: 'Pabeigti {n} no {t} posmiem', forecast: 'Paredzamās beigas', left: 'atlikušas apmēram {n} darba dienas',
+      outClient: 'Ziņa klientam', outOrder: 'Pasūtījums piegādātājam', outAlert: 'Brīdinājums vadītājam', outAsk: 'Jautājums brigadierim', to: 'Kam', subj: 'Tēma',
+      approve: 'Apstiprināt un nosūtīt', needApproval: 'Vajag jūsu apstiprinājumu (virs {m})', autoSend: 'Nosūta automātiski (līdz {m})', send: 'Nosūtīt brīdinājumu', toast: 'Īstā sistēmā tas tagad tiktu nosūtīts.',
+      clientBody: 'Labdien!\n\nZiņas par objektu „{project}“ ({date}):\n\nProgress: {pct}% (pabeigti {n} no {t} posmiem).\nPadarīts: {done}.\nTālāk: {next}.\n{delay}{answer}\nTurpināsim jūs informēt.\n\nAr cieņu\n{co}',
+      delayLine: '\nKavējums: {cause}, apmēram {n} darba dienas.', ansDate: '\nJūs jautājāt, vai pabeigsim līdz {d}. datumam: plānojam pabeigt ap {date}, tāpēc {verdict}.', verdictOk: 'paspēsim', verdictNo: 'šo datumu nevaram apsolīt',
+      ansStage: '\nJūs jautājāt, kad sāksies nākamais posms: plānojam ap {date}.',
+      orderBody: 'Labdien!\n\nLūdzu, piegādājiet objektā „{project}“ rīt līdz 8:00:\n\n{lines}\n\nPaldies!\n{co}', alertBody: 'Objekts „{project}“ kavējas apmēram {n} darba dienas, iemesls: {cause}. Klients ir informēts. Jaunās paredzamās beigas: {date}.',
+      askBody: 'Paldies! Lai atjaunotu plānu, vajag mazliet vairāk informācijas: kas šodien pabeigts, vai bija problēmas vai kavējumi, kādi materiāli vajadzīgi, un darbu foto.',
+      noneYet: 'pagaidām nekas', nextNone: 'pēdējie darbi', projects: 'Projekti', rules: 'Jūsu noteikumi', ruleDelay: 'Brīdināt vadītāju no', ruleDays: 'darba dienu kavējuma', ruleLimit: 'Pasūtīt automātiski līdz', materials: 'Jūsu materiālu cenas',
+      orders: 'Orders.xlsx', ordHead: ['#', 'Projekts', 'Prece', 'Daudzums', 'Aptuvenā cena', 'Statuss'], ordEmpty: 'Pasūtījumu vēl nav. Palaidiet aģentu ziņai, kurā minēti trūkstoši materiāli.', ordAuto: 'Nosūtīts', ordApprove: 'Vajag apstiprinājumu', ordPrice: 'Cena pēc pieprasījuma',
+      matHead: ['Prece', 'Mērvienība', 'Cena'], delayBadge: '+{n} d.', pasteNeed: 'Vispirms ielīmējiet ziņas tekstu.', unknownItem: 'Nezināma prece',
+      msgs: [
+        { id: 'm1', project: 'p1', fromName: 'Raitis, brigadieris', app: 'čats „Purvciema vanna“', time: '17:42', body: 'Sestā diena. Vecās flīzes ir noņemtas, santehnikas caurules izvilktas. Hidroizolācija uzklāta, pirms flīzēšanas tai jāžūst 2 dienas. Trūkst flīžu līmes, rīt no rīta vajag 3 maisus. Klients jautāja, vai vēl paspēsim pabeigt līdz 25. datumam.' },
+        { id: 'm2', project: 'p2', fromName: 'Dainis, krāsotājs', app: 'čats „Jelgavas māja“', time: '16:20', body: 'Priekšnams un viesistaba nokrāsoti divās kārtās. Guļamistabas nogruntētas, rīt tās krāsosim. Vajag 2 spaiņus baltās krāsas pa 15 l. Kabinetā līdz ceturtdienai netiekam, klients ir prom.' },
+        { id: 'm3', project: 'p3', fromName: 'Vitauts, objekta vadītājs', app: 'čats „Jūrmalas piebūve“', time: '15:05', body: 'Pamatu tranšejas ir izraktas un armatūra ielikta. Betona piegāde atcelta lietus dēļ, pārcelta par 3 dienām. Pamatnei vajag 2 tonnas šķembu. Klients jautā, kad varēs sākt nākamo posmu.' },
+        { id: 'm4', project: 'p1', fromName: 'Raitis, brigadieris', app: 'čats „Purvciema vanna“', time: '18:30', body: 'viss kārtībā' }
+      ]
     }
   }
   var T = COPY[LANG]
-  var nf = new Intl.NumberFormat(LANG === 'lt' ? 'lt-LT' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+  var nf = new Intl.NumberFormat(LANG === 'lt' ? 'lt-LT' : LANG === 'lv' ? 'lv-LV' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
   function fmt(n) { return nf.format(Math.round(n)) }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m }) }
   function $(s) { return document.querySelector(s) }
@@ -94,7 +120,7 @@
   // ---- dates: working days from today ----
   function addWork(n) { var d = new Date(TODAY.getTime()), left = Math.max(0, Math.ceil(n)); while (left > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) left-- } return d }
   function unitOf(mat, qty) { var u = mat.unit[LANG]; return LANG === 'en' && qty !== 1 && !/^(kg|m²)$/.test(u) ? u + 's' : u }
-  function dateStr(d) { return d.toLocaleDateString(LANG === 'lt' ? 'lt-LT' : 'en-GB', { day: 'numeric', month: 'long' }) }
+  function dateStr(d) { return d.toLocaleDateString(LANG === 'lt' ? 'lt-LT' : LANG === 'lv' ? 'lv-LV' : 'en-GB', { day: 'numeric', month: 'long' }) }
 
   // ---- reading the message ----
   function guessProject(text) { var best = null; Object.keys(PROJECTS).forEach(function (id) { if (!best && PROJECTS[id].kw.test(text)) best = id }); return best }
@@ -104,17 +130,17 @@
     var proj = out.pid ? PROJECTS[out.pid] : null
     if (proj) proj.tasks.forEach(function (tk) { if (tk[2].test(t)) out.done.push(tk[0]) })
     sents.forEach(function (s) {
-      if (/need|needs|short of|missing|reikia|trūksta/i.test(s)) {
-        var mat = MAT.filter(function (m) { return m.kw.test(s) })[0], q = s.match(/(\d+(?:[.,]\d+)?)\s*(bags?|buckets?|boxes?|rolls?|tonnes?|tons?|kg|m2|pcs|maiš\S*|kibir\S*|dėž\S*|rulon\S*|ton\S*|vnt)/i)
+      if (/need|needs|short of|missing|reikia|trūksta|vajag|trūkst|nepieciešam/i.test(s)) {
+        var mat = MAT.filter(function (m) { return m.kw.test(s) })[0], q = s.match(/(\d+(?:[.,]\d+)?)\s*(bags?|buckets?|boxes?|rolls?|tonnes?|tons?|kg|m2|pcs|mais\S*|maiš\S*|spai\S*|kibir\S*|kast\S*|dėž\S*|rull\S*|rulon\S*|ton\S*|gab\S*|vnt)/i)
         if (mat) out.mats.push({ mat: mat, qty: q ? parseFloat(q[1].replace(',', '.')) : 1 })
       }
-      if (/cancel|postpon|reschedul|no access|rain|atšauk|perkelt|negalime patekti|lietus|lietaus/i.test(s)) {
-        var d = s.match(/(\d+)\s*(?:days?|d\b|dien\S*)/i), cause = /rain|lietus|lietaus/i.test(s) ? 'rain' : /cancel|atšauk/i.test(s) ? 'cancel' : 'access'
-        if (d && /cancel|postpon|reschedul|atšauk|perkelt/i.test(s)) { out.delay += parseInt(d[1], 10); out.cause = cause === 'access' ? out.cause : cause } else if (!out.cause && cause === 'access') out.blocker = cause
+      if (/cancel|postpon|reschedul|no access|rain|atšauk|perkelt|negalime patekti|lietus|lietaus|atcel|atlik|pārcel|netiekam|nevar tikt|nav piekļuves/i.test(s)) {
+        var d = s.match(/(\d+)\s*(?:days?|d\b|dien\S*)/i), cause = /rain|lietus|lietaus/i.test(s) ? 'rain' : /cancel|atšauk|atcel/i.test(s) ? 'cancel' : 'access'
+        if (d && /cancel|postpon|reschedul|atšauk|perkelt|atcel|atlik|pārcel/i.test(s)) { out.delay += parseInt(d[1], 10); out.cause = cause === 'access' ? out.cause : cause } else if (!out.cause && cause === 'access') out.blocker = cause
       }
-      var ad = s.match(/(?:by the|until|by|iki)\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)
-      if (ad && /ask|know|client|klient|klaus|can|spėsim|finish|baigti/i.test(s)) out.askDate = parseInt(ad[1], 10)
-      if (/when (?:can |will )?(?:the )?(?:walls? |next stage |next step )?(?:can )?start|kada .*(?:pradėti|prasidės)/i.test(s) && /client|klient/i.test(s)) out.askStage = true
+      var ad = s.match(/(?:by the|until|by|iki|līdz)\s+(\d{1,2})(?:st|nd|rd|th)?\b/i)
+      if (ad && /ask|know|client|klient|klaus|can|spėsim|finish|baigti|jautā|paspē|pabeigt/i.test(s)) out.askDate = parseInt(ad[1], 10)
+      if (/when (?:can |will )?(?:the )?(?:walls? |next stage |next step )?(?:can )?start|kada .*(?:pradėti|prasidės)|kad .*(?:sākt|sāksies)/i.test(s) && /client|klient/i.test(s)) out.askStage = true
     })
     return out
   }
