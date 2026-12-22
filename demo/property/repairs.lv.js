@@ -6,7 +6,7 @@
 (function () {
   'use strict'
   var host = document.getElementById('r-list'); if (!host) return
-  var COMPANY = 'Rīgas Īres Serviss'
+  var COMPANY = window.SWX_WHO || 'Rīgas Īres Serviss'
   var TODAY = new Date()
 
   var PROPS = [

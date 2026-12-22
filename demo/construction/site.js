@@ -4,7 +4,7 @@
   'use strict'
   var host = document.getElementById('s-list'); if (!host) return
   var LANG = /^(lt|lv)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'en'
-  var COMPANY = LANG === 'lv' ? 'Nova Būve' : 'Nova Statyba'
+  var COMPANY = window.SWX_WHO || (LANG === 'lv' ? 'Nova Būve' : 'Nova Statyba')
   var TODAY = new Date()
 
   var PROJECTS = {

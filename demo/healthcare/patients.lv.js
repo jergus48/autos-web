@@ -6,7 +6,7 @@
 (function () {
   'use strict'
   var host = document.getElementById('p-list'); if (!host) return
-  var PR = 'Baltā Zoba klīnika'
+  var PR = window.SWX_WHO || 'Baltā Zoba klīnika'
   var BOOKINGS = [
     { ref: 'BZ4702', name: 'Toms Liepa', phone: '+371 20 000 456', t: 'Pārbaude', who: 'dr. Ozola', day: 'ceturtdiena', time: '10:00' },
     { ref: 'BZ4715', name: 'Sanda Kalna', phone: '+371 20 000 789', t: 'Higiēna', who: 'Katrīna (higiēniste)', day: 'otrdiena', time: '14:30' },

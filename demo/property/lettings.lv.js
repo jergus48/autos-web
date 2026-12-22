@@ -5,7 +5,7 @@
 (function () {
   'use strict'
   var host = document.getElementById('mail-list'); if (!host || !document.getElementById('listings-body')) return
-  var COMPANY = 'Rīgas Īres Serviss'
+  var COMPANY = window.SWX_WHO || 'Rīgas Īres Serviss'
   var TODAY = new Date()
 
   // Example listings. avail: days from today until the property is free.

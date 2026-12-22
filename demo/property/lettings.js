@@ -4,7 +4,7 @@
 (function () {
   'use strict'
   var host = document.getElementById('mail-list'); if (!host || !document.getElementById('listings-body')) return
-  var COMPANY = 'Harbour Lettings'
+  var COMPANY = window.SWX_WHO || 'Harbour Lettings'
   var TODAY = new Date()
 
   // Example listings. avail: days from today until the property is free.

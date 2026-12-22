@@ -9,7 +9,7 @@
   var TODAY = new Date()
   var PRACTICES = {
     dental: {
-      name: 'Baltā Zoba klīnika', dom: 'baltaiszobs', short: 'zobārsts', staff: [{ id: 'dr', name: 'dr. Anna Ozola', short: 'Ozola', role: 'Zobārste' }, { id: 'hy', name: 'Katrīna Meža', short: 'Katrīna', role: 'Higiēniste' }],
+      name: window.SWX_WHO || 'Baltā Zoba klīnika', dom: 'baltaiszobs', short: 'zobārsts', staff: [{ id: 'dr', name: 'dr. Anna Ozola', short: 'Ozola', role: 'Zobārste' }, { id: 'hy', name: 'Katrīna Meža', short: 'Katrīna', role: 'Higiēniste' }],
       treat: [
         { id: 'check', name: 'Pārbaude', mins: 30, price: 35, who: 'dr', note: 'Apskate un vajadzīgie rentgena uzņēmumi' },
         { id: 'hyg', name: 'Higiēna', mins: 30, price: 55, who: 'hy', note: 'Zobakmens noņemšana un pulēšana, padomi smaganām' },

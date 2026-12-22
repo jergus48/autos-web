@@ -192,5 +192,5 @@
   T.chips.forEach(function (c) { var b = el('button', 'chip', c); b.type = 'button'; b.addEventListener('click', function () { ask(c) }); chips.appendChild(b) })
   document.getElementById('c-form').addEventListener('submit', function (e) { e.preventDefault(); var i = document.getElementById('c-input'), v = i.value; i.value = ''; ask(v) })
   document.getElementById('c-input').placeholder = T.placeholder
-  addMsg('bot', fill(T.greet, { period: A.periodLabel(), n: A.T.docs.length }))
+  addMsg('bot', fill(T.greet, { period: A.periodLabel(), n: A.T.docs.length }).replace(/Kreda (Accounting|grāmatvedības|buhalterijos)/, function (m) { return window.SWX_WHO || m }))
 })()

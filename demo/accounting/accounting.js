@@ -6,7 +6,7 @@
   'use strict'
   var LANG = /^(lt|lv)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'en'
   var USD_EUR = 0.92, VAT_RATE = 21
-  var FIRM = LANG === 'lt' ? 'Kreda buhalterija' : LANG === 'lv' ? 'Kreda grāmatvedība' : 'Kreda Accounting'
+  var FIRM = window.SWX_WHO || (LANG === 'lt' ? 'Kreda buhalterija' : LANG === 'lv' ? 'Kreda grāmatvedība' : 'Kreda Accounting')
   var rules = { period: { y: 2026, m: 3 }, limit: 500, conf: 80, needVat: true }
 
   var COPY = {

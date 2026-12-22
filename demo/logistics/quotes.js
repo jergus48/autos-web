@@ -6,7 +6,7 @@
   'use strict'
   var host = document.getElementById('mail-list'); if (!host || !document.getElementById('rate-body')) return
   var LV = document.documentElement.lang === 'lv'
-  var COMPANY = LV ? 'Nova Kravas' : 'Northway Haulage'
+  var COMPANY = window.SWX_WHO || (LV ? 'Nova Kravas' : 'Northway Haulage')
   var TODAY = new Date()
 
   // postcode area (letters) -> zone, from a depot in the North West
