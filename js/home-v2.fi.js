@@ -606,22 +606,6 @@ window.HOME_L10N={"locale":"fi-FI","rx":{"angry":"hyvit|palaut|reklamaa|valitu|v
   $('#tryGo').addEventListener('click', run);
   $('#tryIn').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });
 
-  /* savings calculator */
-  const ins = ['cMsgs', 'cMin', 'cShare', 'cDays'].map(id => $('#' + id));
-  const shown = { h: 0 };
-  function calc() {
-    const [m, mi, sh, d] = ins.map(i => +i.value);
-    ins.forEach(i => i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%'));
-    $('#vMsgs').textContent = m; $('#vMin').textContent = mi; $('#vShare').textContent = sh + '%'; $('#vDays').textContent = d;
-    const perDay = m * mi * sh / 100 / 60, month = perDay * d, fte = month / 160;
-    $('#oDay').textContent = num(perDay); $('#oFte').textContent = num(fte);
-    $('#oBar').style.width = Math.min(100, fte / 3 * 100) + '%';
-    $('#oFormula').textContent = f("{m} x {mi} min x {sh} % x {d} päivää / 60 = {h} h. Kokoaikainen = 160 h kuukaudessa.", { m, mi, sh, d, h: Math.round(month) });
-    const from = shown.h, to = Math.round(month), t0 = performance.now();
-    const tick = now => { const p = Math.min(1, (now - t0) / 500); shown.h = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); $('#oHours').textContent = shown.h; if (p < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }
-  ins.forEach(i => i.addEventListener('input', calc)); calc();
 })();
 /* needs-a-person card: edit the draft reply, send it, show it again */
 (() => {
