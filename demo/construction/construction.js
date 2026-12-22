@@ -4,8 +4,8 @@
 // Around that: a week calendar the agent proposes site-visit slots from (and the visitor can book), a printable quotation, finish level and VAT options, time on site, a pipeline view.
 (function () {
   'use strict'
-  var LANG = document.documentElement.lang === 'lt' ? 'lt' : 'en'
-  var COMPANY = 'Nova Statyba'
+  var LANG = /^(lt|lv)$/.test(document.documentElement.lang) ? document.documentElement.lang : 'en'
+  var COMPANY = document.documentElement.lang === 'lv' ? 'Nova Būve' : 'Nova Statyba'
   var LIMIT = 15000, WASTE = 0.04, LOW = 0.92, HIGH = 1.12, VAT = 0.21
   var DEFAULT_RATES = { bathroom: 700, kitchen: 380, painting: 18, flooring: 45, roof: 85 }
   var JOB_ORDER = ['bathroom', 'kitchen', 'painting', 'flooring', 'roof']
@@ -87,6 +87,79 @@
           body: 'Hello,\n\nI would like a quote for renovating my kitchen, about 12 m², in Tallinn. We would like to start in June.\n\nKristjan' }
       ]
     },
+    lv: {
+      from: 'No', subject: 'Tēma', run: 'Palaist aģentu', rerun: 'Palaist vēlreiz', own: 'Jūsu pieprasījums', ownSubj: 'Ielīmējiet pieprasījumu',
+      idle: 'Gaida', busy: 'Strādā', done: 'Pabeigts',
+      sys: { mail: 'E-pasts', prices: 'Cenrādis', rules: 'Jūsu noteikumi', calendar: 'Kalendārs', sheet: 'Jobs.xlsx' },
+      jobs: {
+        bathroom: { name: 'Vannas istabas remonts', q: 'Cik m² ir vannas istabas platība?' },
+        kitchen: { name: 'Virtuves remonts', q: 'Cik m² ir virtuves platība?' },
+        painting: { name: 'Krāsošana', q: 'Cik liela ir krāsojamā platība (grīdas m²)?' },
+        flooring: { name: 'Jauns grīdas segums', q: 'Cik m² grīdas jānomaina?' },
+        roof: { name: 'Jumta darbi', q: 'Cik m² ir jumta platība?' },
+        extension: { name: 'Mājas piebūve', q: '' }
+      },
+      qWork: 'Kādus darbus vēlaties veikt (piemēram, vannas istabas vai virtuves remontu, krāsošanu, jaunu grīdu)?',
+      qPlace: 'Kurā pilsētā atrodas īpašums?',
+      sRead: 'Izlasīju pieprasījumu (no: {name})', sFound: 'Atrasts: {parts}', sMissing: 'Trūkst: {parts}',
+      mWork: 'darbu veids', mArea: 'platība', mPlace: 'pilsēta',
+      sPrice: 'Aprēķināju darbu cenu pēc jūsu cenrāža: {total}', sNoPrice: 'Informācijas nepietiek, lai aprēķinātu cenu', sTime: 'Aplēsu darbu ilgumu objektā: apmēram {n} darba dienas',
+      sRules: 'Pārbaudīju jūsu noteikumus: apkalpotā teritorija, tāmes limits', sOutside: 'Ārpus jūsu apkalpotās teritorijas ({place})', sBig: 'Pārāk liels darbs, lai cenu nosauktu e-pastā: vajadzīga objekta apskate',
+      sCal: 'Pārbaudīju jūsu kalendāru: apskatei brīvi laiki {s1} un {s2}', sCalNone: 'Pārbaudīju jūsu kalendāru: šonedēļ brīvu laiku nav',
+      sSheet: 'Pievienoju pieprasījumu failam Jobs.xlsx', sDraft: 'Sagatavoju atbildi jūsu apstiprināšanai',
+      estimate: 'Tāme', waste: 'Būvgružu izvešana un uzkopšana', rangeLine: 'Tāme', prelimTag: 'provizoriska', timeOnSite: 'Darbu ilgums', daysN: 'apmēram {n} darba dienas',
+      vatEx: 'bez PVN', vatIn: 'ar PVN',
+      summary: {
+        quote: 'Tāme gatava: no {low} līdz {high} ({vat}). Tā atbilst jūsu noteikumiem, tāpēc atbildi var nosūtīt, tiklīdz to apstiprināsiet.',
+        questions: 'Cenai informācijas nepietiek. Aģents pirms tāmes pajautā, kā trūkst.',
+        visit: 'Darbs ir pārāk liels, lai cenu nosauktu e-pastā. Aģents piedāvā bezmaksas objekta apskati.',
+        declined: 'Ārpus jūsu apkalpotās teritorijas. Aģents uzraksta pieklājīgu atteikumu.'
+      },
+      missing: 'Jautājumi, ko uzdod aģents', reply: 'Atbilde klientam', to: 'Kam', approve: 'Apstiprināt un nosūtīt', edit: 'Labot', editDone: 'Pabeigt labošanu',
+      toast: 'Īstā sistēmā šī atbilde tagad tiktu nosūtīta.',
+      status: { quote: 'Tāme gatava', questions: 'Nosūtīti jautājumi', visit: 'Objekta apskate', declined: 'Atteikts', booked: 'Apskate pieteikta' },
+      next: { quote: 'Gaidām klientu', questions: 'Gaidām atbildes', visit: 'Pieteikt apskati', declined: 'Slēgts, cita teritorija', booked: 'Apskate: {slot}' },
+      head: ['#', 'Klients', 'Darbi', 'Vieta', 'Platība', 'Tāme', 'Statuss', 'Nākamais solis'],
+      emptyRow: 'Pieprasījumu vēl nav. Palaidiet aģentu kādai vēstulei.', visitCell: 'pēc apskates', noneCell: 'nav',
+      subj: 'Re: ', unitPer: 'par m²', reset: 'Atjaunot cenas',
+      optFinish: 'Apdares līmenis', optStd: 'Standarta', optPrem: 'Premium (+25%)', optVat: 'Rādīt cenas ar PVN 21%',
+      days: ['Pirmdiena', 'Otrdiena', 'Trešdiena', 'Ceturtdiena', 'Piektdiena'], dayHead: ['P', 'O', 'T', 'C', 'Pk'],
+      calFree: 'brīvs', calBusy: 'aizņemts', calProp: 'piedāvāts', calMine: 'Apskate: {who}', calTitleAria: 'Objektu apskašu kalendārs',
+      bookedToast: 'Apskate pieteikta: {slot}. Īstā sistēmā klients saņem apstiprinājumu un jūsu kalendārs tiek atjaunots.',
+      quoteBtn: 'Atvērt tāmi kā dokumentu', quoteTitle: 'Provizoriska tāme', qRef: 'Numurs', qDate: 'Datums', qValid: 'Derīga līdz', qFor: 'Sagatavota',
+      qItem: 'Pozīcija', qArea: 'Platība', qAmount: 'Summa', qSub: 'Starpsumma', qVatL: 'PVN 21%', qTot: 'Kopā', qFinish: 'Apdares līmenis', qPrint: 'Drukāt vai saglabāt PDF', qClose: 'Aizvērt',
+      qNotes: ['Šī ir provizoriska tāme, kas sagatavota pēc jūsu pieprasījuma. Galīgo cenu apstiprinām pēc bezmaksas objekta apskates.', 'Cenās iekļauts darbs un standarta materiāli.', 'Nav iekļauts: būvatļaujas, mēbeles un sadzīves tehnika.', 'Derīga 30 dienas.'],
+      kpiN: 'pieprasījumi', kpiQ: 'gatavas tāmes', kpiV: 'apskates', kpiP: 'darbu vērtība (bez PVN)', viewTable: 'Tabula', viewBoard: 'Tāfele',
+      colQuote: 'Tāme gatava', colAsk: 'Gaidām klientu', colVisit: 'Apskate', colClosed: 'Slēgti',
+      reply_: {
+        hello: 'Labdien!', bye: 'Ar cieņu',
+        thanks: 'Paldies par jūsu pieprasījumu.',
+        quoteIntro: 'Pēc jūsu aprakstītā mūsu provizoriskā tāme ir šāda:', place: 'Vieta', finish: 'Apdares līmenis: premium', daysLine: 'Paredzamais darbu ilgums: apmēram {n} darba dienas.',
+        total: 'Tāme: no {low} līdz {high} ({vat})',
+        budgetOk: 'Tas iekļaujas jūsu budžetā ({budget}).',
+        budgetClose: 'Jūsu budžets ({budget}) ir šajā diapazonā, tāpēc darbus varam plānot tā, lai to nepārsniegtu.',
+        budgetLow: 'Jūsu budžets ({budget}) ir mazāks par šo tāmi. Varam apsvērt mazāku darbu apjomu, piemēram, saglabāt esošo aprīkojumu, lai tam pietuvotos.',
+        timeDate: 'Jūs minējāt „{t}“, tāpēc pārbaudīsim savu kalendāru.', timeSeason: 'Jūs minējāt „{t}“, tāpēc varam plānot darbus uz to laiku.', timeFlex: 'Steigas nav, tāpēc darbus varam ieplānot mierīgākā periodā.',
+        next: 'Ja piedāvājums jums der, atbildiet uz šo e-pastu, un mēs pieteiksim bezmaksas objekta apskati, lai apstiprinātu cenu un vienotos par sākuma datumu.',
+        qIntro: 'Lai nosauktu cenu, mums vajag nedaudz vairāk informācijas:',
+        prelim: 'Par līdz šim aprakstītajiem darbiem provizoriskā tāme ir no {low} līdz {high} ({vat}). Galīgā cena būs atkarīga no jūsu atbildēm.',
+        visit: 'Šāda apjoma darbu cena ir atkarīga no pamatiem, projekta un atļaujām, tāpēc to nenosaucam e-pastā. Labprāt bez maksas apskatīsim objektu. Brīvi ir šādi laiki:',
+        which: 'Kurš jums der vislabāk?',
+        declined: 'Diemžēl strādājam tikai Rīgā, Jūrmalā, Jelgavā, Liepājā un Daugavpilī, tāpēc šo darbu nevaram uzņemties. Lai projekts izdodas!'
+      },
+      samples: [
+        { id: 's1', fromName: 'Anna Kalniņa', fromEmail: 'anna.kalnina@example.com', subject: 'Vannas istabas remonts Rīgā', time: '08:42',
+          body: 'Labdien!\n\nNopirkām dzīvokli Rīgā (Purvciemā) un vēlamies pilnībā pārtaisīt vannas istabu: jaunas flīzes, tualetes pods, duša, santehnika un elektrība. Vannas istaba ir apmēram 5,5 m². Gribētu, lai darbi ir pabeigti līdz aprīļa beigām. Mūsu budžets ir ap 4500 EUR. Ja noder, varu atsūtīt foto.\n\nPaldies,\nAnna' },
+        { id: 's2', fromName: 'Toms Bērziņš', fromEmail: 'toms.b@example.com', subject: 'Mājas krāsošana un jauna grīda', time: '09:15',
+          body: 'Sveiki!\n\nVajag pārkrāsot visu māju un viesistabā nomainīt grīdu. Māja ir Jelgavā, tās platība ir 120 m². Viesistaba ir diezgan liela, neesmu to mērījis. Steigas nav, varbūt vasarā.\n\nToms' },
+        { id: 's3', fromName: 'Mārtiņš Ozols', fromEmail: 'martins.o@example.com', subject: 'Piebūve mūsu mājai', time: '10:03',
+          body: 'Labdien!\n\nVēlamies savai mājai pie Jūrmalas uzcelt apmēram 30 m² piebūvi: divas istabas un vannas istabu. Vai jūs to darāt, un cik tas maksātu?\n\nMārtiņš' },
+        { id: 's4', fromName: 'Jānis', fromEmail: 'janis@example.com', subject: 'Remonta cena?', time: '11:20',
+          body: 'Sveiki, cik maksātu manas mājas remonts?\n\nPaldies,\nJānis' },
+        { id: 's5', fromName: 'Kristjan Tamm', fromEmail: 'kristjan@example.ee', subject: 'Virtuves remonts Tallinā', time: '12:05',
+          body: 'Labdien!\n\nVēlos saņemt tāmi virtuves remontam Tallinā, apmēram 12 m². Darbus gribētu sākt jūnijā.\n\nKristjan' }
+      ]
+    },
     lt: {
       from: 'Nuo', subject: 'Tema', run: 'Paleisti agentą', rerun: 'Paleisti iš naujo', own: 'Jūsų užklausa', ownSubj: 'Įklijuokite užklausą',
       idle: 'Laukia', busy: 'Dirba', done: 'Baigta',
@@ -162,27 +235,33 @@
     }
   }
   var T = COPY[LANG], R = T.reply_
-  var nf = new Intl.NumberFormat(LANG === 'lt' ? 'lt-LT' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+  var nf = new Intl.NumberFormat(LANG === 'lt' ? 'lt-LT' : LANG === 'lv' ? 'lv-LV' : 'en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
   function fmt(n) { return nf.format(Math.round(n)) }
-  function fmtArea(a) { return LANG === 'lt' ? String(a).replace('.', ',') + ' kv. m' : a + ' m²' }
+  function fmtArea(a) { return LANG === 'lt' ? String(a).replace('.', ',') + ' kv. m' : LANG === 'lv' ? String(a).replace('.', ',') + ' m²' : a + ' m²' }
   function round10(n) { return Math.round(n / 10) * 10 }
   function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m }) }
   function pad(n) { return (n < 10 ? '0' : '') + n }
 
   // ---- reading the email ----
   var JOBS = {
-    bathroom: { kw: /bathroom|shower|toilet|\bwc\b|vonios|vonia|dušo|dušas|tualet/, hint: /bathroom|shower|toilet|vonios|vonia|dušo|dušas|tualet/ },
+    bathroom: { kw: /bathroom|shower|toilet|\bwc\b|vonios|vonia|dušo|dušas|tualet|vannas|dušā|duša/, hint: /bathroom|shower|toilet|vonios|vonia|dušo|dušas|tualet|vannas|duša/ },
     kitchen: { kw: /kitchen|virtuv/, hint: /kitchen|virtuv/ },
-    painting: { kw: /paint|dažy|dažym|dažo/, hint: /house|flat|apartment|home|whole|walls|paint|nam[aąoų]|butas|buto|butą|visą|sien|dažy|dažym/ },
-    flooring: { kw: /\bfloor|laminate|parquet|grind|parket/, hint: /floor|living|room|hall|laminate|grind|svetain|kambar|salon/ },
-    roof: { kw: /\broof|stog/, hint: /roof|stog/ },
-    extension: { kw: /extension|priestat/, hint: /extension|priestat/ }
+    painting: { kw: /paint|dažy|dažym|dažo|krāso/, hint: /house|flat|apartment|home|whole|walls|paint|nam[aąoų]|butas|buto|butą|visą|sien|dažy|dažym|māj|dzīvok|krāso/ },
+    flooring: { kw: /\bfloor|laminate|parquet|grind|parket|grīd|lamināt/, hint: /floor|living|room|hall|laminate|grind|svetain|kambar|salon|grīd|viesistab|lamināt/ },
+    roof: { kw: /\broof|stog|jumt/, hint: /roof|stog|jumt/ },
+    extension: { kw: /extension|priestat|piebūv/, hint: /extension|priestat|piebūv/ }
   }
   var PLACES = [
     { re: /vilni/, name: 'Vilnius', ok: true }, { re: /kaun/, name: 'Kaunas', ok: true }, { re: /klaipėd|klaiped/, name: 'Klaipėda', ok: true },
     { re: /šiaul|siaul/, name: 'Šiauliai', ok: true }, { re: /panevėž|panevez/, name: 'Panevėžys', ok: true },
     { re: /alyt/, name: 'Alytus', ok: false }, { re: /tallin|talin/, name: 'Tallinn', ok: false }, { re: /\briga\b|rygo|rygoj/, name: 'Riga', ok: false }
   ]
+  if (LANG === 'lv') PLACES = [
+    { re: /rīg|\briga\b/, name: 'Rīga', ok: true }, { re: /jūrmal|jurmal/, name: 'Jūrmala', ok: true }, { re: /jelgav/, name: 'Jelgava', ok: true },
+    { re: /liepāj|liepaj/, name: 'Liepāja', ok: true }, { re: /daugavpil/, name: 'Daugavpils', ok: true },
+    { re: /ventspil/, name: 'Ventspils', ok: false }, { re: /tallin|talin/, name: 'Tallina', ok: false }, { re: /viļņ|vilni/, name: 'Viļņa', ok: false }
+  ]
+  var RE_DATE_LV = /((?:līdz\s+)?(?:janvār|februār|mart|aprīl|maij|jūnij|jūlij|august|septembr|oktobr|novembr|decembr)\S*(?:\s+(?:beigām|beigās|vidum|vidū|sākumam|sākumā))?)/i
   var MONTH_EN = 'january|february|march|april|may|june|july|august|september|october|november|december'
   var MONTH_LT = 'sausi|vasari|kov[oąa]|balandž|gegužė|birželi|liepos|liepą|rugpjūč|rugsėj|spal(?:io|į)|lapkrič|gruod'
   var RE_DATE_EN = new RegExp('\\b((?:by|before|until|in|start in|from)\\s+(?:the\\s+)?(?:(?:end|middle|beginning) of\\s+)?(?:' + MONTH_EN + '))\\b', 'i')
@@ -207,12 +286,14 @@
     var deadline = null, m
     if ((m = text.match(RE_DATE_EN)) && LANG === 'en') deadline = { text: m[1], kind: 'date' }
     else if ((m = text.match(RE_DATE_LT)) && LANG === 'lt') deadline = { text: m[1], kind: 'date' }
+    else if (LANG === 'lv' && (m = text.match(RE_DATE_LV))) deadline = { text: m[1].replace(/[.,!]+$/, ''), kind: 'date' }
+    else if (LANG === 'lv' && (m = low.match(/(pavasar[a-zāī]*|vasar[āa][a-z]*|ruden[a-zī]*|ziem[āa])/))) deadline = { text: m[1], kind: 'season' }
     else if ((m = low.match(/\b(summer|spring|autumn|winter)\b/))) deadline = { text: m[1], kind: 'season' }
     else if ((m = low.match(/(vasar[ąa]|pavasar\S*|ruden\S*|žiem\S*)/))) deadline = { text: m[1], kind: 'season' }
-    else if (/no rush|not in a hurry|flexible|nesiskub|neskub/.test(low)) deadline = { text: '', kind: 'flex' }
+    else if (/no rush|not in a hurry|flexible|nesiskub|neskub|steigas nav|nesteidz/.test(low)) deadline = { text: '', kind: 'flex' }
     var bm = text.match(/€\s?(\d{1,3}(?:[\s .,]\d{3})+|\d{3,6})|(\d{1,3}(?:[\s .,]\d{3})+|\d{3,6})\s*(?:eur|€|euro)/i)
     var budget = bm ? parseInt((bm[1] || bm[2]).replace(/\D/g, ''), 10) : null
-    return { jobs: jobs, place: place, deadline: deadline, budget: budget, photos: /photo|picture|nuotrauk/i.test(low) }
+    return { jobs: jobs, place: place, deadline: deadline, budget: budget, photos: /photo|picture|nuotrauk|foto|bild/i.test(low) }
   }
 
   // ---- options, pricing and the decision ----
@@ -432,7 +513,7 @@
   // ---- the quotation document ----
   function openQuote(s, a, est, d, n) {
     var old = $('.quote-modal'); if (old) old.remove()
-    var today = new Date(), until = new Date(today.getTime() + 30 * 86400000), loc = LANG === 'lt' ? 'lt-LT' : 'en-GB'
+    var today = new Date(), until = new Date(today.getTime() + 30 * 86400000), loc = LANG === 'lt' ? 'lt-LT' : LANG === 'lv' ? 'lv-LV' : 'en-GB'
     var modal = el('div', 'quote-modal'), sheet = el('div', 'quote-sheet'); modal.appendChild(sheet)
     var h = el('div', 'q-head'); h.appendChild(el('b', 'q-co', COMPANY)); h.appendChild(el('span', null, T.quoteTitle)); sheet.appendChild(h)
     var meta = el('div', 'q-meta')
@@ -494,7 +575,7 @@
     if (current < T.samples.length) s = T.samples[current]
     else {
       var txt = (ownText || '').trim()
-      if (txt.length < 15) { showToast(LANG === 'lt' ? 'Įklijuokite užklausos tekstą.' : 'Paste the text of an enquiry first.'); return }
+      if (txt.length < 15) { showToast(LANG === 'lt' ? 'Įklijuokite užklausos tekstą.' : LANG === 'lv' ? 'Vispirms ielīmējiet pieprasījuma tekstu.' : 'Paste the text of an enquiry first.'); return }
       s = { id: 'own', fromName: T.own, fromEmail: 'customer@example.com', subject: T.ownSubj, body: txt }
     }
     busy = true; runBtn.disabled = true; stepsEl.textContent = ''; resultBody.textContent = ''; resetSys()
