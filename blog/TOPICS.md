@@ -45,7 +45,7 @@
 [done 2026-12-19 clean-up-messy-customer-list] How to clean up a messy customer list before automating anything
 [done 2026-12-21 what-ai-agent-should-never-do-alone] What an AI agent should never do without asking a person first
 [done 2026-12-22 automate-tenant-maintenance-requests] How to automate tenant and maintenance requests for a small property manager
-How to automate job sheets and quotes for tradespeople
+[done 2026-12-23 automate-job-sheets-quotes-tradespeople] How to automate job sheets and quotes for tradespeople
 How to test an automation before it touches real customers
 How to automate translation of routine customer emails for an EU business
 How to back up and export your data before connecting new tools
