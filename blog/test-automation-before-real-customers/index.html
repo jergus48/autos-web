@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to test an automation before it touches customers | Swiftrix</title>
+  <meta name="description" content="Test an automation on copies of past work, then let it draft while a person sends, then go live in small steps. Here is what to check at each stage.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/test-automation-before-real-customers">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/test-automation-before-real-customers">
+  <meta property="og:title" content="How to test an automation before it touches customers | Swiftrix">
+  <meta property="og:description" content="Test an automation on copies of past work, then let it draft while a person sends, then go live in small steps. Here is what to check at each stage.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to test an automation before it touches customers","description":"Test an automation on copies of past work, then let it draft while a person sends, then go live in small steps. Here is what to check at each stage.","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":"https://www.swiftrix.eu/blog/test-automation-before-real-customers","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>How to test an automation before it touches customers</h1>
+        <p class="meta"><time datetime="2026-12-24">24 December 2026</time> · 5 min read · automation, testing, AI agents</p>
+      </header>
+      <div class="prose">
+<p>Test an automation in three stages: run it on copies of past work, then let it prepare drafts that a person checks and sends, then let it act alone on a small, low-risk part of the job. Move to the next stage only when you have looked at the results and understand every mistake.</p>
+<p>You do not need a technical background for this. The person who does the task today is usually the best tester, because they know what a wrong answer looks like.</p>
+<h2 id="what-should-you-agree-before-testing-starts">What should you agree before testing starts?</h2>
+<p>Write down what &quot;correct&quot; means. For an automation that enters orders, that might be: right customer, right products, right quantities, right delivery address, and nothing entered twice.</p>
+<p>Then sort the possible mistakes into two groups. Some are annoying, such as a missing order reference. Others are serious, such as sending one customer's prices to another. A few annoying mistakes may be acceptable at first. A serious one should stop the launch until you know the cause and have fixed it.</p>
+<h2 id="how-do-you-test-without-contacting-real-customers">How do you test without contacting real customers?</h2>
+<p>Keep the test separate from the real thing. In practice that means:</p>
+<ul><li><strong>Use a test account or a copy.</strong> Many accounting, CRM and webshop tools offer a test or demo company. If yours does not, work on a copy of the spreadsheet or on clearly marked test records.</li><li><strong>Redirect every outgoing message.</strong> During testing, all emails and texts should go to your own address, whatever the customer record says. Ask for this to be one setting for the whole system.</li><li><strong>Check what else is connected.</strong> Creating a test order may also trigger a stock change, a courier booking or an automatic confirmation from another tool. List these side effects before the first run.</li><li><strong>Take a backup</strong> of anything the automation will be able to change.</li></ul>
+<p>Be careful with real customer data in tests. Use only what you need, limit who can see it and delete the copies afterwards. Our post on <a href="/blog/gdpr-checks-before-connecting-tools">GDPR checks before connecting tools</a> covers the questions to ask.</p>
+<h2 id="which-examples-should-you-test-with">Which examples should you test with?</h2>
+<p>Real past cases are better than invented ones. When people make up examples, they tend to write tidy ones, and customers do not write tidy emails.</p>
+<p>Take a batch of recent work where you already know the right result. Run it through and compare the output with what your team did. Include ordinary cases, then add the awkward ones on purpose:</p>
+<ul><li>An email with two orders in it, or an order and a complaint</li><li>A missing quantity, address or customer number</li><li>A customer who exists twice in your system</li><li>A photo of a handwritten note, or a poor scan</li><li>A message in another language</li><li>A change to an order that was already sent</li><li>The same message arriving twice</li><li>A very large order, a zero or a negative amount</li></ul>
+<p>If the team says &quot;that only happens now and then&quot;, put it in the test. Rare cases are the ones nobody remembers to mention at the start of a project.</p>
+<h2 id="what-if-one-of-the-connected-tools-is-down">What if one of the connected tools is down?</h2>
+<p>Test this too. Ask whoever builds the automation to show you what happens when the accounting software does not respond, a password has expired or a file is missing.</p>
+<p>A good answer has three parts: the work is not lost, a named person gets a message, and running it again does not create duplicates. A bad answer is silence. An automation that quietly stops can do more harm than one that fails loudly, because everyone assumes the work is being done.</p>
+<h2 id="why-should-it-draft-before-it-sends">Why should it draft before it sends?</h2>
+<p>Old cases only show how it handles the past. The next stage is to run it on today's work, with a person approving each result before anything leaves the building. The automation prepares the reply, the order or the invoice. Your colleague checks it, corrects it if needed and presses send.</p>
+<p>Keep a simple log of the corrections: what was wrong and what it should have been. After a while you will see a pattern. Perhaps one supplier's layout always confuses it, or it misreads delivery dates. Those are specific things to fix.</p>
+<p>This stage matters most for AI agents. An ordinary rule-based automation should give the same result for the same input. An AI agent may word things differently each time, and it can be wrong in a confident tone. Test the same case more than once, and check that it hands unclear cases to a person when it should.</p>
+<h2 id="when-is-it-ready-to-go-live">When is it ready to go live?</h2>
+<p>There is no universal number of test cases. It is reasonable to go ahead when:</p>
+<ul><li>The recent corrections are small and you understand them</li><li>No serious mistake has appeared since the last change</li><li>The awkward cases are handled or passed to a person</li><li>Someone is named as responsible, and knows how to switch it off</li><li>You know how to undo what it does</li></ul>
+<p>Then start small. Pick one type of request, one supplier or a few customers who know you well. Leave high-value and sensitive cases with people. Check everything at first, then a sample.</p>
+<p>Avoid launching just before a holiday, at month end or in your busiest week. You want somebody at their desk with time to look.</p>
+<h2 id="do-you-need-to-test-again-later">Do you need to test again later?</h2>
+<p>Yes, whenever something changes: a new price list format, an update to a connected tool, new instructions for an AI agent. Keep your batch of test cases, awkward ones included, and run it again after each change. It takes much less effort the second time, and it catches the case where fixing one problem brings back another.</p>
+<h2 id="how-much-testing-is-enough">How much testing is enough?</h2>
+<p>Match it to the damage a mistake could do. An internal reminder that lands in your own inbox needs a quick check. Anything that sends money, prices, legal text or personal data needs all three stages.</p>
+<p>If a task happens so rarely that you cannot collect a handful of past examples, it may not be worth automating yet. A checklist will probably serve you better.</p>
+<p>To see how an AI agent behaves before you connect anything of your own, try the <a href="/demo">live demo</a> and give it a few awkward requests. If you have an automation in mind and want to talk through how to test it, you can <a href="https://cal.com/swiftrix" rel="noopener" target="_blank">book a short call with Swiftrix</a>.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/automate-job-sheets-quotes-tradespeople"><span class="pdate">23 December 2026</span><h3>How to automate job sheets and quotes for tradespeople</h3><p>Tradespeople can write job details once and reuse them for the quote, job sheet and invoice. Here is how to set it up and what to keep in your own hands.</p></a><a class="pcard" href="/blog/automate-tenant-maintenance-requests"><span class="pdate">22 December 2026</span><h3>How to automate tenant and maintenance requests</h3><p>Collect every tenant request in one list, sort it by urgency, send it to the right contractor and keep the tenant updated, with a person deciding the hard cases.</p></a><a class="pcard" href="/blog/what-ai-agent-should-never-do-alone"><span class="pdate">21 December 2026</span><h3>What an AI agent should never do without asking a person</h3><p>An AI agent should ask a person before it moves money, makes promises, deletes records, contacts new people or acts on a guess. Here is how to draw the line.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>
