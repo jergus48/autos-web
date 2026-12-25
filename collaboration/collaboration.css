@@ -38,7 +38,7 @@ section.block { padding-top: 84px; }
   color: var(--accent); opacity: .22;
 }
 
-/* the 35% panel */
+/* the 40% + 20% panel */
 .earn {
   display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 36px; align-items: center; text-align: left;
   margin-top: 36px; padding: 36px; border-radius: 28px; background: var(--surface); border: 1px solid var(--border);
@@ -50,6 +50,7 @@ section.block { padding-top: 84px; }
   color: var(--accent); letter-spacing: -.02em;
 }
 .earn-big span { display: block; margin-top: 10px; color: var(--muted); font-size: 16px; text-wrap: balance; }
+.earn-big b.more { margin-top: 26px; font-size: clamp(48px, 6vw, 72px); color: var(--text); }
 @media (max-width: 760px) { .earn { grid-template-columns: 1fr; padding: 26px 20px; gap: 22px; } }
 
 /* tick lists (earnings, terms) */
