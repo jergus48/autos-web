@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to match duplicate customers across two systems | Swiftrix</title>
+  <meta name="description" content="Link the same customer in your CRM and accounting software with a matching table, merge only true duplicates, and decide which system wins for each field.">
+  <link rel="canonical" href="https://www.swiftrix.eu/blog/match-duplicate-customers-across-two-systems">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.swiftrix.eu/blog/match-duplicate-customers-across-two-systems">
+  <meta property="og:title" content="How to match duplicate customers across two systems | Swiftrix">
+  <meta property="og:description" content="Link the same customer in your CRM and accounting software with a matching table, merge only true duplicates, and decide which system wins for each field.">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="alternate" type="application/rss+xml" title="Swiftrix blog" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to match duplicate customers across two systems","description":"Link the same customer in your CRM and accounting software with a matching table, merge only true duplicates, and decide which system wins for each field.","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://www.swiftrix.eu/blog/match-duplicate-customers-across-two-systems","author":{"@type":"Organization","name":"Swiftrix","url":"https://www.swiftrix.eu"},"publisher":{"@type":"Organization","name":"Swiftrix","logo":{"@type":"ImageObject","url":"https://www.swiftrix.eu/assets/images/swiftrixLogo.png"}}}</script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a href="/blog">All posts</a>
+      <a data-site="" href="/">Our services</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap post">
+    <p class="crumbs"><a href="/blog">Blog</a></p>
+    <article>
+      <header class="post-head">
+        <h1>How to match duplicate customers across two systems</h1>
+        <p class="meta"><time datetime="2026-12-29">29 December 2026</time> · 5 min read · customer data, integrations, data entry, CRM</p>
+      </header>
+      <div class="prose">
+<p>To sort out customers who appear in two systems, export both lists, match them on something specific such as a VAT number or billing email, and record each pair in a small matching table. In most cases you should link the two records, not merge them: only true duplicates inside the same system need merging.</p>
+<p>That distinction saves a lot of work, and prevents some damage that is hard to undo.</p>
+<h2 id="what-is-the-difference-between-linking-and-merging">What is the difference between linking and merging?</h2>
+<p>Suppose Murphy Joinery is in your CRM as customer 1182 and in your accounting software as M045. That is not a mistake. Each system needs its own record. What is missing is a note saying that 1182 and M045 are the same company. Adding that note is <strong>linking</strong>.</p>
+<p>Now suppose the CRM also has &quot;Murphy Joinery Ltd&quot; as customer 2310. That is a real duplicate, and the two CRM records should become one. That is <strong>merging</strong>.</p>
+<p>Linking is easy to reverse: you delete the note. Merging often is not, because orders, notes and emails move to the surviving record and may be impossible to separate later.</p>
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+<p>Export both lists on the same day, including each system's own customer number. Keep an untouched copy of each. Include the date of the last order or invoice if you can, because it helps you decide which records matter.</p>
+<p>Then make the fields comparable in your working copy. Put emails in lower case, remove spaces from phone numbers and VAT numbers, and use one spelling for each country. If the lists are in poor shape, start with our post on <a href="/blog/clean-up-messy-customer-list">cleaning up a messy customer list</a>.</p>
+<h2 id="which-fields-should-you-match-on">Which fields should you match on?</h2>
+<p>Go from the strongest evidence to the weakest, and take each matched pair out of the pile before the next round:</p>
+<ol><li><strong>An existing reference.</strong> Sometimes one system already holds the other's number, perhaps in a notes field or from an old import.</li><li><strong>VAT or company registration number.</strong> Strong evidence for business customers, although several branches can share one.</li><li><strong>Billing email.</strong> Good for a person's own address, weaker for a shared one. An accountant or a head office may use one address for several companies.</li><li><strong>Phone number together with postcode.</strong> Useful when one of them alone would not be enough.</li><li><strong>Similar name.</strong> Only a hint. Treat it as a question for a person, never as an answer.</li></ol>
+<p>In a spreadsheet, a lookup formula can handle the exact matches in the first three rounds. Similar names need more: ignoring endings such as Ltd, UAB or GmbH helps, and an AI agent can suggest likely pairs with a reason for each. It should suggest only. &quot;Baltic Wood&quot; and &quot;Baltic Woods&quot; may be a typing error or two competing firms.</p>
+<h2 id="what-should-the-matching-table-look-like">What should the matching table look like?</h2>
+<p>Keep it simple, with one row for each pair:</p>
+<ul><li>The customer number in system A.</li><li>The customer number in system B.</li><li>How they were matched: VAT number, email, by hand.</li><li>Who confirmed it, and when.</li><li>A status: confirmed, to check, or no match.</li></ul>
+<p>Record the &quot;not the same&quot; decisions too. Otherwise the same two names will come up for checking every time.</p>
+<p>The table will also show you where the link is not one to one. A group with one CRM record may have three accounts in the accounting software, one for each company it wants invoiced. That can be correct, so do not force the records together.</p>
+<p>If either system has a spare field for an external reference, copy the other system's number into it. A later integration can use it.</p>
+<h2 id="how-do-you-merge-true-duplicates-safely">How do you merge true duplicates safely?</h2>
+<p>Work inside one system at a time, and use its own merge function if it has one. Before you confirm, check four things:</p>
+<ul><li><strong>Which record survives.</strong> Usually the one with the invoices, the orders or the link to the other system.</li><li><strong>What happens to the history.</strong> Try it on a test customer first and see where the notes, attachments and open orders end up.</li><li><strong>Conflicting details.</strong> Two addresses may mean the customer moved, or that one is for deliveries.</li><li><strong>Contact preferences.</strong> If one record says &quot;do not contact&quot;, the surviving record must say so too.</li></ul>
+<p>Take extra care in the accounting software. Issued invoices are part of your legal records, and some packages do not let you merge or delete a customer with transactions. Making the spare account inactive is often the safer choice. Ask your accountant if you are unsure.</p>
+<p>Update the matching table straight after each merge, so that nothing points to a record that no longer exists.</p>
+<h2 id="which-system-wins-when-the-details-differ">Which system wins when the details differ?</h2>
+<p>Once the records are linked, you will see the disagreements: a new phone number in the CRM, an old one in accounts. Do not pick one winner for everything. Decide field by field.</p>
+<p>A common split is that the accounting software owns the legal name, VAT number and billing address, while the CRM owns contact people, phone numbers and sales notes. Write the rule down, because any automatic sync will need exactly this list.</p>
+<p>Be wary of &quot;the newest change wins&quot;. It sounds fair, but it lets a careless edit in one system overwrite a checked detail in the other.</p>
+<h2 id="how-do-you-stop-new-duplicates">How do you stop new duplicates?</h2>
+<p>Choose one place where new customers are created, and let the other system receive them from there. An integration can create the second record and save both numbers at the same moment, so the link exists from day one. It should look for an existing customer first and send uncertain cases to a person.</p>
+<p>If you are not ready for that, a monthly check of new customers without a row in the matching table catches most gaps while they are still easy to fix.</p>
+<h2 id="when-is-it-not-worth-doing">When is it not worth doing?</h2>
+<p>If you have a few dozen active customers, two people can match the lists by hand in one sitting. If one of the systems is about to be replaced, match only the customers you intend to move. And if nobody ever needs to see information from both systems together, two unlinked lists may cause no real trouble.</p>
+<p>Otherwise, start with the customers you invoiced this year. They are the ones where a mix-up costs you something, and the list is much shorter than the full history.</p>
+<p>If you want the two systems to stay matched without manual checks, you can <a href="https://cal.com/swiftrix" rel="noopener" target="_blank">book a short call with Swiftrix</a>.</p>
+      </div>
+    </article>
+    <section class="cta post-cta">
+      <span class="sec-badge"><i></i>Swiftrix</span>
+      <h2>Have repetitive work you would like off your desk?</h2>
+      <p>Swiftrix builds automations and AI agents for businesses. Book a short call and we will tell you honestly whether it is worth automating.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Book a call</a><a class="btn btn-ghost" href="/demo">Try the live agent demo</a></div>
+    </section>
+    <section class="more-posts"><h2>More from the blog</h2><div class="plist"><a class="pcard" href="/blog/track-staff-certificates-expiry-dates"><span class="pdate">28 December 2026</span><h3>How to track staff certificates and expiry dates automatically</h3><p>Keep every staff certificate in one register, send reminders early enough to book a renewal, and have a person check each new document before it counts.</p></a><a class="pcard" href="/blog/back-up-data-before-connecting-tools"><span class="pdate">27 December 2026</span><h3>How to back up your data before connecting new tools</h3><p>Export every system the new tool can change, include attachments and settings, then prove you can restore a record. A practical checklist for small offices.</p></a><a class="pcard" href="/blog/automate-translation-customer-emails"><span class="pdate">25 December 2026</span><h3>How to automate translation of routine customer emails</h3><p>Translate incoming customer emails automatically, reply from approved templates in each language, and keep contracts, complaints and legal text with people.</p></a></div></section>
+  </main>
+  <footer>© 2026 Swiftrix · <a data-site="" href="/">swiftrix.eu</a> · <a href="/blog">Blog</a></footer>
+  <script src="/js/pages.js" defer></script>
+</body>
+</html>
