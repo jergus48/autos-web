@@ -50,7 +50,7 @@
 [done 2026-12-25 automate-translation-customer-emails] How to automate translation of routine customer emails for an EU business
 [done 2026-12-27 back-up-data-before-connecting-tools] How to back up and export your data before connecting new tools
 [done 2026-12-28 track-staff-certificates-expiry-dates] How to automate certificate and compliance document tracking for staff
-How to find and merge duplicate customer records across two systems
+[done 2026-12-29 match-duplicate-customers-across-two-systems] How to find and merge duplicate customer records across two systems
 How to automate meeting notes and follow-up tasks without losing the details
 How to automate price list updates from suppliers
 How to match bank payments to invoices automatically
