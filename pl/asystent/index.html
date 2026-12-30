@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asystent AI | Swiftrix</title>
+  <meta name="description" content="Opisz problem w swojej firmie. Asystent AI podpowie, jak może go rozwiązać automatyzacja lub agent AI, i przygotuje mail do naszego zespołu. Rozmowę umówisz od razu na tej stronie.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Asystent AI | Swiftrix">
+  <meta property="og:description" content="Powiedz, co Cię spowalnia, a podpowiemy, jak to naprawić.">
+  <link rel="canonical" href="https://www.swiftrix.eu/pl/asystent">
+  <link rel="alternate" hreflang="en" href="https://www.swiftrix.eu/assistant">
+  <link rel="alternate" hreflang="lt" href="https://www.swiftrix.eu/lt/asistentas">
+  <link rel="alternate" hreflang="de" href="https://www.swiftrix.eu/de/assistent">
+  <link rel="alternate" hreflang="fr" href="https://www.swiftrix.eu/fr/assistant">
+  <link rel="alternate" hreflang="es" href="https://www.swiftrix.eu/es/asistente">
+  <link rel="alternate" hreflang="no" href="https://www.swiftrix.eu/no/assistent">
+  <link rel="alternate" hreflang="da" href="https://www.swiftrix.eu/da/assistent">
+  <link rel="alternate" hreflang="fi" href="https://www.swiftrix.eu/fi/avustaja">
+  <link rel="alternate" hreflang="sv" href="https://www.swiftrix.eu/sv/assistent">
+  <link rel="alternate" hreflang="pt" href="https://www.swiftrix.eu/pt/assistente">
+  <link rel="alternate" hreflang="lv" href="https://www.swiftrix.eu/lv/asistents">
+  <link rel="alternate" hreflang="pl" href="https://www.swiftrix.eu/pl/asystent">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/assistant/assistant.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/night-theme.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/pl" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a data-site="#how" href="/pl#how">Jak to działa</a>
+      <a data-site="#work" href="/pl#work">Realizacje</a>
+      <a data-page="/pl/asystent" href="/pl/asystent" aria-current="page">Asystent AI</a>
+      <a data-site="#faq" href="/pl#faq">FAQ</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Umów rozmowę</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Umów rozmowę</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><span>ASYSTENT AI · BEZPŁATNA OCENA</span></p>
+      <h1>Powiedz, co Cię spowalnia, a podpowiemy, jak to <span class="hl">naprawić</span></h1>
+      <p>Opisz powtarzalne zadanie lub problem w swojej firmie. Asystent AI w kilka sekund zaproponuje rozwiązania z przykładami i przygotuje mail do naszego zespołu. Rozmowę też umówisz od razu tutaj.</p>
+    </header>
+
+    <div class="flow">
+      <section class="panel" id="card-problem" aria-labelledby="h-problem">
+        <div class="panel-head"><span class="step-no">1</span><span id="h-problem">Twój problem</span></div>
+        <div class="panel-body">
+          <div class="field">
+            <label for="problem">Co w Twojej firmie zabiera za dużo czasu albo sprawia problemy?</label>
+            <textarea class="textarea" id="problem" maxlength="2500" placeholder="Np. dostajemy około 40 zamówień dziennie mailem, a ktoś w biurze przepisuje je do Excela i programu księgowego. Zajmuje to parę godzin i zdarzają się błędy."></textarea>
+          </div>
+          <span class="label">Albo zacznij od:</span>
+          <div class="chips">
+            <button class="chip" type="button" data-starter="Zamówienia przychodzą mailem, a pracownicy przepisują je do ">Zamówienia z maili</button>
+            <button class="chip" type="button" data-starter="Codziennie dostajemy dużo powtarzających się pytań od klientów o ">Pytania klientów</button>
+            <button class="chip" type="button" data-starter="Ręcznie obsługujemy faktury i dokumenty: ">Faktury i dokumenty</button>
+            <button class="chip" type="button" data-starter="Co tydzień lub co miesiąc ręcznie tworzymy raporty z ">Raporty</button>
+            <button class="chip" type="button" data-starter="Wpisujemy te same dane do kilku systemów: ">Dane między systemami</button>
+            <button class="chip" type="button" data-starter="Zapytania i kontakty nam przepadają, bo śledzimy je w ">Sprzedaż i CRM</button>
+          </div>
+          <div class="field">
+            <label for="context">Branża i wielkość firmy (opcjonalnie)</label>
+            <input class="input" id="context" maxlength="200" placeholder="np. logistyka, 20 pracowników">
+          </div>
+          <div class="actions"><button class="btn btn-primary" id="ask" type="button">Pokaż możliwe rozwiązania</button></div>
+          <p class="msg" id="ask-msg" role="alert"></p>
+          <div class="thinking" id="thinking" hidden aria-live="polite"></div>
+          <p class="hint">Nie podawaj danych osobowych ani informacji poufnych. Opis przetwarza model AI, a my go nie zapisujemy, chyba że wyślesz nam mail.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="card-ideas" hidden aria-labelledby="h-ideas">
+        <div class="panel-head"><span class="step-no">2</span><span id="h-ideas">Możliwe rozwiązania</span></div>
+        <div class="panel-body">
+          <div id="ideas" aria-live="polite" data-cases="Podobne projekty, które zrobiliśmy"></div>
+          <div class="refine" id="refine" hidden>
+            <h3 class="sub-h">Chcesz dokładniejszych propozycji? Odpowiedz na kilka pytań</h3>
+            <ul class="qs" id="questions"></ul>
+            <textarea class="textarea" id="answers" maxlength="1500" placeholder="Twoje odpowiedzi…" aria-label="Odpowiedzi na pytania"></textarea>
+            <div class="actions" style="margin-top:12px"><button class="btn btn-ghost" id="refine-btn" type="button">Zaktualizuj propozycje</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="card-calc" aria-labelledby="h-calc">
+        <div class="panel-head"><span class="step-no">€</span><span id="h-calc">Ile kosztuje Cię ta praca?</span></div>
+        <div class="panel-body">
+          <p class="lead-note">Wpisz, ile czasu zajmuje ręczna praca i ile kosztuje godzina pracy pracownika. Zobaczysz, ile kosztuje to dziś i ile można oszczędzić dzięki automatyzacji.</p>
+          <p class="msg" id="calc-note" hidden></p>
+          <div class="calc-grid">
+            <div class="field"><label for="c-amount">Ile to zajmuje</label><div class="combo"><input class="input" id="c-amount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="np. 4"><select class="input" id="c-per" aria-label="Okres"><option value="day">godzin dziennie</option><option value="week" selected>godzin tygodniowo</option><option value="month">godzin miesięcznie</option></select></div></div>
+            <div class="field"><label for="c-people">Ile osób to robi</label><input class="input" id="c-people" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+            <div class="field"><label for="c-rate">Koszt pracownika</label><div class="combo"><input class="input" id="c-rate" type="number" min="0" step="1" inputmode="decimal" placeholder="np. 15"><select class="input" id="c-rate-unit" aria-label="Jednostka kosztu"><option value="hour">€ za godzinę</option><option value="month">€ miesięcznie (pensja)</option></select></div></div>
+            <div class="field"><label for="c-errors">Koszt błędów lub opóźnień miesięcznie <span class="opt">(opcjonalnie)</span></label><input class="input" id="c-errors" type="number" min="0" step="10" inputmode="decimal" placeholder="€"></div>
+          </div>
+          <div class="field"><label for="c-share">Część pracy, którą przejmie automatyzacja: <b id="c-share-val">70 %</b></label><input type="range" id="c-share" min="30" max="95" step="5" value="70"><span class="hint" style="margin:0">To Twoje założenie. Dokładniej oszacujemy to w rozmowie.</span></div>
+          <div class="field"><label for="c-invest">Cena rozwiązania, do obliczenia zwrotu <span class="opt">(opcjonalnie)</span></label><input class="input" id="c-invest" type="number" min="0" step="100" inputmode="decimal" placeholder="€"></div>
+          <p class="placeholder" id="calc-empty">Wpisz czas i koszt pracownika, a wyniki pojawią się tutaj.</p>
+          <div id="calc-out" hidden>
+            <div class="tiles">
+              <div class="tile"><span>Koszt teraz</span><b id="r-now-month"></b><small id="r-now-year"></small></div>
+              <div class="tile hl"><span>Oszczędność</span><b id="r-save-year"></b><small id="r-save-month"></small></div>
+              <div class="tile"><span>Odzyskany czas</span><b id="r-hours"></b><small id="r-days"></small></div>
+              <div class="tile" id="r-payback-box" hidden><span>Zwrot po</span><b id="r-payback"></b><small>przy podanej cenie rozwiązania</small></div>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span class="bar-label">Teraz</span><div class="bar"><i id="bar-now"></i></div><span class="bar-val" id="bar-now-val"></span></div>
+              <div class="bar-row"><span class="bar-label">Z automatyzacją</span><div class="bar"><i id="bar-after" class="after"></i></div><span class="bar-val" id="bar-after-val"></span></div>
+            </div>
+            <p class="hint">Przy 21 dniach roboczych i 168 godzinach pracy w miesiącu. Wynik jest szacunkowy.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="card-lead" hidden aria-labelledby="h-lead">
+        <div class="panel-head"><span class="step-no">3</span><span id="h-lead">Mail do naszego zespołu</span></div>
+        <div class="panel-body">
+          <div id="lead-form">
+            <p class="lead-note">Na podstawie Twojego opisu przygotowaliśmy mail. Możesz go poprawić, dodać dane kontaktowe i wysłać. Odpowie Ci człowiek.</p>
+            <div class="email-draft">
+              <input class="input" id="subject" maxlength="150" aria-label="Temat maila">
+              <textarea class="textarea" id="body" maxlength="4000" aria-label="Treść maila"></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="name">Imię <b>*</b></label><input class="input" id="name" autocomplete="name" maxlength="100"></div>
+              <div class="field"><label for="email">E-mail <b>*</b></label><input class="input" id="email" type="email" autocomplete="email" maxlength="150"></div>
+              <div class="field"><label for="company">Firma</label><input class="input" id="company" autocomplete="organization" maxlength="150"></div>
+              <div class="field"><label for="phone">Telefon</label><input class="input" id="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input id="website" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent"><input type="checkbox" id="consent"><span>Zgadzam się, aby Swiftrix skontaktował się ze mną w sprawie tego zapytania. Moje dane posłużą tylko do odpowiedzi.</span></label>
+            <div class="actions"><button class="btn btn-primary" id="send" type="button">Wyślij mail</button></div>
+            <p class="msg" id="send-msg" role="alert"></p>
+          </div>
+          <div class="done-box" id="lead-done" hidden><span class="ok"></span><span></span></div>
+        </div>
+      </section>
+
+      <section class="panel" id="card-book" hidden aria-labelledby="h-book">
+        <div class="panel-head"><span class="step-no">4</span><span id="h-book">Porozmawiajmy</span></div>
+        <div class="panel-body">
+          <p class="lead-note">Wybierz dogodny termin 30-minutowej rozmowy. Omówimy te propozycje i Twoją sytuację. Twój opis dołączymy do rezerwacji, więc przeczytamy go przed rozmową.</p>
+          <div class="actions"><button class="btn btn-primary" id="book" type="button">Wybierz termin</button></div>
+          <div id="cal-embed"></div>
+          <p class="alt-link" id="cal-alt-wrap" hidden>Kalendarz się nie wyświetla? <a id="cal-alt" href="https://cal.com/swiftrix/30-minute-call" target="_blank" rel="noopener">Otwórz go w nowym oknie</a></p>
+        </div>
+      </section>
+    </div>
+
+    <p class="demo-link">Chcesz zobaczyć agenta AI w akcji? <a data-page="/pl/demo" href="/pl/demo">Wypróbuj demo agenta zamówień →</a></p>
+  </main>
+
+  <footer>© 2026 Swiftrix · <a data-site="" href="/pl">swiftrix.eu</a></footer>
+  <script src="/i18n/pl.js"></script>
+  <script src="/js/pages.js" defer></script>
+  <script src="/assistant/calculator.js" defer></script>
+  <script src="/assistant/assistant.js" defer></script>
+  <script src="/js/cal-popup.js" defer></script>
+  <script src="/js/night-theme.js" defer></script>
+</body>
+</html>

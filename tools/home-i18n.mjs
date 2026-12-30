@@ -29,9 +29,14 @@ export const LANGS = {
   sv: { name: 'Svenska', html: 'sv', og: 'sv_SE' },
   pt: { name: 'Português', html: 'pt', og: 'pt_PT' },
   lv: { name: 'Latviešu', html: 'lv', og: 'lv_LV' },
+  pl: { name: 'Polski', html: 'pl', og: 'pl_PL' },
 };
 // languages that have their own /projects page
 const HAS_PROJECTS = new Set(['lt', 'de']);
+// languages that have their own "describe your problem" page; the others leave that section out
+const PROBLEM = { lt: '/lt/problema', lv: '/lv/problema', pl: '/pl/problem' };
+// strings needed only by the languages above
+const PROBLEM_IDS = new Set(['512', '513', '514']);
 
 const read = f => fs.readFileSync(P(f), 'utf8');
 const write = (f, s) => { fs.mkdirSync(path.dirname(P(f)), { recursive: true }); fs.writeFileSync(P(f), s); };
@@ -40,7 +45,7 @@ const readJson = f => (fs.existsSync(P(f)) ? JSON.parse(read(f)) : null);
 /* ---------- which strings are text for people ---------- */
 const NEVER = new Set(['Swiftrix', 'ERP', 'CRM', 'PDF', 'Enter', 'NL', 'Hakom', 'Aluprint', 'Gaya', 'Geosoul', 'Upshift',
   'Escape', 'Baltic Timber', 'Baltic Timber UAB', 'Nordline', 'Nordline Logistics UAB', 'R. Kowalski', 'Jonas, Kaunas', 'Laura Vaitkė',
-  'Accounts, Nordline', 'M. Petrov', 'done warn', 'now typing', 'English', 'Lietuvių', 'Deutsch', 'Français', 'Español', 'Norsk', 'Dansk', 'Suomi', 'Svenska', 'Português', 'Latviešu']);
+  'Accounts, Nordline', 'M. Petrov', 'done warn', 'now typing', 'English', 'Lietuvių', 'Deutsch', 'Français', 'Español', 'Norsk', 'Dansk', 'Suomi', 'Svenska', 'Português', 'Latviešu', 'Polski']);
 const ENT = { amp: '&', middot: '·', euro: '€', times: '×', rsaquo: '›', lt: '<', gt: '>', quot: '"', nbsp: ' ' };
 const decode = s => s.replace(/&(\w+);/g, (m, k) => (k in ENT ? ENT[k] : m));
 const encode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -214,6 +219,8 @@ function build() {
     html = html.replace('src="/js/home-v2.js"', `src="/js/home-v2.${lang}.js"`);
     html = html.replace(/href="https:\/\/swiftrix\.eu\/demo"/g, `href="/${lang}/demo"`);
     if (HAS_PROJECTS.has(lang)) html = html.replace('href="https://swiftrix.eu/projects"', `href="/${lang}/projects"`);
+    html = PROBLEM[lang] ? html.replace('href="/problem"', `href="${PROBLEM[lang]}"`)
+      : html.replace(/<!-- PROBLEM LINK -->[\s\S]*?<\/section>\s*/, '');
     html = html.replace(' aria-current="page"', '').replace(`<a href="/${lang}/" `, `<a href="/${lang}/" aria-current="page" `);
     write(`${lang}/index.html`, html);
 
@@ -235,6 +242,7 @@ function check() {
     const missing = [], slotBad = [], extra = [], same = [];
     for (const [id, s] of Object.entries(en)) {
       const t = d.t[id];
+      if (PROBLEM_IDS.has(id) && !PROBLEM[lang]) continue;
       if (t == null || t === '') { missing.push(id); continue; }
       if (slots(s) !== slots(t)) slotBad.push(id);
       if (/[<>]/.test(t)) slotBad.push(id);

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo agenta AI | Swiftrix</title>
+  <meta name="description" content="Wypróbuj agenta AI: czyta mail z zamówieniem, sprawdza systemy, zapisuje zamówienie w tabeli i przygotowuje odpowiedź dla klienta.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Demo agenta AI | Swiftrix">
+  <meta property="og:description" content="Od maila do zamówienia bez ręcznej pracy. Zobacz agenta AI w akcji.">
+  <link rel="canonical" href="https://www.swiftrix.eu/pl/demo">
+  <link rel="alternate" hreflang="en" href="https://www.swiftrix.eu/demo">
+  <link rel="alternate" hreflang="lt" href="https://www.swiftrix.eu/lt/demo">
+  <link rel="alternate" hreflang="de" href="https://www.swiftrix.eu/de/demo">
+  <link rel="alternate" hreflang="fr" href="https://www.swiftrix.eu/fr/demo">
+  <link rel="alternate" hreflang="es" href="https://www.swiftrix.eu/es/demo">
+  <link rel="alternate" hreflang="no" href="https://www.swiftrix.eu/no/demo">
+  <link rel="alternate" hreflang="da" href="https://www.swiftrix.eu/da/demo">
+  <link rel="alternate" hreflang="fi" href="https://www.swiftrix.eu/fi/demo">
+  <link rel="alternate" hreflang="sv" href="https://www.swiftrix.eu/sv/demo">
+  <link rel="alternate" hreflang="pt" href="https://www.swiftrix.eu/pt/demo">
+  <link rel="alternate" hreflang="lv" href="https://www.swiftrix.eu/lv/demo">
+  <link rel="alternate" hreflang="pl" href="https://www.swiftrix.eu/pl/demo">
+  <link rel="icon" href="/assets/images/swiftrixLogo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/demo/demo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/night-theme.css">
+<script src="/demo/track.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <nav class="vex-nav">
+    <a class="vex-logo" data-site="" href="/pl" aria-label="Swiftrix">
+      <img class="logo-dark" src="/assets/images/swiftrixLogo.png" alt="Swiftrix">
+    </a>
+    <div class="vex-links" id="vexLinks">
+      <a data-site="#how" href="/pl#how">Jak to działa</a>
+      <a data-site="#work" href="/pl#work">Realizacje</a>
+      <a data-page="/pl/asystent" href="/pl/asystent">Asystent AI</a>
+      <a data-site="#faq" href="/pl#faq">FAQ</a>
+      <a class="vex-mlink" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Umów rozmowę</a>
+    </div>
+    <a class="vex-cta" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Umów rozmowę</a>
+    <button class="vex-burger" id="vexBurger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow"><span>DEMO AGENTA AI · WYPRÓBUJ</span></p>
+      <h1>Od maila do <span class="hl">zamówienia</span> bez ręcznej pracy</h1>
+      <p>Wybierz mail i zobacz, jak agent AI go czyta, sprawdza systemy, zapisuje zamówienie w tabeli i przygotowuje odpowiedź dla klienta. Tobie zostaje tylko zatwierdzenie.</p>
+    </header>
+
+    <div class="app">
+      <section class="panel" aria-label="Skrzynka odbiorcza">
+        <div class="panel-head"><span class="step-no">1</span>Skrzynka odbiorcza</div>
+        <ul class="mail-list" id="mail-list" role="tablist"></ul>
+        <div class="panel-body">
+          <div id="reader"
+            data-placeholder="Wklej zamówienie, prośbę o wycenę albo dowolny inny mail, który dostaje Twoja firma…"
+            data-privacy="Nie wklejaj danych osobowych. Mail przetwarza model AI, a my go nie zapisujemy."></div>
+          <div class="run-row"><button class="btn btn-primary" id="run" type="button">Uruchom agenta</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-agent" aria-label="Agent">
+        <div class="panel-head"><span class="step-no">2</span>Agent<span class="pill" id="agent-pill"><i></i><span></span></span></div>
+        <div class="panel-body">
+          <div class="systems"><span class="sys" data-sys="mail"></span><span class="sys" data-sys="crm"></span><span class="sys" data-sys="stock"></span><span class="sys" data-sys="sheet"></span></div>
+          <ul class="steps" id="steps" aria-live="polite"></ul>
+        </div>
+      </section>
+
+      <section class="panel panel-result" aria-label="Wynik">
+        <div class="panel-head"><span class="step-no">3</span>Wynik<span class="pill" id="result-pill"><i></i><span></span></span></div>
+        <div class="panel-body" id="result-body" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="panel sheet" aria-label="Tabela zamówień">
+      <div class="panel-head"><span class="xls">X</span>Zamówienia.xlsx</div>
+      <div class="sheet-scroll"><table><thead><tr id="sheet-head"></tr></thead><tbody id="sheet-body"></tbody></table></div>
+    </section>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Dlaczego agent</span>
+      <h2>Czym to się różni od ChatGPT?</h2>
+      <p class="lead">ChatGPT odpowiada, gdy go zapytasz. Agent sam wykonuje pracę, połączony z Twoimi systemami i według Twoich zasad.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v4"/></svg></div>
+          <h3>Połączony z Twoimi systemami</h3>
+          <p>Czyta Twoją skrzynkę, sprawdza ceny i stany w katalogu oraz historię klienta w CRM, a dane zapisuje w Excelu, Arkuszach Google lub ERP.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Pracuje samodzielnie, całą dobę</h3>
+          <p>Mail przyszedł w nocy albo w weekend? Zanim otworzysz skrzynkę, zamówienie jest już zapisane, a odpowiedź przygotowana.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <h3>Ty decydujesz</h3>
+          <p>Odpowiedzi są wysyłane dopiero po Twoim zatwierdzeniu albo automatycznie, jeśli tak zdecydujesz. Niejasne sprawy agent oznacza, a Ty widzisz wszystko, co zrobił.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <span class="sec-badge"><i></i>Możliwości</span>
+      <h2>Co jeszcze potrafią agenci AI</h2>
+      <p class="lead">Agent zamówień to tylko jeden przykład. Każdego agenta budujemy na zamówienie, tam gdzie Twój zespół traci najwięcej czasu.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h3>Agent do maili i zamówień</h3>
+          <p>Przenosi zamówienia, faktury i zapytania ze skrzynki do Twoich systemów.</p>
+          <span class="tag">← To demo</span>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+          <h3>Agent obsługi klienta</h3>
+          <p>Odpowiada na pytania klientów mailem lub na czacie przez całą dobę, umawia terminy, a trudne sprawy przekazuje człowiekowi.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <h3>Agent do dokumentów i raportów</h3>
+          <p>Przygotowuje wyceny, faktury i raporty oraz sprawdza, czy w dokumentach niczego nie brakuje.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+          <h3>Agent sprzedaży</h3>
+          <p>Ocenia nowe zapytania, przypomina się klientom na czas i aktualizuje CRM, żeby żaden kontakt nie przepadł.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <span class="sec-badge"><i></i>Porozmawiajmy</span>
+      <h2>Chcesz takiego agenta w swojej firmie?</h2>
+      <p>W 15-minutowej rozmowie ustalimy, którą powtarzalną pracę agent może przejąć w Twojej firmie.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://cal.com/swiftrix" target="_blank" rel="noopener">Umów rozmowę</a>
+        <a class="btn btn-ghost" href="/pl/problem">Opisz swój problem</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Swiftrix · <a data-site="" href="/pl">swiftrix.eu</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/i18n/pl.js"></script>
+  <script src="/js/pages.js" defer></script>
+  <script src="/demo/demo.js" defer></script>
+  <script src="/js/cal-popup.js" defer></script>
+  <script src="/js/night-theme.js" defer></script>
+</body>
+</html>
