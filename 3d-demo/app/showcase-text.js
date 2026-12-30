@@ -1,6 +1,6 @@
 // The words of the showcase: the language of the page (?lang=), the six plans with their names, the room names and the texts of the screen. en, lt and de are written out here;
 // every other language is read from data/showcase/lang-<code>.json (see scripts/dump_lang_templates.mjs for the shape).
-export const LANGS = ['en', 'lt', 'de', 'fr', 'es', 'no', 'da', 'fi', 'sv', 'pt', 'lv']
+export const LANGS = ['en', 'lt', 'de', 'fr', 'es', 'no', 'da', 'fi', 'sv', 'pt', 'lv', 'pl']
 export const LANG = (() => { const l = new URLSearchParams(location.search).get('lang'); return LANGS.includes(l) ? l : 'en' })()
 // en, lt and de are written out below; every other language comes from data/showcase/lang-<code>.json (texts of the screen, plan names, room names, piece descriptions)
 export const EXTRA = ['en', 'lt', 'de'].includes(LANG) ? null : await fetch(`./data/showcase/lang-${LANG}.json`).then((r) => r.json()).catch(() => null)

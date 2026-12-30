@@ -1,0 +1,184 @@
+{
+ "tx": {
+  "modeFurnished": "Program urządza wnętrze",
+  "modeEmpty": "Puste pokoje: urządzam samodzielnie",
+  "modeHint": "Puste pokoje: dodaj meble w zakładce IKEA, a program je ustawi.",
+  "orig": "Oryginalny rzut 2D, na podstawie którego to powstało",
+  "origHide": "Ukryj",
+  "origShow": "Pokaż oryginalny rzut 2D",
+  "plan": "Rzut",
+  "pickPlan": "Wybierz rzut",
+  "furniture": "Meble IKEA",
+  "layout": "Układ",
+  "intro": "W pełnym programie Swiftrix 3D wklejasz dowolny link do sklepu IKEA lub innego. Program odczytuje prawdziwe wymiary ze strony, tworzy model 3D ze zdjęć produktu i dopasowuje do niego pokój. W tym demo jest 16 gotowych mebli IKEA. Dodaj kilka do pokoju i zobacz, jak zmienia się układ.",
+  "all": "Wszystkie",
+  "home": "Do domu",
+  "office": "Do biura",
+  "addTo": "Dodaj do pokoju",
+  "room": "Pokój",
+  "add": "Dodaj",
+  "remove": "Usuń",
+  "show": "Pokaż na rzucie",
+  "view": "Zobacz w 3D",
+  "ikea": "Zobacz w IKEA",
+  "added": "W Twoim pokoju",
+  "none": "Nic jeszcze nie dodano.",
+  "cm": "cm",
+  "limit": "W tym demo zmieści się do 14 mebli. Najpierw usuń jeden.",
+  "book": "Umów rozmowę",
+  "ctaTitle": "Chcesz tego w swojej firmie?",
+  "ctaText": "Swiftrix 3D odczytuje rzut, urządza go i pokazuje w 3D. Pełny program jest przeznaczony dla firm: sklepów meblowych, deweloperów, agentów nieruchomości i projektantów.",
+  "pieces": "meble",
+  "ready": "Gotowy rzut",
+  "reset": "Usuń meble"
+ },
+ "plans": {
+  "studio": [
+   "Kawalerka",
+   "Dla jednej osoby lub pary: salon, sypialnia, kuchnia i łazienka."
+  ],
+  "small": [
+   "Małe mieszkanie",
+   "Dwie sypialnie na 54 m²: dla młodej rodziny albo na wynajem."
+  ],
+  "family": [
+   "Mieszkanie rodzinne",
+   "Trzy sypialnie, przedpokój i balkon."
+  ],
+  "home": [
+   "Duży dom rodzinny",
+   "Duży dom z gabinetem, garderobą i dwiema łazienkami."
+  ],
+  "office-s": [
+   "Małe biuro",
+   "Dla dziesięcioosobowego zespołu: otwarta przestrzeń, sala spotkań i recepcja."
+  ],
+  "office-l": [
+   "Duże biuro",
+   "Piętro firmy z otwartą przestrzenią, salami spotkań, salą szkoleniową i pokojem socjalnym."
+  ]
+ },
+ "rooms": {
+  "Living room": "Salon",
+  "Kitchen and dining": "Kuchnia z jadalnią",
+  "Balcony": "Balkon",
+  "Hall": "Przedpokój",
+  "Bedroom 1": "Sypialnia 1",
+  "Bathroom": "Łazienka",
+  "Bedroom 2": "Sypialnia 2",
+  "Bedroom 3": "Sypialnia 3",
+  "Utility room": "Pomieszczenie gospodarcze",
+  "Study": "Gabinet",
+  "Master bedroom": "Główna sypialnia",
+  "Dressing room": "Garderoba",
+  "Bathroom 2": "Łazienka 2",
+  "Open space": "Otwarta przestrzeń biurowa",
+  "Meeting room 1": "Sala spotkań 1",
+  "Meeting room 2": "Sala spotkań 2",
+  "Director office": "Gabinet dyrektora",
+  "Break room": "Pokój socjalny",
+  "Reception": "Recepcja",
+  "Toilet 1": "Toaleta 1",
+  "Toilet 2": "Toaleta 2",
+  "Server and storage": "Serwerownia i magazyn",
+  "Training room": "Sala szkoleniowa",
+  "Open workspace": "Otwarta przestrzeń do pracy",
+  "Meeting room": "Sala spotkań",
+  "Kitchenette": "Aneks kuchenny",
+  "Toilet": "Toaleta",
+  "Manager office": "Gabinet kierownika",
+  "Living and kitchen": "Salon z kuchnią",
+  "Bedroom": "Sypialnia",
+  "Kids room": "Pokój dziecięcy",
+  "Kitchen": "Kuchnia"
+ },
+ "furn": {
+  "glostad": "Kompaktowa trzyosobowa sofa do małego salonu lub kawalerki.",
+  "vimle": "Duża sofa narożna do przestronnego salonu lub biurowej strefy relaksu.",
+  "strandmon": "Klasyczny fotel uszak do kącika czytelniczego.",
+  "vihals": "Rama łóżka dwuosobowego do sypialni.",
+  "besta": "Niska szafka pod telewizor z trzema drzwiami, do zawieszenia na ścianie.",
+  "lack": "Prosty stolik kawowy z półką do salonu lub poczekalni.",
+  "skogsta": "Długi drewniany stół dla całej rodziny.",
+  "odger": "Profilowane krzesło do jadalni, pasuje też do sali spotkań.",
+  "pax": "Wysoki korpus szafy do sypialni lub garderoby.",
+  "billy": "Wysoki regał na książki, segregatory i dekoracje.",
+  "kallax": "Regał z kwadratowymi półkami, który może też dzielić pokój.",
+  "mittzon-desk": "Biurko z elektryczną regulacją wysokości do pracy na siedząco i stojąco.",
+  "markus": "Fotel biurowy z wysokim oparciem z siatki.",
+  "mittzon-table": "Stół konferencyjny z kanałem na kable pośrodku.",
+  "alex": "Mała komoda z szufladami, mieści się pod biurkiem lub przy łóżku.",
+  "tornviken": "Mała wyspa kuchenna do domu lub aneksu w biurze."
+ },
+ "page": {
+  "title": "Wypróbuj Swiftrix 3D: urządzone rzuty w 3D | Swiftrix",
+  "desc": "Demo Swiftrix 3D na żywo. Wybierz gotowy rzut, kawalerkę, dom rodzinny lub biuro, urządź go meblami IKEA i zobacz w 3D.",
+  "nav": [
+   "Demo",
+   "Pełny program",
+   "Dla kogo"
+  ],
+  "quote": "Poproś o ofertę",
+  "eyebrow": "DEMO NA ŻYWO",
+  "h1": "Wypróbuj rzut <span class=\"hl\">urządzony w 3D</span>",
+  "hero": "Wybierz jeden z sześciu gotowych rzutów, od kawalerki po duże biuro, dodaj meble IKEA i zobacz, jak zmieniają się układ, przejścia i pokój w 3D.",
+  "open": "Otwórz demo",
+  "call": "Umów rozmowę",
+  "b1": "Demo",
+  "h2a": "Sześć rzutów, szesnaście mebli IKEA",
+  "lead1": "Wszystko działa w Twojej przeglądarce. Nic nie jest wysyłane ani zapisywane.",
+  "note": "To pokaz z przygotowanymi rzutami i meblami. Pełny program odczytuje Twój własny rzut i dowolny link do sklepu.",
+  "frame": "Demo Swiftrix 3D: rzuty i meble IKEA",
+  "b2": "Pełny program",
+  "h2b": "Co Swiftrix 3D robi dla Twojej firmy",
+  "cards": [
+   [
+    "plan",
+    "Odczytuje rzut",
+    "Wgraj rzut jako obraz lub PDF. Program znajduje pokoje, ściany, drzwi i okna oraz oblicza prawdziwe wymiary."
+   ],
+   [
+    "check",
+    "Urządza i sprawdza",
+    "Proponuje trzy układy każdego pokoju i mierzy przejścia, wolną przestrzeń i odległości, żeby układ był praktyczny, a nie tylko ładny."
+   ],
+   [
+    "link",
+    "Meble z linku",
+    "Wklej link do sklepu IKEA lub innego. Program odczyta wymiary ze strony, stworzy model 3D ze zdjęć produktu i dopasuje do niego pokój."
+   ],
+   [
+    "cube",
+    "3D dla Twoich klientów",
+    "Interaktywne 3D, widoki z góry i z poziomu oczu oraz zdjęcia HD, gotowe dla klientów, do ogłoszeń lub na stronę."
+   ]
+  ],
+  "b3": "Dla kogo",
+  "h2c": "Pokaż wnętrze, zanim zostanie urządzone",
+  "minis": [
+   [
+    "Sklepy meblowe i kuchenne",
+    "Pokaż każdemu klientowi jego własny pokój urządzony meblami z Twojej oferty."
+   ],
+   [
+    "Deweloperzy i agenci nieruchomości",
+    "Urządzaj mieszkania i domy, zanim powstaną."
+   ],
+   [
+    "Projektanci wnętrz",
+    "Sprawdzaj układy w kilka minut i prezentuj je w 3D."
+   ],
+   [
+    "Biura i zarządcy obiektów",
+    "Planuj biurka, sale spotkań i pokoje socjalne."
+   ]
+  ],
+  "b4": "Zacznij",
+  "h2d": "Chcesz tego w swojej firmie?",
+  "cta": "Swiftrix 3D sprzedajemy firmom jako program. Napisz, czego potrzebujesz, a pokażemy demo na Twoim własnym rzucie.",
+  "quote2": "Poproś o ofertę",
+  "call2": "Umów 30-minutową rozmowę",
+  "mail_subject": "Swiftrix 3D dla naszej firmy",
+  "mail_body": "Dzień dobry,\n\nchcę dowiedzieć się więcej o Swiftrix 3D.\n\nFirma:\nCzego potrzebujemy (sklep meblowy, deweloper, projektant, biuro...):\nNasze rzuty:\n\n"
+ }
+}

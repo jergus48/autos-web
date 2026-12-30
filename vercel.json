@@ -181,6 +181,24 @@
       "permanent": false
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "PL"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "swx_geo"
+        }
+      ],
+      "destination": "/pl/",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "has": [
         {
@@ -361,6 +379,24 @@
       "permanent": false
     },
     {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "PL"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "swx_geo"
+        }
+      ],
+      "destination": "/pl/",
+      "permanent": false
+    },
+    {
       "source": "/light",
       "destination": "/",
       "permanent": false
@@ -428,7 +464,7 @@
   ],
   "headers": [
     {
-      "source": "/(lt|de|fr|es|no|da|fi|sv|pt|lv)/",
+      "source": "/(lt|de|fr|es|no|da|fi|sv|pt|lv|pl)/",
       "headers": [
         {
           "key": "Set-Cookie",
@@ -437,7 +473,7 @@
       ]
     },
     {
-      "source": "/(lt|de|fr|es|no|da|fi|sv|pt|lv)",
+      "source": "/(lt|de|fr|es|no|da|fi|sv|pt|lv|pl)",
       "headers": [
         {
           "key": "Set-Cookie",

@@ -11,7 +11,7 @@ const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i
 const FROM = { email: 'Email', phone: 'Phone call', chat: 'WhatsApp or text', paper: 'PDF or paper', excel: 'Excel', web: 'Website form', system: 'Another system' }
 const TO = { excel: 'Excel', accounting: 'Accounting software', system: 'Their own system', reply: 'Reply to the customer', calendar: 'Calendar or schedule', report: 'Report' }
 const OFTEN = { many: 'Many times a day', day: 'A few times a day', week: 'A few times a week', month: 'A few times a month' }
-const PAGE = { en: '/problem', lt: '/lt/problema', lv: '/lv/problema' }
+const PAGE = { en: '/problem', lt: '/lt/problema', lv: '/lv/problema', pl: '/pl/problem' }
 
 const oneLine = s => s.replace(/[\r\n]+/g, ' ').trim()
 const has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k)
